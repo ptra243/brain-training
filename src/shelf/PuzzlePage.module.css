@@ -173,6 +173,61 @@
 :global(body.shelf) .halfHeard {
   margin: 0 18px 8px 30px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+:global(body.shelf) .fold {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px dashed #8a948f;
+  border-radius: 0;
+  background: none;
+  color: #1e2a2f;
+  font-family: var(--display);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+:global(body.shelf) .fold:focus-visible {
+  outline: 2px solid #8a2e3b;
+  outline-offset: 1px;
+}
+:global(body.shelf) .foldDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8a2e3b;
+}
+:global(body.shelf) .foldName {
+  flex: none;
+  font-weight: 600;
+}
+:global(body.shelf) .foldTeaser {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-style: italic;
+  color: #55615f;
+}
+:global(body.shelf) .foldChevron {
+  flex: none;
+  margin-left: auto;
+  color: #55615f;
+}
+:global(body.shelf) .foldChevron[data-open='true'] {
+  transform: rotate(180deg);
+}
+:global(body.shelf) .foldBody {
+  display: grid;
   gap: 4px;
 }
 :global(body.shelf) .pencil {

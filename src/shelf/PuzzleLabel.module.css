@@ -90,7 +90,7 @@
 }
 .seal {
   position: absolute;
-  right: -12px;
+  left: -12px;
   top: -13px;
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
   transform: rotate(-12deg);

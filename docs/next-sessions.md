@@ -116,7 +116,7 @@ Read docs/case-check-split.md ("Quick sweep profile and crossword letters" and "
 ```
 
 ## Session: Shelf UI, beside the current game
-Last touched: 2026-11-10 (every screen is built: campaign pieces 5 and 6, the guest book at `#shelf/record`, and the leftovers; see "Status (2026-11-10)" under "Screens 8–10, settled" in `docs/visual-theme.md`)
+Last touched: 2026-11-17 (every screen is built; see "Status (2026-11-10)" under "Screens 8–10, settled" in `docs/visual-theme.md`. 2026-11-17, a layout pass at 360 × 780: shorter book header, no running-head row, slimmer spine, the half-heard quote folds on a started puzzle (`#dev/shelf-puzzle-folded`), label stickers at top-left, Chapters at the foot of the Room page, the tin labelled and the rug without words. Still open from that review: map counters are 35px and weapon chips 24px tall (under 44px), text under 12px in places, the game inside a puzzle page still uses the classic sans, the label's circled page number reads as a score, and the tin's tag covers its star)
 Reads first: `docs/visual-theme.md` ("Screens 8–10, settled" and its 2026-11-10 status, "Milestone 1" for the look option), `CONTEXT.md`.
 Goal: finish the shelf. Left: her test of a whole campaign on her phone from the title page to an ending, and fixes from it; the owner's midnight palette tuning list (known: the Plan ribbon label is about 3.3:1 on teal); the motion nobody has watched (seal break, candle going out, the turn onto chapter one; e2e runs with reduced motion); the "Guess now?" warning is skipped when she accuses with a weapon from a guest's notebook page (owner to say if it should show); then make Shelf the default look (`src/game/look.ts`) and, later, remove Classic.
 Starting prompt:

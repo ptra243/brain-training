@@ -120,3 +120,10 @@ duration), each full check, and how many ran in order versus alongside. Older li
   was replaced after five design turns in chat, so the generator, tests and page were written twice;
   the nine draft threads (81 beats) were written in the main session. Minutes: implementers about
   5, 2 and 5 in order, look checks 1 and 1.5 alongside, four full checks of about 30 s each.
+- 2026-11-17, Shelf UI feedback and five layout fixes: context 220k (main 45 replies, 7.0M read, 168k
+  written, 48k output; six subagents 65 replies, 1.9M read, 259k written, 38k output). The review
+  screenshots were taken in a hidden browser pane where animations stall, so about a dozen images were
+  wasted and two findings were wrong; every agent report came back as its own turn; a regression
+  from combining two fixes (the ribbon pull strip over page content) was found only by e2e. Minutes:
+  five implementers alongside, about 2 to 2.5 each; look check 3.5 alongside the first e2e run; one
+  full check (about 50 s) and two full e2e runs (3.6 and 4.9).

@@ -52,6 +52,7 @@ export const PREVIEWS: readonly PreviewInfo[] = [
   { id: 'shelf-new-case', group: 'shelf-book', about: 'The #shelf New case book on a fresh case: the opening (who died, the story) before Find a clue', look: 'plain' },
   { id: 'shelf-find-a-clue', group: 'shelf-book', about: 'The #shelf Find a clue page: a hard sample case: one game won, one won with hints, one solved by the cat, the finale locked', look: 'plain' },
   { id: 'shelf-puzzle', group: 'shelf-book', about: 'The #shelf puzzle page: a sample game still to play, open over the book', look: 'plain' },
+  { id: 'shelf-puzzle-folded', group: 'shelf-book', about: 'The #shelf puzzle page for a game she has already started: the half-heard note folded to one line', look: 'plain' },
   { id: 'shelf-puzzle-won', group: 'shelf-book', about: 'The #shelf puzzle page after a win: the finished board, then the clues', look: 'plain' },
   { id: 'shelf-puzzle-revealed', group: 'shelf-book', about: 'The #shelf puzzle page after Solve: "Solved by" the cat, then the clues', look: 'plain' },
   { id: 'shelf-map', group: 'shelf-book', about: 'The #shelf book turned to Map: the plate with some guests and a weapon placed, notebook peeking', look: 'plain' },

@@ -244,6 +244,24 @@
   height: 70px;
   text-decoration: none;
 }
+:global(body.shelf) .tinTag {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  padding: 1px 6px 2px;
+  background: #fbf4e2;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: #3b2a1d;
+}
 :global(body.shelf) .tinArt {
   display: block;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
@@ -288,6 +306,7 @@
 /* ---------- Decoration: not buttons ---------- */
 :global(body.shelf) .thin {
   flex: none;
+  filter: saturate(0.6) brightness(0.85);
   position: relative;
   border-radius: 3px 3px 0 0;
   box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18);
@@ -374,25 +393,34 @@
   background-color: var(--floor);
   background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 60px);
 }
+/* A woven rug, not a button: muted against the floor, a woven border, fringe on the short ends. */
 :global(body.shelf) .rug {
+  position: relative;
   box-sizing: border-box;
-  width: 280px;
-  padding: 4px;
-  background: var(--rug-pat);
-  border-radius: 3px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  width: 264px;
+  height: 52px;
+  background-color: #7f4a3c;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(226, 181, 106, 0.28) 0 6px, transparent 6px 12px),
+    linear-gradient(#7f4a3c, #7f4a3c);
+  background-clip: padding-box, padding-box;
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #a98552 0 6px, #6b4030 6px 12px) 6;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
 }
-:global(body.shelf) .rugText {
-  margin: 0;
-  padding: 8px 10px;
-  background: var(--rug);
-  border: 2px dashed var(--rug-pat);
-  text-align: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 15px;
-  color: var(--rug-ink);
+:global(body.shelf) .rug::before,
+:global(body.shelf) .rug::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 8px;
+  background: repeating-linear-gradient(0deg, #c9b48a 0 2px, transparent 2px 4px);
+  opacity: 0.8;
 }
+:global(body.shelf) .rug::before { left: -14px; }
+:global(body.shelf) .rug::after { right: -14px; }
 
 /* ---------- The "not drawn yet" page ---------- */
 :global(body.shelf) .soon {

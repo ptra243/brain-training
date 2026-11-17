@@ -125,10 +125,9 @@ What a look check judges on each:
 - `shelf-campaign-escaped`: the got-away scene on the dark table: three candles all out (the first just blown out, a short fade), "The killer
   got away", "X was the third body. By dawn, Y was gone, with the Z." and a gold "See the case" button (48px). Back, Escape and the button go on
   to the night's replay.
-- `shelf-campaign-earlier`: chapter two with chapter one open to read (the Room page, honey oak): title "Chapter one: 9pm", a "Chapters" list of
-  two 44px buttons (the one on the pages outlined in red, "tonight" under the other), the line "You are reading an earlier chapter" with a
-  "Back to tonight" button, two candles lit and one out as chapter one stood, guests as plain names (no Talk), no Walk to; only finished
-  objects are open. Answer shows "9pm: the wrong person" and the verdict line in red pencil.
+- `shelf-campaign-earlier`: chapter two with chapter one open to read (the Room page, honey oak): title "Chapter one: 9pm", the line "You are reading an earlier chapter" with a
+  "Back to tonight" button at the top, two candles lit and one out as chapter one stood, guests as plain names (no Talk), no Walk to; only finished
+  objects are open; a "Chapters" list of two 44px buttons at the foot of the page (the one on the pages outlined in red, "tonight" under the other). Answer shows "9pm: the wrong person" and the verdict line in red pencil.
 - `shelf-new-case`: the New case book on a fresh sample Play case (fixed seed, nothing saved), opening not yet seen: the
   body line, the story paragraph and the button that goes on to Find a clue; notebook strip at the foot; no sideways
   scroll. The real book builds its case when opened ("Laying out the cards…" until it arrives).
@@ -140,6 +139,8 @@ What a look check judges on each:
   with its page ring; lines 76px, 44px+; stickers not cut off at the page edge; "Hide finished (3)" at the foot;
   no sideways scroll; the list starts right under the heading (dropped ribbons overlap its first card) and its last button clears the notebook strip.
   The ribbons start dropped, so the first tap on the page only tucks them.
+- `shelf-puzzle-folded`: `shelf-puzzle` with a saved record for the game, so the half-heard note opens folded to a
+  44px strip (dot, name, one-line teaser, chevron; tap or Enter unfolds it). `shelf-puzzle` opens it unfolded.
 - `shelf-puzzle`, `shelf-puzzle-won`, `shelf-puzzle-revealed`: a puzzle page (full-width paper, 360px) open over the
   book on the sample case (nothing is saved): header with a ribbon chevron, the game name, Solve (not once finished),
   "level · N clues", one rule line, then the game; the won and revealed pages keep the board and add the clue

@@ -254,7 +254,7 @@ export function Bookcase() {
           <button type="button" aria-label="Options" className={styles.gear} onClick={() => setOptions(true)}>
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="12" cy="12" r="3" />
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+              <path d="M10.3 3h3.4l.5 2.4 1.7 1 2.3-.8 1.7 2.9-1.8 1.6v2l1.8 1.6-1.7 2.9-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-2.9 1.8-1.6v-2L4.1 8.5l1.7-2.9 2.3.8 1.7-1z" strokeLinejoin="round" />
             </svg>
           </button>
           <Window />
@@ -305,6 +305,11 @@ export function Bookcase() {
                 }}
               >
                 <TinArt />
+                <span aria-hidden="true" className={styles.tinTag}>
+                  Choose your
+                  <br />
+                  games
+                </span>
               </a>
               {thin(styles.q1)}
               {thin(styles.q2)}
@@ -376,9 +381,7 @@ export function Bookcase() {
         </div>
 
         <div className={styles.floor}>
-          <div ref={rugRef} className={styles.rug}>
-            <p className={styles.rugText}>Tap a book to take it to the table</p>
-          </div>
+          <div ref={rugRef} aria-hidden="true" className={styles.rug} />
         </div>
       </main>
       {tin && !taken ? (

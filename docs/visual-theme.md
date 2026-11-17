@@ -349,7 +349,7 @@ Jigsaw tab runs `EndBoardPanel` unchanged inside the notebook. The look is `src/
     page is the closing page; escaped shows the got-away scene first. Both closing pages have "See the
     night again". A finished campaign's book stays on the shelf ("Your campaign: finished") and opens
     on its closing page until a new campaign replaces it.
-  - *Earlier chapters*: a "Chapters" list on the room page opens one read-only (Room, Plan, notebook,
+  - *Earlier chapters*: a "Chapters" list at the foot of the room page opens one read-only (Room, Plan, notebook,
     its verdict in red pencil on Answer); "Back to tonight" returns. The view is never saved.
   - *Title page* (`CampaignTitle`): the save is the one the classic shell makes for the same choices
     (a node test covers all 36 combinations). It is saved only once the rounds have built.

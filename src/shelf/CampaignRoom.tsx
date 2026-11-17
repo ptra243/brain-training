@@ -111,10 +111,7 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
     <>
       <div className={styles.scroll} ref={scrollRef}>
         <header className={styles.head}>
-          <div>
-            <p className={styles.clock}>{clockLine(book.c, progress)}</p>
-            <p className={styles.chapter}>{chapterTitle(book.round)}</p>
-          </div>
+          <p className={styles.clock}>{clockLine(book.c, progress)}</p>
           <div className={styles.candles} role="img" aria-label={candleLabel(left)}>
             {Array.from({ length: ROUNDS }, (_, i) => (
               <Candle key={i} lit={i < left} />
@@ -122,16 +119,6 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
           </div>
         </header>
 
-        {book.current > 0 ? (
-          <nav className={styles.contents} aria-label="Chapters">
-            {Array.from({ length: book.current + 1 }, (_, i) => (
-              <button key={i} type="button" className={styles.chapterBtn} aria-current={i === book.round ? 'true' : undefined} onClick={() => book.showChapter(i)}>
-                {chapterTitle(i)}
-                {i === book.current ? <small>{book.over ? 'last' : 'tonight'}</small> : null}
-              </button>
-            ))}
-          </nav>
-        ) : null}
         {book.round < book.current ? (
           <p className={styles.reading}>
             You are reading an earlier chapter. Nothing in it can change.{' '}
@@ -196,6 +183,20 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
           </>
         )}
         <p className={styles.note}>{readOnly ? 'Nothing here can change now.' : midnight ? "It's midnight. There's no time left to look around." : 'No time taken.'}</p>
+
+        {book.current > 0 ? (
+          <>
+            <h3 className={styles.sub}>Chapters</h3>
+            <nav className={styles.contents} aria-label="Chapters">
+              {Array.from({ length: book.current + 1 }, (_, i) => (
+                <button key={i} type="button" className={styles.chapterBtn} aria-current={i === book.round ? 'true' : undefined} onClick={() => book.showChapter(i)}>
+                  {chapterTitle(i)}
+                  {i === book.current ? <small>{book.over ? 'last' : 'tonight'}</small> : null}
+                </button>
+              ))}
+            </nav>
+          </>
+        ) : null}
       </div>
       {talking && !midnight && !readOnly ? (
         <TalkSpread

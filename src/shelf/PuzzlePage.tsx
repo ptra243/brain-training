@@ -7,6 +7,7 @@ import { ClueCard } from '../game/ClueCard.tsx';
 import { Dialog } from '../game/Dialog.tsx';
 import { GAMES, titlesOf } from '../game/games/registry.tsx';
 import { DIFFICULTY_LABEL } from '../game/labels.ts';
+import { suspectName } from '../game/names.ts';
 import type { Action, Progress } from '../game/state.ts';
 import { plural } from './findAClue.ts';
 import book from './OpenBook.module.css';
@@ -54,6 +55,9 @@ export function PuzzlePage({ c, spec, progress, dispatch, page, level, turn, tur
   const record = progress.games[spec.kind];
   const finished = record && record.status !== 'playing' ? record.status : null;
   const cat = cats[c.number % cats.length];
+  // The half-heard note opens in full the first time she sees this game, folded to one line once it has a record.
+  // Decided once when the page opens, so nothing moves under her finger.
+  const [heardOpen, setHeardOpen] = useState(() => !record);
   const cluesRef = useRef<HTMLElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -173,8 +177,20 @@ export function PuzzlePage({ c, spec, progress, dispatch, page, level, turn, tur
 
           {halfHeard?.blank && !finished ? (
             <div className={styles.halfHeard}>
-              <ClueCard clue={{ ...halfHeard, body: halfHeard.blank.teaser }} guests={c.guests} compact />
-              <p className={styles.pencil}>Half-heard. Solve the puzzle to hear the room.</p>
+              <button type="button" className={styles.fold} aria-expanded={heardOpen} aria-controls="half-heard-body" onClick={() => setHeardOpen((o) => !o)}>
+                <span className={styles.foldDot} aria-hidden="true" />
+                <span className={styles.foldName}>{suspectName(halfHeard.speaker ?? '', c.guests)}</span>
+                {heardOpen ? null : <span className={styles.foldTeaser}>{`“${halfHeard.blank.teaser}”`}</span>}
+                <svg className={styles.foldChevron} data-open={heardOpen} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              {heardOpen ? (
+                <div id="half-heard-body" className={styles.foldBody}>
+                  <ClueCard clue={{ ...halfHeard, body: halfHeard.blank.teaser }} guests={c.guests} compact />
+                  <p className={styles.pencil}>Half-heard. Solve the puzzle to hear the room.</p>
+                </div>
+              ) : null}
             </div>
           ) : null}
 

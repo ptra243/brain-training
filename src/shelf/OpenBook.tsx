@@ -276,7 +276,7 @@ export function OpenBook({ title: coverTitle, tone, from, onBack, startOpen, sam
                 <path d="M15 5l-7 7 7 7" />
               </svg>
             </button>
-            <h1 className={styles.caseTitle}>{title}</h1>
+            <h1 className={`${styles.caseTitle} ${title.length > 18 ? styles.longTitle : ''}`}>{title}</h1>
           </header>
 
           <div className={styles.book} data-opening={opening || titlePhase === 'open' ? '' : undefined}>
@@ -284,9 +284,6 @@ export function OpenBook({ title: coverTitle, tone, from, onBack, startOpen, sam
               <div className={styles.verso} aria-hidden="true" />
               <div className={styles.pages} ref={pagesRef}>
                 <section className={styles.page} data-section={sections[0]} aria-label={sections[0]}>
-                  <div className={styles.running}>
-                    <span>{sections[0]}</span>
-                  </div>
                   {campaign ? (
                     opening && campaignBook ? (
                       <CampaignOpening book={campaignBook} initialPerson={campaignSample?.openingGuest} />
@@ -303,9 +300,6 @@ export function OpenBook({ title: coverTitle, tone, from, onBack, startOpen, sam
                 </section>
                 {sections.slice(1).map((name) => (
                   <section key={name} className={styles.page} data-section={name} aria-label={name} hidden>
-                    <div className={styles.running}>
-                      <span>{name}</span>
-                    </div>
                     {campaign ? (
                       name === 'Plan' ? (
                         <CampaignPlan book={campaignBook} height={height} onTalk={talkTo} onSubject={showSubject} />

@@ -309,14 +309,16 @@ function HintsPreview() {
  * that class, in a layout effect so it is on before the book's own effect places the ribbons.
  */
 /** A sample case with its first game finished, so the shelf pages show a list without her save. */
-function useShelfSample(page?: 'unplayed' | 'won' | 'revealed') {
+function useShelfSample(page?: 'unplayed' | 'folded' | 'won' | 'revealed') {
   return useMemo(() => {
     // A Play case, like her saved Quick case: every game carries clues.
     const { ref, c } = newPlayCase(content, () => 0.5);
     const progress = emptyProgress();
     progress.games[c.games[0].kind] = { status: page === 'revealed' ? 'revealed' : 'won' };
+    // 'folded': the open game already has a saved record, so its half-heard note opens folded.
+    if (page === 'folded') progress.games[c.games[1].kind] = { status: 'playing' };
     // A puzzle page opens on the second game (still to play) or on the finished first one.
-    const open = page === undefined ? undefined : page === 'unplayed' ? c.games[1].kind : c.games[0].kind;
+    const open = page === undefined ? undefined : page === 'unplayed' || page === 'folded' ? c.games[1].kind : c.games[0].kind;
     return { c, progress, ref: caseCode(ref), seen: true, open };
   }, [page]);
 }
@@ -353,7 +355,7 @@ function ShelfFindACluePreview() {
 }
 
 /** The Find a clue page with a game's puzzle page already open over the book. */
-function ShelfPuzzlePreview({ page }: { page: 'unplayed' | 'won' | 'revealed' }) {
+function ShelfPuzzlePreview({ page }: { page: 'unplayed' | 'folded' | 'won' | 'revealed' }) {
   useLayoutEffect(() => {
     document.body.classList.add('shelf');
     return () => document.body.classList.remove('shelf');
@@ -679,6 +681,7 @@ const SCREENS: Record<string, () => ReactNode> = {
   'shelf-notebook-subject': () => <ShelfNotebookPreview view="subject" />,
   'shelf-notebook-jigsaw': () => <ShelfJigsawPreview />,
   'shelf-puzzle': () => <ShelfPuzzlePreview page="unplayed" />,
+  'shelf-puzzle-folded': () => <ShelfPuzzlePreview page="folded" />,
   'shelf-puzzle-won': () => <ShelfPuzzlePreview page="won" />,
   'shelf-puzzle-revealed': () => <ShelfPuzzlePreview page="revealed" />,
   portraits: () => <PortraitGallery />,
