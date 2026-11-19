@@ -13,7 +13,10 @@ not) updates that entry before it finishes, in the same commit as the work: its 
 (`YYYY-MM-DD`), what is now done and what is left, and a starting prompt that picks up where the work
 stopped. Do the same when its handoff docs change. Delete an entry once its session is done.
 
-The list is a ranked backlog: the first entry is the next thing to do. Rank in tiers: (1) finished
+Entries sit under four group headings (`# Shelf UI`, `# Campaign and story`, `# New games`,
+`# Bugs and maintenance`); a new entry goes under the group it belongs to. The group that is the
+current focus comes first (Shelf UI, owner 2026-11-19), so the first entry in the file is still the
+next thing to do. Each group is a ranked backlog of its own. Rank within a group in tiers: (1) finished
 work waiting to merge or ship, and anything that blocks other entries; (2) fixes and small wins;
 (3) planned builds with a settled design; (4) design work. Exploratory ideas (5) go in
 `docs/someday-sessions.md`. Within a tier, put
@@ -26,6 +29,38 @@ stands. A blocked entry keeps its rank and names its blocker in the heading.
 open questions go in a linked `docs/<slug>.md`, and the entry points to it. An exploratory idea with no
 settled design may stay as a short stub; give it a doc when someone starts it.
 
+# Shelf UI
+
+## Session: Shelf UI, beside the current game
+Last touched: 2026-11-20 (every screen is built; see "Status (2026-11-10)" under "Screens 8–10, settled" in `docs/visual-theme.md`. The 360 × 780 review is done (2026-11-17 layout pass; 2026-11-20 fixes: 44px hit areas on map pieces, 12px text minimum, serif inside the puzzle page, "p. 12" folio instead of the page ring, the tin's tag clear of its star, Map/Answer ribbons darker with a fainter sheen at about 4.9:1, page content clears the dropped ribbons, the campaign Plan no longer overflows). Owner to judge on her phone: the flatter ribbons, and the 110px the dropped ribbons now take from each page)
+Reads first: `docs/visual-theme.md` ("Screens 8–10, settled" and its 2026-11-10 status, "Milestone 1" for the look option), `CONTEXT.md`.
+Goal: finish the shelf. Left: her test of a whole campaign on her phone from the title page to an ending, and fixes from it; the owner's midnight palette tuning list; the motion nobody has watched (seal break, candle going out, the turn onto chapter one; e2e runs with reduced motion); the "Guess now?" warning is skipped when she accuses with a weapon from a guest's notebook page (owner to say if it should show); then make Shelf the default look (`src/game/look.ts`) and, later, remove Classic.
+Starting prompt:
+```
+Read docs/visual-theme.md "Screens 8–10, settled" (the 2026-11-10 status and its "Left" list). The 360px review fixes are done. Ask the owner for the notes from her campaign test on her phone, the midnight palette tuning list and what they made of the flatter ribbons, turn them into one brief per screen for the implementer, look-check with browser-check, and then propose flipping the default look to Shelf (src/game/look.ts). #shelf only until the flip.
+```
+
+## Session: Campaign in the puzzle book (design)
+Last touched: 2026-10-27
+Reads first: `docs/puzzle-book.md` (settled decisions, open questions, how screenshots are made).
+Goal: mock up the campaign screens in the puzzle book style, using real screenshots, so the book
+covers the whole game before any of it is built. Mockups stay in `docs/mockups`. Do not change the live shell; a built screen belongs to the Shelf UI session, on `#shelf` only.
+Starting prompt:
+```
+Read docs/puzzle-book.md, then mock up the campaign screens in the puzzle book style in docs/mockups: the rounds bar with the explore map, talking to a guest, and the You sheet.
+```
+
+## Session: Visual theme, library and puzzle book (paused)
+Last touched: 2026-10-27
+Reads first: `docs/visual-theme.md`.
+Goal: paused. Do not restyle the live app. The look is built on `#shelf` in "Shelf UI, beside the current game". Palette not chosen. The 360px measurements are in the doc.
+Starting prompt:
+```
+Read docs/visual-theme.md. This is paused. Do not change src/styles.css or replace Home or Casebook. New screens belong to the Shelf UI session, on #shelf only.
+```
+
+# Campaign and story
+
 ## Session: Theme content, land the lines
 Last touched: 2026-11-10
 Reads first: `docs/story.md` ("How a thread reads", the people and their versions, "Threads written"), `docs/talk-threads.md` ("Two topics").
@@ -34,16 +69,6 @@ Next: the Hostess, the same way (suggested: she shares the Lovers and Star with 
 Starting prompt:
 ```
 Read docs/story.md ("How a thread reads", including "Two questions for every line" and "It has to sound said, not written", the Hostess's sketch and versions, the Younger heir's threads as the model). Follow "Refining a guest" (my ideas are often just bouncing around: give honest feedback and better options, don't just apply them): go over what each of the Hostess's cards means and suggest better fits, refine the sketch and versions with me, then draft the six threads with feedback on each, testing every line yourself before I see it (show me one thread first to check the voice); once I approve, put them in motives.ts and docs/story.md.
-```
-
-## Session: Tarot card faces
-Last touched: 2026-10-23
-Reads first: `docs/tarot-faces.md` (decision, plan, what to check), `src/content/tarotArt.ts`.
-Goal: draw real tarot faces for the match board and dog fight: minor arcana pips first, then 22 major
-emblems. Portraits are ruled out (see the doc).
-Starting prompt:
-```
-Read docs/tarot-faces.md and src/content/tarotArt.ts, settle the pip layout and suit colours with me, then brief the implementer on step 1.
 ```
 
 ## Session: Talk and threads, part B
@@ -105,25 +130,6 @@ Starting prompt:
 Read the act breaks and dinner prologue sections of docs/story-layer.md, draft the line pools with me, then write an implementer brief.
 ```
 
-## Session: Case check split into sweep files
-Last touched: 2026-11-03
-Reads first: `docs/case-check-split.md` ("Quick sweep profile and crossword letters").
-Crossword boards left the case check 2026-10-27. Since PR #3 (shared-case search reuses its tables; `check-cases:full` 90 s to 50 s on 2 cores), board building is the biggest cost, about 30% of a case file. `crosswordAnswers()` (every house's things) is built by `crosswordSeed`, from `sceneGames.test.ts` and `sceneGames.sweep.ts`. Not done: case and end boards still build inside the case files.
-Goal: the case files check only case logic and wiring; each game proves it always builds in its own sweep.
-Starting prompt:
-```
-Read docs/case-check-split.md ("Quick sweep profile and crossword letters" and "After the split — builders that cannot fail"). Crosswords are done. Profile where the case and end boards still cost time inside the case files, and propose how a board can always build before briefing the implementer.
-```
-
-## Session: Shelf UI, beside the current game
-Last touched: 2026-11-17 (every screen is built; see "Status (2026-11-10)" under "Screens 8–10, settled" in `docs/visual-theme.md`. 2026-11-17, a layout pass at 360 × 780: shorter book header, no running-head row, slimmer spine, the half-heard quote folds on a started puzzle (`#dev/shelf-puzzle-folded`), label stickers at top-left, Chapters at the foot of the Room page, the tin labelled and the rug without words. Still open from that review: map counters are 35px and weapon chips 24px tall (under 44px), text under 12px in places, the game inside a puzzle page still uses the classic sans, the label's circled page number reads as a score, and the tin's tag covers its star)
-Reads first: `docs/visual-theme.md` ("Screens 8–10, settled" and its 2026-11-10 status, "Milestone 1" for the look option), `CONTEXT.md`.
-Goal: finish the shelf. Left: her test of a whole campaign on her phone from the title page to an ending, and fixes from it; the owner's midnight palette tuning list (known: the Plan ribbon label is about 3.3:1 on teal); the motion nobody has watched (seal break, candle going out, the turn onto chapter one; e2e runs with reduced motion); the "Guess now?" warning is skipped when she accuses with a weapon from a guest's notebook page (owner to say if it should show); then make Shelf the default look (`src/game/look.ts`) and, later, remove Classic.
-Starting prompt:
-```
-Read docs/visual-theme.md "Screens 8–10, settled" (the 2026-11-10 status and its "Left" list). Ask the owner for the notes from her campaign test on her phone and the midnight palette tuning list, turn them into one brief per screen for the implementer, look-check with browser-check, and then propose flipping the default look to Shelf (src/game/look.ts). #shelf only until the flip.
-```
-
 ## Session: Hunting the weapon (campaign)
 Last touched: 2026-10-25
 Reads first: `docs/weapons.md` (body signs as the shortlist, weapon stories, themed weapons, open calls),
@@ -149,23 +155,16 @@ Starting prompt:
 Read docs/second-killer.md, work out how the night 2 round is built from night 1's lineup and how roundProblems proves it, then write an implementer brief.
 ```
 
-## Session: Campaign in the puzzle book (design)
-Last touched: 2026-10-27
-Reads first: `docs/puzzle-book.md` (settled decisions, open questions, how screenshots are made).
-Goal: mock up the campaign screens in the puzzle book style, using real screenshots, so the book
-covers the whole game before any of it is built. Mockups stay in `docs/mockups`. Do not change the live shell; a built screen belongs to the Shelf UI session, on `#shelf` only.
-Starting prompt:
-```
-Read docs/puzzle-book.md, then mock up the campaign screens in the puzzle book style in docs/mockups: the rounds bar with the explore map, talking to a guest, and the You sheet.
-```
+# New games
 
-## Session: Visual theme, library and puzzle book (paused)
-Last touched: 2026-10-27
-Reads first: `docs/visual-theme.md`.
-Goal: paused. Do not restyle the live app. The look is built on `#shelf` in "Shelf UI, beside the current game". Palette not chosen. The 360px measurements are in the doc.
+## Session: Tarot card faces
+Last touched: 2026-10-23
+Reads first: `docs/tarot-faces.md` (decision, plan, what to check), `src/content/tarotArt.ts`.
+Goal: draw real tarot faces for the match board and dog fight: minor arcana pips first, then 22 major
+emblems. Portraits are ruled out (see the doc).
 Starting prompt:
 ```
-Read docs/visual-theme.md. This is paused. Do not change src/styles.css or replace Home or Casebook. New screens belong to the Shelf UI session, on #shelf only.
+Read docs/tarot-faces.md and src/content/tarotArt.ts, settle the pip layout and suit colours with me, then brief the implementer on step 1.
 ```
 
 ## Session: Housekeeper's hour, prototype (design)
@@ -221,6 +220,18 @@ Goal: settle the open questions, then measure what share of seeded deals clear p
 Starting prompt:
 ```
 Read docs/pyramid.md. Settle its open questions with me, then prototype a solver and report the share of seeded deals that clear at 1 and 3 passes.
+```
+
+# Bugs and maintenance
+
+## Session: Case check split into sweep files
+Last touched: 2026-11-03
+Reads first: `docs/case-check-split.md` ("Quick sweep profile and crossword letters").
+Crossword boards left the case check 2026-10-27. Since PR #3 (shared-case search reuses its tables; `check-cases:full` 90 s to 50 s on 2 cores), board building is the biggest cost, about 30% of a case file. `crosswordAnswers()` (every house's things) is built by `crosswordSeed`, from `sceneGames.test.ts` and `sceneGames.sweep.ts`. Not done: case and end boards still build inside the case files.
+Goal: the case files check only case logic and wiring; each game proves it always builds in its own sweep.
+Starting prompt:
+```
+Read docs/case-check-split.md ("Quick sweep profile and crossword letters" and "After the split — builders that cannot fail"). Crosswords are done. Profile where the case and end boards still cost time inside the case files, and propose how a board can always build before briefing the implementer.
 ```
 
 ## Session: Session hygiene review (weekly)

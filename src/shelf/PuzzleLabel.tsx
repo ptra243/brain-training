@@ -1,5 +1,5 @@
 // One #shelf puzzle label (140 x 60): the game's drawing, its name, its level in stars, and optionally a
-// page ring, a tilt and a sticker. Same in the book (page 3 rows) and the sticker tin. Drawn from the game
+// page folio, a tilt and a sticker. Same in the book (page 3 rows) and the sticker tin. Drawn from the game
 // registry, so a new game needs only its `label` there. Not a button: the row or sticker around it is.
 
 import type { CSSProperties } from 'react';
@@ -12,7 +12,7 @@ import styles from './PuzzleLabel.module.css';
 export interface PuzzleLabelProps {
   game: GameKind;
   level?: Difficulty;
-  /** The page number in a ring, in the book only. */
+  /** The page number as a small italic folio ("p. 12"), in the book only. */
   page?: number;
   /** Degrees, -2 to 2 (`labelAngle`). */
   angle?: number;
@@ -51,7 +51,7 @@ export function PuzzleLabel({ game, level, page, angle = 0, sticker, hints = 0, 
         <span className={styles.name}>{labelName(kind, entry.name)}</span>
         <span className={styles.foot}>
           {isFinal && locked ? <span className={styles.lockedText}>Locked</span> : <span className={styles.stars}>{starsText(level)}</span>}
-          {page !== undefined && <span className={styles.ring}>{page}</span>}
+          {page !== undefined && <span className={styles.folio}>p. {page}</span>}
         </span>
       </span>
       {lifted ? (

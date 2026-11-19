@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-bottom: 8px;
+  padding: 0 6px 8px 0;
 }
 :global(body.shelf) .scroll > * {
   flex: none;
@@ -84,10 +84,16 @@
 :global(body.shelf) .plate :global(.weapon)::after {
   content: '';
   position: absolute;
-  inset: -6px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* At least 44 x 44 whatever size the piece is drawn (smaller on the floor plan than in the tray). */
+  width: max(calc(100% + 12px), 44px);
+  height: max(calc(100% + 12px), 44px);
 }
 :global(body.shelf) .plate :global(.weapon)::after {
-  inset: -10px -6px;
+  width: max(calc(100% + 16px), 44px);
+  height: max(calc(100% + 22px), 44px);
 }
 /* The piece her notebook page is about: a brass ring. */
 :global(body.shelf) .plate [data-ringed] {

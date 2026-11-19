@@ -362,7 +362,7 @@ Jigsaw tab runs `EndBoardPanel` unchanged inside the notebook. The look is `src/
   - Previews: `#dev/shelf-campaign-answer`, `-question`, `-later`, `-caught`, `-escaped`, `-earlier`,
     `-title`, `-opening`, `-opening-talk`, `#dev/shelf-guest-book`, `-empty`.
   - **Left**: her test of a whole campaign on her phone; the owner's midnight palette tuning list
-    (known: the Plan ribbon label is about 3.3:1 on teal); the motion (seal break, candle, page turn
+    (the ribbon labels were fixed 2026-11-20: darker Map/Answer ribbons, fainter sheen, about 4.9:1); the motion (seal break, candle, page turn
     onto chapter one) has only been seen as stills; then making Shelf the default look.
 - **Not in this plan**: the secret lever book, spine colours from the case code, solved cases
   arriving as books, sticker rewards (beyond the tick and paw stickers on page 3's labels). They

@@ -83,7 +83,7 @@ export const PREVIEWS: readonly PreviewInfo[] = [
   { id: 'shelf-tin', group: 'shelf-extras', about: 'The #shelf sticker tin open on a fixed code: 4 of 7 stickers lifted, the case line, Shake the tin and Stick them in', look: 'plain' },
   { id: 'shelf-guest-book', group: 'shelf-extras', about: 'The #shelf guest book with sample entries: totals in ink, a solved case and a caught campaign signed by the killer, an older pair, an escaped campaign that "left before dessert"', look: 'plain' },
   { id: 'shelf-guest-book-empty', group: 'shelf-extras', about: 'The #shelf guest book with nothing finished yet: "No one has signed yet."', look: 'plain' },
-  { id: 'shelf-labels', group: 'shelf-extras', about: 'The #shelf puzzle labels: every game at each level, a page ring, the finished stickers, a lifted label and the finale', look: 'plain' },
+  { id: 'shelf-labels', group: 'shelf-extras', about: 'The #shelf puzzle labels: every game at each level, a page folio, the finished stickers, a lifted label and the finale', look: 'plain' },
 ];
 
 /** What the plain #dev page lists: the case inspector, then every preview. */

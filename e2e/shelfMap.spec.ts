@@ -102,3 +102,46 @@ test('the Map: a drag still moves a counter and does not open the page', async (
   await expect(page.getByRole('region', { name: 'Your notebook' })).toBeHidden();
   await expect(plate.locator('[data-ringed]')).toHaveCount(0);
 });
+
+test('the Map: every counter and weapon has a touch area of at least 44 x 44, though it is drawn smaller', async ({ page }) => {
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, value);
+    },
+    { key: KEY, value: JSON.stringify({ ref, progress: emptyProgress(), historyId: 'h-e2e', playVersion: PLAY_VERSION }) },
+  );
+  await page.goto('/#shelf');
+  await page.getByRole('link', { name: /Your case, .*: continue/ }).click();
+  await page.getByRole('button', { name: 'Find a clue' }).click();
+  await page.getByRole('button', { name: 'Show the ribbons' }).click();
+  await page.getByRole('navigation', { name: 'Parts of the case' }).getByRole('button', { name: 'Map' }).click();
+  const plate = page.getByTestId('map-plate');
+  await expect(plate.locator('.counter').first()).toBeVisible();
+  // The piece's own box (what getBoundingClientRect sees) plus its invisible ::after, which is the touch area.
+  const areas = await plate.locator('button.counter, button.weapon').evaluateAll((els) =>
+    els.map((el) => {
+      const r = el.getBoundingClientRect();
+      const a = getComputedStyle(el, '::after');
+      return { name: el.getAttribute('aria-label') ?? '', w: Math.max(r.width, parseFloat(a.width) || 0), h: Math.max(r.height, parseFloat(a.height) || 0), weapon: el.classList.contains('weapon') };
+    }),
+  );
+  expect(areas.some((x) => x.weapon)).toBe(true);
+  expect(areas.some((x) => !x.weapon)).toBe(true);
+  for (const x of areas) {
+    expect(x.w, `${x.name} width`).toBeGreaterThanOrEqual(44);
+    expect(x.h, `${x.name} height`).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('the Map: the page scroller has no sideways overflow, so nothing is clipped at its right edge', async ({ page }) => {
+  await page.goto('/#dev/shelf-map');
+  const plate = page.getByTestId('map-plate');
+  await expect(plate.locator('.counter').first()).toBeVisible();
+  const m = await plate.evaluate((el) => {
+    let s: HTMLElement | null = el as HTMLElement;
+    while (s && getComputedStyle(s).overflowY !== 'auto') s = s.parentElement;
+    return s ? { scrollWidth: s.scrollWidth, clientWidth: s.clientWidth } : null;
+  });
+  expect(m).not.toBeNull();
+  expect(m!.scrollWidth).toBeLessThanOrEqual(m!.clientWidth);
+});

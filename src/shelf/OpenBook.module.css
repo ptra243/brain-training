@@ -126,8 +126,8 @@
   --ivory: #f3ead3;
   --brass: #d2a548;
   --r-case: #c99a3c;
-  --r-map: #4f7a54;
-  --r-answer: #9a5a32;
+  --r-map: #345238;
+  --r-answer: #6e4023;
   --verso: 6px;
   --pad-l: 0px;
   --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -149,8 +149,8 @@
   --ivory: #e6eddc;
   --brass: #c9ae62;
   --r-case: #b9a263;
-  --r-map: #4f8a80;
-  --r-answer: #7d5a52;
+  --r-map: #2d504a;
+  --r-answer: #5e433d;
 }
 :global(body.shelf) .app {
   position: absolute;
@@ -248,8 +248,11 @@
   box-sizing: border-box;
   background: var(--paper);
   border-radius: 0 3px 3px 0;
-  /* 30px at the top keeps every page's content below the ribbon pull strip (it ends 30px into the page). */
-  padding: 30px 10px 14px 14px;
+  /* 30px at the top keeps every page's content below the ribbon pull strip (it ends 30px into the page).
+     While the ribbons hang down, --room-pad adds the rest of their length (they end about 131px in) so nothing
+     she reads or taps sits under one. */
+  padding: calc(30px + var(--room-pad, 0px)) 10px 14px 14px;
+  transition: padding-top 0.2s;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -257,6 +260,9 @@
   font-family: var(--display);
   overflow: hidden;
   box-shadow: inset 14px 0 16px -10px rgba(60, 30, 10, 0.38);
+}
+:global(body.shelf) .book:has(.ribbons.open) {
+  --room-pad: 110px;
 }
 :global(body.shelf) .gutter {
   position: absolute;
@@ -316,9 +322,10 @@
 }
 
 /* ---------- Satin ribbons ---------- */
+/* The sheen is kept faint (16% white at its peak) so the ivory labels keep 4.5:1 on the map and answer ribbons. */
 :global(body.shelf) .satin {
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 16%, rgba(255, 255, 255, 0.34) 36%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.24) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 16%, rgba(255, 255, 255, 0.16) 36%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.24) 100%),
     linear-gradient(172deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.14) 46%, rgba(255, 255, 255, 0) 62%),
     var(--rib);
 }

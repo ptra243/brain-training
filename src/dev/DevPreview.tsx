@@ -394,7 +394,7 @@ function ShelfLabelsPreview() {
   const ref = 'K7QF2';
   const angle = (key: string) => labelAngle(ref, key);
   const cell = (note: string, label: ReactNode) => (
-    <li style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start', padding: '6px 14px 10px' }}>
+    <li style={{ display: 'flex', flexDirection: 'column', gap: 20, alignItems: 'flex-start', padding: '6px 14px 10px' }}>
       <span style={{ fontSize: 12, color: '#eadfc4' }}>{note}</span>
       {label}
     </li>
@@ -413,10 +413,10 @@ function ShelfLabelsPreview() {
           </li>
         ))}
       </ul>
-      {heading('No level, and a page ring')}
+      {heading('No level, and a page folio')}
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap' }}>
         {cell('No level', <PuzzleLabel game="cats" angle={angle('nolevel')} />)}
-        {cell('Page ring', <PuzzleLabel game="wordle" level="easy" page={14} angle={angle('ring')} />)}
+        {cell('Page folio', <PuzzleLabel game="wordle" level="easy" page={14} angle={angle('ring')} />)}
       </ul>
       {heading('Finished and lifted')}
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap' }}>

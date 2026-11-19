@@ -70,5 +70,5 @@
   grid-template-columns: 1fr;
 }
 :global(body.shelf) .plate :global(.floorplan-frame) {
-  margin: 0 -6px 0 -8px;
+  margin: 0;
 }

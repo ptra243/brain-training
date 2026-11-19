@@ -166,7 +166,7 @@
   border-radius: 0 0 3px 3px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   line-height: 17px;
   color: #2a1d0f;
@@ -196,7 +196,7 @@
   color: var(--foil);
 }
 :global(body.shelf) .note {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--foil);
 }
@@ -247,8 +247,9 @@
 :global(body.shelf) .tinTag {
   position: absolute;
   left: 50%;
-  bottom: -4px;
-  transform: translateX(-50%);
+  /* Above the lid, not over it: the gold star on the tin's front stays in full. */
+  bottom: 56px;
+  transform: translateX(-50%) rotate(-2deg);
   padding: 1px 6px 2px;
   background: #fbf4e2;
   border-radius: 2px;

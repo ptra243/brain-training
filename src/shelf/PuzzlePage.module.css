@@ -11,6 +11,9 @@
   --card: #fffcf3;
   --card-edge: #cbbd9c;
   --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  /* The game's own text and buttons read these two, so the page's type reaches inside the game. */
+  --serif: var(--display);
+  --sans: var(--display);
   position: fixed;
   inset: 0;
   z-index: 30;
@@ -167,6 +170,12 @@
 /* The page has its own bottom padding; the classic game's 2rem would add an empty strip. */
 :global(body.shelf) .main :global(.game-body) {
   padding-bottom: 0;
+  font-family: var(--display);
+  /* Garamond's default figures are old-style and proportional: keep numbers lining and even in the grids. */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+:global(body.shelf) .main :global(.game-body) :is(button, input, textarea, select) {
+  font-family: inherit;
 }
 
 /* The pencilled note over a half-heard clue. */
