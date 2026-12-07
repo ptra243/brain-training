@@ -102,6 +102,7 @@ Answer or Stickers); Nosing around follows the cat; the record shelf shows the g
 - **Campaign setup as the book's title page**, difficulty as three ribbon bookmarks instead of
   pickers.
 - **Her own notes**: let her type into the notebook (the mockup's handwriting is decoration).
+  Settled 2026-12-07 in `docs/her-notes.md`.
 - **The invitation theme**, kept for edges only: a "regrets" card after a wrong accusation ("The Uncle
   sends his regrets. He won't be joining you for dessert."), a thank-you note on solving, the guest
   book. Most of its charm is copy, so it can be layered on later.

@@ -51,31 +51,31 @@ Starting prompt:
 Read docs/night-mode.md ("Step 1 as built" and step 2). Brief the implementer on step 2: give palette.css's one-offs role names and fold them to about 40 tuneable tokens (screenshot every shelf-* preview before and after), then build the #dev/palette page with pickers, the palette switch and Copy CSS.
 ```
 
-## Session: Her own notes in the notebook (design)
-Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas; listed under "Unexplored ideas" in `docs/visual-theme.md`)
-Reads first: `src/shelf/Notebook.tsx`, `src/game/storage.ts`, `src/game/CLAUDE.md`.
-Goal: let her type a short note on each guest's notebook page (and maybe one for the case), saved with her moves. Notes never change a case. Settle where the field sits at 360 × 780, how it looks in the notebook style, and whether notes carry across campaign rounds, then build it on `#shelf`.
+## Session: Her own notes in the notebook
+Last touched: 2026-12-07 (design settled with the owner in `docs/her-notes.md`; nothing built)
+Reads first: `docs/her-notes.md`, `src/game/CLAUDE.md`, `docs/workflow.md`.
+Goal: a short note on each guest's page, a case note on the Guests tab, first lines in the Guests list and on the talk page, guest notes kept across campaign rounds. An optional saved field: no case changes, no prefix bump. `#shelf` only.
 Starting prompt:
 ```
-Read src/shelf/Notebook.tsx and how a case's moves are saved in src/game/storage.ts. Propose where her own notes go (which pages, how long, whether they carry across campaign rounds) with a quick mockup at 360px, settle it with me, then brief the implementer. #shelf only.
+Read docs/her-notes.md (settled). Write a handoff, brief the implementer on the save field and guards with node tests, then the shelf UI, then have browser-check look at the guest page, the Guests tab and the talk page at 360 × 780.
 ```
 
-## Session: A daily case and a streak (design)
-Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas)
-Reads first: `src/engine/caseRef.ts` (Quick codes, `codeFor`), `src/shelf/Bookcase.tsx`, `src/shelf/GuestBook.tsx`.
-Goal: one Quick case a day, its code picked from the date so it needs no backend, a book for it on the bookcase, and her streak in the guest book. Settle the difficulty (fixed, or one per weekday), what a missed day does to the streak, and how a revealed puzzle counts.
+## Session: A daily case and a streak
+Last touched: 2026-12-07 (design settled with the owner in `docs/daily-case.md`; nothing built)
+Reads first: `docs/daily-case.md`, `src/engine/CLAUDE.md`, `docs/art-guide.md` (the cup), `docs/workflow.md`.
+Goal: a Play case a day with a code from the date, its own save slot, a "Today's case" book, a silver streak cup on the top shelf (one missed day a week forgiven), and dailies in the guest book. No existing case changes. `#shelf` only.
 Starting prompt:
 ```
-Read src/engine/caseRef.ts and src/shelf/Bookcase.tsx. Propose the daily case: a Quick code from the date (no new seed text, so no existing case changes), its difficulty, where it sits on the bookcase, and the streak rules in the guest book. Settle it with me, then brief the implementer. #shelf only.
+Read docs/daily-case.md (settled). Brief the implementer in two parts: the date code, daily slot and streak logic in plain TS with node tests; then the daily book, the cup, the carry-on dialog and the guest-book entries, with #dev previews. Look-check with browser-check at 360 × 780.
 ```
 
-## Session: Play the same case, with a result to share (design)
-Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas; pairs well with the daily case above)
-Reads first: `src/engine/caseRef.ts` (case codes and names), `src/shelf/AnswerPage.tsx`, `src/game/storage.ts`.
-Goal: after a solve, a Share button sends a small result card from her phone (the case code, clues used, wrong guesses, cat hints, time) so the owner can play the same code and compare. It must never give away the answer. Settle what the card says, plain text or an image, and how a shared code opens on `#shelf`.
+## Session: Play the same case, with a result to share
+Last touched: 2026-12-07 (design settled with the owner in `docs/share-result.md`; nothing built; build after the daily case)
+Reads first: `docs/share-result.md`, `docs/daily-case.md`, `docs/workflow.md`.
+Goal: a spoiler-free plain-text result card shared from the answer page and guest-book entries (share sheet or copy), and a `#shelf/case/<code>` link that opens the same case. No compare screen, no time, no score.
 Starting prompt:
 ```
-Read src/shelf/AnswerPage.tsx and the case codes in src/engine/caseRef.ts. Propose the shared result card (what it says, with no spoilers; navigator.share with a copy fallback) and how a code sent to someone opens the same case on #shelf. Settle it with me, then brief the implementer.
+Read docs/share-result.md (settled). Brief the implementer: the card text function with node tests (including a no-spoiler test), the Share buttons, and the #shelf/case/<code> route with e2e. Look-check the answer page and guest book at 360 × 780.
 ```
 
 ## Session: Campaign in the puzzle book (design)
@@ -233,13 +233,13 @@ Starting prompt:
 Read docs/clear-the-dungeon.md. Go through its open questions with me one at a time, then prototype the solver and report how many seeded deals it wins per variant before briefing the implementer.
 ```
 
-## Session: Path puzzles, Mirrors then Railroad (design)
-Last touched: 2026-11-03
-Reads first: `docs/path-puzzles.md` (the shared engine, both games' pieces and levels, open questions).
-Goal: one grid-and-path engine, generated route-first so every seed is solvable; Mirrors as its first game, Railroad on the same engine after.
+## Session: Path puzzles, Follow the scent with the lantern (build)
+Last touched: 2026-12-07 (design settled and played: "Decided 2026-12-07" in the doc, prototype "Scent and lantern" linked there; first-time tutorial and the case's map decided, not built)
+Reads first: `docs/path-puzzles.md` (the "Decided 2026-12-07" section), `src/games/CLAUDE.md`.
+Goal: the engine in `src/games/` (pure TS, seeded `Rng`, tests that the answer wins and following hints wins), a `#dev` page, the board coloured by the case's floor plan, the first-time tutorial, then a clue game she can pick in a case. Mirrors alone comes later on the same engine.
 Starting prompt:
 ```
-Read docs/path-puzzles.md. Settle its open questions with me, then propose the engine's tile and tracer types and brief the implementer on the engine plus Mirrors easy.
+Read the "Decided 2026-12-07" section of docs/path-puzzles.md and src/games/CLAUDE.md. Propose the engine types for Follow the scent in src/games/ (ported from the prototype's model), then brief the implementer on the engine and its tests.
 ```
 
 ## Session: FreeCell (design)
