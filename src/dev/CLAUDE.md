@@ -204,6 +204,12 @@ What a look check judges on each:
   checked each line says Right or "No… I remember now.", the last line adds "After that I can't say.", and an ending card shows
   "That fits what I have.", "New clue" cards, the stand-in line and "You remembered N of M."; nothing names the watched
   guest; text wraps, no sideways scroll.
+- `scent`: Follow the scent on a generated house (baize page, playable, nothing saved): Easy / Medium / Hard buttons, the
+  house code and "New house", the cat's line, Lantern / Dog tabs (Medium and Hard only), the square board filling the width
+  (gold turning squares, dashed rings, brown paw trail stopping at "?" or "stops here", the dog at "scene", the "?" goal,
+  item words readable, dark squares black, the amber beam and mirrors on the Lantern tab), the counter line and bell buttons
+  (Medium, Hard), "Off you go", Hint / Undo / Solve (44px+), the key line; Solve asks "Show the answer?"; after a finish a
+  "Won with N hints" or "Answer shown" line. No sideways scroll at 360px, board squares about 45px or more on Hard.
 - `dogfight`: the dog fight board in each state, with a cat helper picker
   (light dev page).
 - `cases` (not a preview): the case inspector.

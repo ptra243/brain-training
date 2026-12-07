@@ -109,6 +109,23 @@ test('housekeeper preview', async ({ page }) => {
   await checkScreen(page, 'preview housekeeper');
 });
 
+test('scent preview', async ({ page }) => {
+  await page.goto('/#dev/scent');
+  await expect(page.getByRole('heading', { name: 'Follow the scent' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Off you go' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'The house' })).toBeVisible();
+  await checkScreen(page, 'preview scent easy');
+  await page.getByRole('button', { name: 'Hard' }).click();
+  await expect(page.getByRole('button', { name: 'Lantern' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Ask .* for a hint/ })).toBeVisible();
+  await checkScreen(page, 'preview scent hard');
+  await page.getByRole('button', { name: 'Solve' }).click();
+  await page.getByRole('button', { name: 'Show me' }).click();
+  await page.getByRole('button', { name: 'Off you go' }).click();
+  await expect(page.getByTestId('scent-result')).toHaveText('Answer shown');
+  await expect(page.getByRole('status').first()).toContainText('Found it');
+});
+
 test('shelf-ribbons preview', async ({ page }) => {
   await page.goto('/#dev/shelf-ribbons');
   await expect(page.getByRole('heading', { name: 'Find a clue' })).toBeVisible();
