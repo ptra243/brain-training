@@ -234,13 +234,13 @@ Read docs/clear-the-dungeon.md. Go through its open questions with me one at a t
 ```
 
 ## Session: Path puzzles, Follow the scent with the lantern (build)
-Last touched: 2026-12-07 (engine done: `src/games/scent.ts` with tests and `scent.sweep.ts`, 300 seeds per level pass; no UI yet)
-Reads first: `docs/path-puzzles.md` (the "Decided 2026-12-07" section), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (types and API).
-Done: the engine (pure TS, seeded `Rng`, moves-only save `ScentSave`, hints as data with `fix` moves, item slots not words). Open question: a bell pull is refused as `'dark'` when any of its pieces is dark and unlit (the prototype let it turn); confirm with the owner.
-Left: item words in `src/content/`, the board component and a `#dev` page, the board coloured by the case's floor plan, the first-time tutorial, then a clue game she can pick in a case (`MINIGAMES`, case check). Mirrors alone comes later on the same engine.
+Last touched: 2026-12-07 (engine and board done; playable at `#dev/scent`, look-checked at 360 × 780)
+Reads first: `docs/path-puzzles.md` (the "Decided 2026-12-07" section), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (types and API), `src/game/games/ScentGame.tsx` (props, the unused `roomTint`).
+Done: the engine (`src/games/scent.ts`, moves-only save `ScentSave`, hints as data with `fix` moves, item slots not words), item words in `src/content/scent.ts`, the cat's lines in `scentUi.ts`, the board `ScentGame.tsx` (`GameProps<ScentHouse, ScentSave>`), the `#dev/scent` page and its e2e landmark. Open question: a bell pull is refused as `'dark'` when any of its pieces is dark and unlit (the prototype let it turn); confirm with the owner.
+Left, in order: the owner plays `#dev/scent` on her phone; the board coloured by the case's floor plan (`roomTint`, room names); the first-time tutorial (4×4 house, three cat-led steps, seen-once flag); then a clue game she can pick in a case (`MINIGAMES`, registry, `PLAY_ROLLED` last, case check over all three levels). Mirrors alone comes later on the same engine.
 Starting prompt:
 ```
-Read the "Decided 2026-12-07" section of docs/path-puzzles.md, src/games/CLAUDE.md and the types at the top of src/games/scent.ts. Brief the implementer on the Follow the scent board component and a #dev page (look and moves as in the prototype "Scent and lantern", linked in the doc), with the item words in src/content/.
+Read the "Decided 2026-12-07" section of docs/path-puzzles.md ("The case's map"), src/games/CLAUDE.md and the props of src/game/games/ScentGame.tsx. Propose how the Follow the scent board takes the case's floor plan (room under each square's centre, room colours and names), then brief the implementer on it.
 ```
 
 ## Session: FreeCell (design)
