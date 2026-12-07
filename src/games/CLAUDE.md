@@ -93,3 +93,11 @@ Pure puzzle logic, no React. Components live in `src/game/games/`.
   carries the cat on to where the move was going and never gives `steps`, a
   loss slides it; `nosingBounds` models the stop, so turn bounds hold.
   Nosing bots end the fight with `skipDog` (pass or fail) and do not play the cards. Fight fairness is only `dogFightSweeps.ts`, which does not build a nosing board.
+- **Follow the scent** (`scent.ts`; design in `docs/path-puzzles.md`, "Decided
+  2026-12-07"): generated answer first, then scrambled; the only win is the dog
+  reaching the hiding place. The save is only her moves (`ScentSave`: turn,
+  pull, mirror tap), replayed by `scentView`. Items are slots
+  (`{ kind, n }`); their words go in `src/content/`. `scentHint` returns the
+  problem and its `fix` moves; the UI owns the cat's three steps. Tests and the
+  300-seed sweep (`scentSweeps.ts`, `scent.sweep.ts`) check the answer wins,
+  the start doesn't, toys stay dark, dark squares are lit, and hints win.

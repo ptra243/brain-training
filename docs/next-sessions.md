@@ -234,12 +234,13 @@ Read docs/clear-the-dungeon.md. Go through its open questions with me one at a t
 ```
 
 ## Session: Path puzzles, Follow the scent with the lantern (build)
-Last touched: 2026-12-07 (design settled and played: "Decided 2026-12-07" in the doc, prototype "Scent and lantern" linked there; first-time tutorial and the case's map decided, not built)
-Reads first: `docs/path-puzzles.md` (the "Decided 2026-12-07" section), `src/games/CLAUDE.md`.
-Goal: the engine in `src/games/` (pure TS, seeded `Rng`, tests that the answer wins and following hints wins), a `#dev` page, the board coloured by the case's floor plan, the first-time tutorial, then a clue game she can pick in a case. Mirrors alone comes later on the same engine.
+Last touched: 2026-12-07 (engine done: `src/games/scent.ts` with tests and `scent.sweep.ts`, 300 seeds per level pass; no UI yet)
+Reads first: `docs/path-puzzles.md` (the "Decided 2026-12-07" section), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (types and API).
+Done: the engine (pure TS, seeded `Rng`, moves-only save `ScentSave`, hints as data with `fix` moves, item slots not words). Open question: a bell pull is refused as `'dark'` when any of its pieces is dark and unlit (the prototype let it turn); confirm with the owner.
+Left: item words in `src/content/`, the board component and a `#dev` page, the board coloured by the case's floor plan, the first-time tutorial, then a clue game she can pick in a case (`MINIGAMES`, case check). Mirrors alone comes later on the same engine.
 Starting prompt:
 ```
-Read the "Decided 2026-12-07" section of docs/path-puzzles.md and src/games/CLAUDE.md. Propose the engine types for Follow the scent in src/games/ (ported from the prototype's model), then brief the implementer on the engine and its tests.
+Read the "Decided 2026-12-07" section of docs/path-puzzles.md, src/games/CLAUDE.md and the types at the top of src/games/scent.ts. Brief the implementer on the Follow the scent board component and a #dev page (look and moves as in the prototype "Scent and lantern", linked in the doc), with the item words in src/content/.
 ```
 
 ## Session: FreeCell (design)
