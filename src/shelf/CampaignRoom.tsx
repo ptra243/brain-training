@@ -27,13 +27,13 @@ export interface TalkRequest {
 function Candle({ lit }: { lit: boolean }) {
   return (
     <svg width="16" height="38" viewBox="0 0 16 38" aria-hidden="true" className={styles.candle}>
-      <rect x="4" y="16" width="8" height="20" rx="1.5" fill="#f3ead3" stroke="#6b5a3a" strokeWidth="1" />
-      <path d="M4.5 22h7" stroke="#d9c9a0" strokeWidth="1" />
-      <path d="M8 16v-3" stroke="#2a2118" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="4" y="16" width="8" height="20" rx="1.5" strokeWidth="1" style={{ fill: 'var(--sh-ivory)', stroke: 'var(--sh-ink-soft)' }} />
+      <path d="M4.5 22h7" strokeWidth="1" style={{ stroke: 'var(--sh-candle-wax-line)' }} />
+      <path d="M8 16v-3" strokeWidth="1.2" strokeLinecap="round" style={{ stroke: 'var(--sh-ink)' }} />
       {lit ? (
-        <path d="M8 3c2.6 3 3.4 5.2 3.4 6.8A3.4 3.4 0 0 1 8 13.2a3.4 3.4 0 0 1-3.4-3.4C4.6 8 6.3 6.6 8 3z" fill="#e8b23c" stroke="#b9791f" strokeWidth="0.8" />
+        <path d="M8 3c2.6 3 3.4 5.2 3.4 6.8A3.4 3.4 0 0 1 8 13.2a3.4 3.4 0 0 1-3.4-3.4C4.6 8 6.3 6.6 8 3z" strokeWidth="0.8" style={{ fill: 'var(--sh-flame)', stroke: 'var(--sh-candle-flame-stroke)' }} />
       ) : (
-        <path d="M8 12c-2-1.6 2-3 0-5s1.8-2.6 1-4.6" fill="none" stroke="#8d8676" strokeWidth="0.9" strokeLinecap="round" opacity="0.8" />
+        <path d="M8 12c-2-1.6 2-3 0-5s1.8-2.6 1-4.6" fill="none" strokeWidth="0.9" strokeLinecap="round" opacity="0.8" style={{ stroke: 'var(--sh-room-smoke)' }} />
       )}
     </svg>
   );

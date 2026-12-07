@@ -1,5 +1,6 @@
 // One #dev/<id> preview, full viewport. Every button does nothing: a preview never saves or leaves the page.
 
+import '../shelf/palette.css'; // the #shelf colour tokens, for every shelf preview below
 import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { cats, content } from '../content/index.ts';
 import { isSceneGame } from '../engine/gameKinds.ts';

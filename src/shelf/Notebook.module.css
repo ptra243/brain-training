@@ -8,10 +8,10 @@
   z-index: 40;
   pointer-events: none;
   --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-  --kraft: #b98a5a;
-  --ring: #5b4a3a;
-  --ink-n: #2a2a3a;
-  --pencil-n: #a8322d;
+  --kraft: var(--sh-notebook-kraft);
+  --ring: var(--sh-notebook-ring);
+  --ink-n: var(--sh-ink-pencil);
+  --pencil-n: var(--sh-pencil);
 }
 :global(body.shelf) .root[hidden] {
   display: none;
@@ -21,7 +21,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 :global(body.shelf) .root button:focus-visible {
-  outline: 3px solid #fff4cf;
+  outline: 3px solid var(--sh-ring-light);
   outline-offset: -3px;
 }
 :global(body.shelf) .panel:focus {
@@ -64,8 +64,8 @@
   border: 0;
   border-radius: 10px 10px 0 0;
   background: var(--kraft);
-  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
-  color: #2a1f14;
+  box-shadow: 0 -4px 14px rgb(var(--sh-shadow) / .35);
+  color: var(--sh-notebook-peek-color);
   cursor: pointer;
   transition: opacity 120ms;
 }
@@ -86,7 +86,7 @@
 :global(body.shelf) .scrim {
   position: absolute;
   inset: 0;
-  background: rgba(20, 14, 8, 0.42);
+  background: var(--sh-notebook-scrim-bg);
   opacity: 0;
   pointer-events: none;
   transition: opacity 250ms ease-out;
@@ -108,7 +108,7 @@
   padding: 8px 5px 0;
   border-radius: 10px 10px 0 0;
   background: var(--kraft);
-  box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 -8px 22px rgb(var(--sh-shadow) / .45);
   transform: translateY(100%);
   visibility: hidden;
   transition: transform 250ms ease-out, visibility 0s linear 250ms;
@@ -134,19 +134,19 @@
   flex-direction: column;
   /* One paper square; the grid's cells are three squares a side (see .grid). */
   --square: 15px;
-  background-color: #fbf7ea;
-  background-image: linear-gradient(rgba(80, 120, 170, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(80, 120, 170, 0.16) 1px, transparent 1px);
+  background-color: var(--sh-paper-pale);
+  background-image: linear-gradient(var(--sh-notebook-paper-bg) 1px, transparent 1px), linear-gradient(90deg, var(--sh-notebook-paper-bg) 1px, transparent 1px);
   background-size: var(--square) var(--square);
   border-radius: 4px 4px 0 0;
   color: var(--ink-n);
   /* The casebook pieces inside read these. */
-  --baize: #fbf7ea;
-  --baize-deep: #f1ead3;
-  --baize-line: #d3c6a6;
-  --on-baize: #2a2a3a;
-  --on-baize-soft: #55615f;
-  --card: #fffcf3;
-  --card-edge: #cbbd9c;
+  --baize: var(--sh-paper-pale);
+  --baize-deep: var(--sh-paper-tint);
+  --baize-line: var(--sh-paper-edge);
+  --on-baize: var(--sh-ink-pencil);
+  --on-baize-soft: var(--sh-slate-soft);
+  --card: var(--sh-card);
+  --card-edge: var(--sh-card-edge);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 :global(body.shelf) .handle {
@@ -168,11 +168,11 @@
   width: 44px;
   height: 5px;
   border-radius: 3px;
-  background: #c9bd9f;
+  background: var(--sh-paper-rule);
 }
 :global(body.shelf) .handleText {
   font-size: 12px;
-  color: #6b6458;
+  color: var(--sh-ink-grey);
 }
 
 :global(body.shelf) .scroll {
@@ -198,8 +198,8 @@
 :global(body.shelf) .tabs {
   flex: none;
   display: flex;
-  border-top: 1px solid rgba(42, 42, 58, 0.18);
-  background: #fbf7ea;
+  border-top: 1px solid var(--sh-grid-striphouse-border);
+  background: var(--sh-paper-pale);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 :global(body.shelf) .tabs button {
@@ -212,7 +212,7 @@
   font-family: var(--hand);
   font-weight: 700;
   font-size: 26px;
-  color: #6b6458;
+  color: var(--sh-ink-grey);
 }
 :global(body.shelf) .tabs button[aria-current='page'] {
   color: var(--ink-n);
@@ -254,7 +254,7 @@
 }
 :global(body.shelf) .note {
   font-weight: 400;
-  color: #55615f;
+  color: var(--sh-slate-soft);
 }
 :global(body.shelf) .where {
   font-weight: 400;
@@ -306,7 +306,7 @@
   gap: 12px;
   padding: 4px 8px;
   border: 0;
-  border-bottom: 1px solid rgba(42, 42, 58, 0.15);
+  border-bottom: 1px solid var(--sh-notebook-row-border);
   background: none;
   text-align: left;
   cursor: pointer;
@@ -319,11 +319,11 @@
   position: relative;
 }
 :global(body.shelf) .clues :global(.clue) {
-  background: #fffcf3;
+  background: var(--sh-card);
 }
 :global(body.shelf) .pawed {
   border-radius: 6px;
-  box-shadow: 0 0 0 3px #d2a548;
+  box-shadow: 0 0 0 3px var(--sh-brass);
 }
 :global(body.shelf) .pawed > :global(.paw) {
   position: absolute;
@@ -332,7 +332,7 @@
   z-index: 1;
   width: 22px;
   height: 22px;
-  color: #9a7425;
+  color: var(--sh-brass-dark);
 }
 
 /* A weapon's line icon in a round brass-edged badge, the size of a guest's counter. */
@@ -344,9 +344,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 3px solid #d2a548;
-  background: #f8f1df;
-  box-shadow: 0 2px 0 #9a7425;
+  border: 3px solid var(--sh-brass);
+  background: var(--sh-paper);
+  box-shadow: 0 2px 0 var(--sh-brass-dark);
   color: var(--ink-n);
 }
 :global(body.shelf) .badge :global(.item-icon) {
@@ -363,7 +363,7 @@
   --cell: calc(3 * var(--square));
   overflow-x: auto;
   /* A soft shadow on the right edge says the grid scrolls sideways. */
-  background: linear-gradient(to left, rgba(60, 40, 20, 0.22), transparent 14px) no-repeat;
+  background: linear-gradient(to left, var(--sh-notebook-grid-bg), transparent 14px) no-repeat;
 }
 /* The instructions wrap within the page, and stay put while the grid scrolls under them. */
 :global(body.shelf) .grid :global(.hint) {
@@ -435,7 +435,7 @@
 }
 :global(body.shelf) .grid :global(.logic-grid td) {
   /* Inked lines, so the pale squares read as paper rather than a second grid. */
-  border-color: rgba(43, 36, 28, 0.55);
+  border-color: var(--sh-notebook-logic-grid-border);
 }
 :global(body.shelf) .grid :global(.logic-grid .mark),
 :global(body.shelf) .grid :global(.logic-grid .axis-label.row-label) {
@@ -490,9 +490,9 @@
 :global(body.shelf) .rooms button {
   min-height: 44px;
   padding: 0 14px;
-  border: 1.5px solid rgba(42, 42, 58, 0.45);
+  border: 1.5px solid var(--sh-notebook-rooms-border);
   border-radius: 6px;
-  background: #fffcf3;
+  background: var(--sh-card);
   color: var(--ink-n);
   cursor: pointer;
   font-family: var(--hand);
@@ -502,7 +502,7 @@
 :global(body.shelf) .rooms button.here {
   border-color: var(--pencil-n);
   box-shadow: 0 0 0 1.5px var(--pencil-n);
-  background: #fff4cf;
+  background: var(--sh-ring-light);
 }
 
 /* ---------- Accuse: a printed button apart from the room list ---------- */
@@ -513,10 +513,10 @@
   margin-top: 14px;
   min-height: 48px;
   padding: 6px 18px;
-  border: 2px solid #a8322d;
+  border: 2px solid var(--sh-pencil);
   border-radius: 24px;
   background: transparent;
-  color: #a8322d;
+  color: var(--sh-pencil);
   cursor: pointer;
   font-family: var(--hand);
   font-weight: 700;
@@ -544,7 +544,7 @@
 }
 :global(body.shelf) .sheetHead em {
   font-size: 14px;
-  color: #55615f;
+  color: var(--sh-slate-soft);
 }
 /* The tray stays pinned to the foot of the scrolling page, just above the tabs: two rows of 44px that
    scroll sideways. The pieces pan sideways with a finger and are dragged by moving up or down. */
@@ -566,15 +566,15 @@
   box-sizing: border-box;
   padding: 6px 8px;
   border: 0;
-  border-top: 2px dashed #c9bd9f;
+  border-top: 2px dashed var(--sh-paper-rule);
   border-radius: 0;
-  background-color: #e6ecee;
-  background-image: repeating-linear-gradient(135deg, rgba(120, 140, 150, 0.08) 0 2px, transparent 2px 8px);
-  box-shadow: 0 -6px 10px -6px rgba(0, 0, 0, 0.25);
+  background-color: var(--sh-notebook-cb-tray-bg);
+  background-image: repeating-linear-gradient(135deg, var(--sh-notebook-cb-tray-bg-2) 0 2px, transparent 2px 8px);
+  box-shadow: 0 -6px 10px -6px rgb(var(--sh-shadow) / .25);
   min-height: 0;
 }
 :global(body.shelf) .jigsaw :global(.cb-tray.over) {
-  background-color: #dfe8d8;
+  background-color: var(--sh-notebook-over-bg);
 }
 /* A sticker is its piece beside its name (the classic caption), so she can tell which is which. */
 :global(body.shelf) .jigsaw :global(.cb-tpiece) {
@@ -645,11 +645,11 @@
   height: 22px;
   box-sizing: border-box;
   pointer-events: none;
-  background: #fff6d6;
-  border: 1px solid #cbbd9c;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  background: var(--sh-slip);
+  border: 1px solid var(--sh-card-edge);
+  box-shadow: 0 2px 5px rgb(var(--sh-shadow) / .3);
   opacity: 0;
-  background-image: linear-gradient(#c9bd9f 1px, transparent 1px);
+  background-image: linear-gradient(var(--sh-paper-rule) 1px, transparent 1px);
   background-size: 100% 6px;
   background-position: 0 5px;
 }

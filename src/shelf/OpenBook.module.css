@@ -7,13 +7,13 @@
   inset: 0;
   z-index: 20;
   overflow: hidden;
-  background: rgba(58, 36, 20, 0.5);
+  background: var(--sh-book-stage-bg);
   animation: dim 500ms ease-out both;
 }
 /* Only the backdrop fades in; the flying book stays solid so it hides the shelf behind it. */
 @keyframes dim {
-  from { background-color: rgba(58, 36, 20, 0); }
-  to { background-color: rgba(58, 36, 20, 0.5); }
+  from { background-color: var(--sh-book-root-bg); }
+  to { background-color: var(--sh-book-stage-bg); }
 }
 
 /* Full size at rest. --dx, --dy, --sx and --sy put it back over the book's slot at the start. */
@@ -53,19 +53,19 @@
   transform-origin: left center;
   backface-visibility: hidden;
   pointer-events: none;
-  box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.28), inset 5px 0 0 rgba(255, 255, 255, 0.1), 0 10px 26px rgba(0, 0, 0, 0.5);
+  box-shadow: inset -6px 0 0 rgb(var(--sh-shadow) / .28), inset 5px 0 0 rgb(var(--sh-sheen) / .1), 0 10px 26px rgb(var(--sh-shadow) / .5);
   animation: swing 700ms cubic-bezier(0.6, 0, 0.25, 1) 720ms both;
 }
 @keyframes swing {
   from { transform: rotateY(0deg); }
   to { transform: rotateY(-180deg); }
 }
-:global(body.shelf) .quick { background: linear-gradient(90deg, #7a1c33, #8c2340 60%, #6c1830); }
-:global(body.shelf) .fresh { background: linear-gradient(90deg, #2d5a4c, #386b5b 60%, #2a5144); }
+:global(body.shelf) .quick { background: linear-gradient(90deg, var(--sh-book-quick-bg), var(--sh-book-quick-bg-2) 60%, var(--sh-book-quick-bg-3)); }
+:global(body.shelf) .fresh { background: linear-gradient(90deg, var(--sh-book-fresh-bg), var(--sh-book-fresh-bg-2) 60%, var(--sh-book-fresh-bg-3)); }
 :global(body.shelf) .frame {
   position: absolute;
   inset: 22px 20px;
-  border: 3px double #e8c66a;
+  border: 3px double var(--sh-brass-light);
   opacity: 0.8;
 }
 :global(body.shelf) .coverTitle {
@@ -78,7 +78,7 @@
   line-height: 1.15;
   text-align: center;
   overflow-wrap: anywhere;
-  color: #e8c66a;
+  color: var(--sh-brass-light);
 }
 :global(body.shelf) .long { font-size: 38px; }
 :global(body.shelf) .coverSeal {
@@ -89,8 +89,8 @@
   height: 56px;
   margin-left: -28px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #d4524a, #a8322d 60%, #8a2620);
-  box-shadow: inset 0 0 0 8px #8a2620;
+  background: radial-gradient(circle at 35% 30%, var(--sh-wax-light), var(--sh-pencil) 60%, var(--sh-wax));
+  box-shadow: inset 0 0 0 8px var(--sh-wax);
 }
 
 /* Reduced motion: no flight and no cover, just the page. */
@@ -112,45 +112,27 @@
   overscroll-behavior-y: none;
 }
 
-/* The book's colours. A turning leaf is added to body, outside .app, so it needs them too
-   (without them its paper is see-through). */
+/* The book's colours come from palette.css (--sh-live-*, which midnight swaps). A turning leaf is added to
+   body, outside .app, so it needs them too. They stay on .app and .leaf, not body: the classic game on
+   the puzzle page reads --ink and --brass of its own. */
 :global(body.shelf) .app,
 :global(body.shelf) .leaf {
-  --felt: #3a7058;
-  --felt-deep: #2c5745;
-  --cover-red: #8a2e3b;
-  --paper: #f8f1df;
-  --page-line: #e4d8bb;
-  --ink: #2a2118;
-  --ink-soft: #6b5a3a;
-  --ivory: #f3ead3;
-  --brass: #d2a548;
-  --r-case: #c99a3c;
-  --r-map: #345238;
-  --r-answer: #6e4023;
+  --felt: var(--sh-live-felt);
+  --felt-deep: var(--sh-live-felt-deep);
+  --cover-red: var(--sh-live-cover-red);
+  --paper: var(--sh-live-paper);
+  --page-line: var(--sh-live-page-line);
+  --ink: var(--sh-live-ink);
+  --ink-soft: var(--sh-live-ink-soft);
+  --ivory: var(--sh-live-ivory);
+  --brass: var(--sh-live-brass);
+  --r-case: var(--sh-live-r-case);
+  --r-map: var(--sh-live-r-map);
+  --r-answer: var(--sh-live-r-answer);
   --verso: 6px;
   --pad-l: 0px;
   --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-/* Midnight green, for the Midnight and 3am chapters (no existing palette: docs/visual-theme.md only names it).
-   The felt goes to deep night green, the cover to dark spruce, and the paper to a cool pale green so the
-   ink, the label cards and every game drawn for light paper stay readable. The class is on body so the
-   turning leaf, which lives outside .app, takes it too. */
-:global(body.shelf).midnight .app,
-:global(body.shelf).midnight .leaf {
-  --felt: #1f4640;
-  --felt-deep: #122b28;
-  --cover-red: #1b3d38;
-  --paper: #e9efe2;
-  --page-line: #c3d1bf;
-  --ink: #17231f;
-  --ink-soft: #4a5f55;
-  --ivory: #e6eddc;
-  --brass: #c9ae62;
-  --r-case: #b9a263;
-  --r-map: #2d504a;
-  --r-answer: #5e433d;
 }
 :global(body.shelf) .app {
   position: absolute;
@@ -191,8 +173,8 @@
   padding: 0;
   font: inherit;
   color: inherit;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(243, 234, 211, 0.25);
+  background: rgb(var(--sh-shadow) / .18);
+  border: 1px solid var(--sh-book-round-border);
   cursor: pointer;
 }
 :global(body.shelf) .caseTitle {
@@ -219,7 +201,7 @@
   background: var(--cover-red);
   border-radius: 0 8px 8px 0;
   padding: 8px 8px 8px 0;
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 30px rgb(var(--sh-shadow) / .45);
 }
 :global(body.shelf) .spread {
   position: relative;
@@ -231,8 +213,8 @@
   width: var(--verso);
   border-radius: 0;
   background:
-    repeating-linear-gradient(90deg, rgba(120, 90, 50, 0.16) 0 1px, transparent 1px 3px) left / 5px 100% no-repeat,
-    linear-gradient(90deg, #eee3c7 0%, #f5ecd6 30%, #eadcbc 72%, #cdb98f 100%);
+    repeating-linear-gradient(90deg, var(--sh-book-verso-bg) 0 1px, transparent 1px 3px) left / 5px 100% no-repeat,
+    linear-gradient(90deg, var(--sh-book-verso-bg-2) 0%, var(--sh-book-verso-bg-3) 30%, var(--sh-book-verso-bg-4) 72%, var(--sh-book-verso-bg-5) 100%);
 }
 /* The turning leaf may swing out to the left but never up over the header. */
 :global(body.shelf) .pages {
@@ -259,7 +241,7 @@
   color: var(--ink);
   font-family: var(--display);
   overflow: hidden;
-  box-shadow: inset 14px 0 16px -10px rgba(60, 30, 10, 0.38);
+  box-shadow: inset 14px 0 16px -10px var(--sh-title-paper-shadow);
 }
 :global(body.shelf) .book:has(.ribbons.open) {
   --room-pad: 110px;
@@ -272,7 +254,7 @@
   pointer-events: none;
   left: calc(var(--pad-l) + var(--verso) - 9px);
   width: 18px;
-  background: linear-gradient(90deg, rgba(60, 35, 12, 0) 0, rgba(60, 35, 12, 0.32) 48%, rgba(255, 248, 230, 0.25) 56%, rgba(60, 35, 12, 0) 100%);
+  background: linear-gradient(90deg, var(--sh-book-gutter-bg) 0, var(--sh-book-gutter-bg-2) 48%, var(--sh-book-gutter-bg-3) 56%, var(--sh-book-gutter-bg) 100%);
 }
 
 :global(body.shelf) .leaf {
@@ -289,8 +271,8 @@
 :global(body.shelf) .leaf .page.back {
   transform: rotateY(180deg);
   border-radius: 3px 0 0 3px;
-  box-shadow: inset -14px 0 16px -10px rgba(60, 30, 10, 0.38);
-  background: linear-gradient(90deg, #efe4c8, var(--paper) 40%);
+  box-shadow: inset -14px 0 16px -10px var(--sh-title-paper-shadow);
+  background: linear-gradient(90deg, var(--sh-book-back-bg), var(--paper) 40%);
 }
 :global(body.shelf) .page.blank > * {
   visibility: hidden;
@@ -303,7 +285,7 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(to left, rgba(60, 30, 10, 0.5), rgba(60, 30, 10, 0) 65%);
+  background: linear-gradient(to left, var(--sh-book-shade-bg), var(--sh-book-shade-bg-2) 65%);
 }
 :global(body.shelf) .under {
   position: absolute;
@@ -311,7 +293,7 @@
   z-index: 4;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(to right, rgba(40, 20, 8, 0.45), rgba(40, 20, 8, 0) 70%);
+  background: linear-gradient(to right, var(--sh-book-under-bg), var(--sh-book-under-bg-2) 70%);
 }
 
 /* ---------- On the pages ---------- */
@@ -325,8 +307,8 @@
 /* The sheen is kept faint (16% white at its peak) so the ivory labels keep 4.5:1 on the map and answer ribbons. */
 :global(body.shelf) .satin {
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0) 16%, rgba(255, 255, 255, 0.16) 36%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.24) 100%),
-    linear-gradient(172deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.14) 46%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(90deg, rgb(var(--sh-shadow) / .3) 0, rgb(var(--sh-shadow) / 0) 16%, rgb(var(--sh-sheen) / .16) 36%, rgb(var(--sh-sheen) / .05) 50%, rgb(var(--sh-shadow) / 0) 68%, rgb(var(--sh-shadow) / .24) 100%),
+    linear-gradient(172deg, rgb(var(--sh-sheen) / 0) 30%, rgb(var(--sh-sheen) / .14) 46%, rgb(var(--sh-sheen) / 0) 62%),
     var(--rib);
 }
 :global(body.shelf) .satin[data-i='0'] { --rib: var(--r-case); --rib-ink: var(--ink); }
@@ -358,7 +340,7 @@
   inset: 8px 8px 8px var(--pad-l);
   z-index: 18;
   touch-action: none;
-  background: rgba(42, 33, 24, 0.12);
+  background: var(--sh-book-scrim-bg);
   border-radius: 3px;
 }
 :global(body.shelf) .ribbons {
@@ -380,7 +362,7 @@
   height: 190px;
   flex: none;
   clip-path: inset(0 -24px -40px -24px);
-  filter: drop-shadow(0 2px 2px rgba(40, 20, 5, 0.32)) drop-shadow(1px 7px 6px rgba(40, 20, 5, 0.16));
+  filter: drop-shadow(0 2px 2px var(--sh-title-slot-filter)) drop-shadow(1px 7px 6px var(--sh-title-slot-filter-2));
 }
 /* Where the ribbon bends over the top edge of the page. */
 :global(body.shelf) .slot::after {
@@ -391,7 +373,7 @@
   right: 0;
   height: 9px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 10, 4, 0.5), rgba(20, 10, 4, 0.12) 60%, rgba(255, 250, 235, 0.2) 80%, rgba(255, 250, 235, 0));
+  background: linear-gradient(180deg, var(--sh-book-slot-bg), var(--sh-book-slot-bg-2) 60%, var(--sh-book-slot-bg-3) 80%, var(--sh-book-slot-bg-4));
   clip-path: inset(0);
   transition: opacity 0.2s;
 }
@@ -437,7 +419,7 @@
   bottom: -16px;
   left: calc(var(--pad-l) + var(--verso) - 7px);
   width: 14px;
-  filter: drop-shadow(1px 1px 1.5px rgba(40, 20, 5, 0.35));
+  filter: drop-shadow(1px 1px 1.5px var(--sh-book-crease-filter));
 }
 :global(body.shelf) .crease span {
   position: absolute;
@@ -448,11 +430,11 @@
 /* Midnight green: the left sliver and a turning leaf's back are painted with fixed creams, so they follow. */
 :global(body.shelf).midnight .verso {
   background:
-    repeating-linear-gradient(90deg, rgba(30, 70, 60, 0.18) 0 1px, transparent 1px 3px) left / 5px 100% no-repeat,
-    linear-gradient(90deg, #d9e4d3 0%, #e4ecdc 30%, #d3dfcc 72%, #a9bba6 100%);
+    repeating-linear-gradient(90deg, var(--sh-book-verso-bg-6) 0 1px, transparent 1px 3px) left / 5px 100% no-repeat,
+    linear-gradient(90deg, var(--sh-book-verso-bg-7) 0%, var(--sh-book-verso-bg-8) 30%, var(--sh-book-verso-bg-9) 72%, var(--sh-book-verso-bg-10) 100%);
 }
 :global(body.shelf).midnight .leaf .page.back {
-  background: linear-gradient(90deg, #d8e3d2, var(--paper) 40%);
+  background: linear-gradient(90deg, var(--sh-book-back-bg-2), var(--paper) 40%);
 }
 
 /* Chapter one's opening and the title page: no ribbons hang from the top of the book (as on a puzzle page). */

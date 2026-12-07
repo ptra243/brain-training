@@ -34,6 +34,7 @@ interface Props {
   backTo?: string;
 }
 
+// Web Animations keyframes can't read tokens: these two are --sh-felt (#3a7058) as rgb and fully clear. Keep them in step.
 const BACKDROP = 'rgb(58, 112, 88)';
 const BACKDROP_CLEAR = 'rgba(58, 112, 88, 0)';
 const EASE = 'ease-in-out';

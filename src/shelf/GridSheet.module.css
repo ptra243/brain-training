@@ -10,9 +10,9 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background: #f1ead3;
-  border-top: 2px solid #c9bd9f;
-  box-shadow: 0 -6px 12px -6px rgba(0, 0, 0, 0.3);
+  background: var(--sh-paper-tint);
+  border-top: 2px solid var(--sh-paper-rule);
+  box-shadow: 0 -6px 12px -6px rgb(var(--sh-shadow) / .3);
   color: var(--ink-n);
 }
 :global(body.shelf) .strip {
@@ -44,7 +44,7 @@
   flex: none;
   min-width: 88px;
   padding: 0 14px;
-  border-left: 1px solid rgba(42, 42, 58, 0.18) !important;
+  border-left: 1px solid var(--sh-grid-striphouse-border) !important;
 }
 
 :global(body.shelf) .isOpen.cluesFace {
@@ -56,7 +56,7 @@
 :global(body.shelf) .bar {
   flex: none;
   display: flex;
-  border-bottom: 1px solid rgba(42, 42, 58, 0.18);
+  border-bottom: 1px solid var(--sh-grid-striphouse-border);
 }
 :global(body.shelf) .bar button {
   flex: 1;
@@ -69,7 +69,7 @@
   text-underline-offset: 5px;
 }
 :global(body.shelf) .bar .close {
-  color: #6b6458;
+  color: var(--sh-ink-grey);
 }
 :global(body.shelf) .body {
   flex: 1;
@@ -93,7 +93,7 @@
   gap: 8px;
 }
 :global(body.shelf) .body :global(.clue) {
-  background: #fffcf3;
+  background: var(--sh-card);
 }
 :global(body.shelf) .filter {
   margin: 0;
@@ -109,9 +109,9 @@
 :global(body.shelf) .filter button {
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid #c9bd9f;
+  border: 1px solid var(--sh-paper-rule);
   border-radius: 22px;
-  background: #fffcf3;
+  background: var(--sh-card);
   font: inherit;
   font-weight: 600;
   color: var(--ink-n);
@@ -120,12 +120,12 @@
 
 /* The plan on a light paper: the same variables and room-name chip as the Map section's plate. */
 :global(body.shelf) .plate {
-  --baize: #f8f1df;
-  --on-baize: #2a2118;
-  --on-baize-soft: #6b5a3a;
-  --card: #fffcf3;
-  --card-edge: #cbbd9c;
-  --ink-soft: #6b5a3a;
+  --baize: var(--sh-paper);
+  --on-baize: var(--sh-ink);
+  --on-baize-soft: var(--sh-ink-soft);
+  --card: var(--sh-card);
+  --card-edge: var(--sh-card-edge);
+  --ink-soft: var(--sh-ink-soft);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -134,7 +134,7 @@
   right: auto;
   padding: 0 3px;
   border-radius: 2px;
-  background: rgba(248, 241, 223, 0.85);
+  background: var(--sh-plan-room-name-bg);
   color: var(--on-baize);
 }
 /* Read-only: a tap goes to the room under the counter. */
@@ -147,5 +147,5 @@
 :global(body.shelf) .tip {
   margin: 0;
   font-size: 13px;
-  color: #6b5a3a;
+  color: var(--sh-ink-soft);
 }

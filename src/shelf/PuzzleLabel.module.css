@@ -1,7 +1,7 @@
 /* One puzzle label, the same in the book and the tin: 140 x 60, cream, a coloured border inset 4px.
    Fixed colours (the mockup's), so it does not depend on the page that holds it. */
 .label {
-  --c: #34436a;
+  --c: var(--sh-label-words);
   position: relative;
   flex: none;
   box-sizing: border-box;
@@ -9,35 +9,35 @@
   height: 60px;
   padding: 6px 8px 6px 10px;
   border-radius: 9px;
-  background: #fffdf6;
+  background: var(--sh-card);
   box-shadow:
-    inset 0 0 0 2.5px #fffdf6,
+    inset 0 0 0 2.5px var(--sh-card),
     inset 0 0 0 4px var(--c),
-    0 1px 1.5px rgba(0, 0, 0, 0.3),
-    0 2px 5px rgba(0, 0, 0, 0.08);
+    0 1px 1.5px rgb(var(--sh-shadow) / .3),
+    0 2px 5px rgb(var(--sh-shadow) / .08);
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #1e2a2f;
+  color: var(--sh-ink-slate);
   transition: box-shadow 0.15s;
 }
 .final {
-  background: #fff8e6;
+  background: var(--sh-card-label);
   box-shadow:
-    inset 0 0 0 2.5px #fff8e6,
+    inset 0 0 0 2.5px var(--sh-card-label),
     inset 0 0 0 4px var(--c),
-    0 1px 1.5px rgba(0, 0, 0, 0.3),
-    0 2px 5px rgba(0, 0, 0, 0.08);
+    0 1px 1.5px rgb(var(--sh-shadow) / .3),
+    0 2px 5px rgb(var(--sh-shadow) / .08);
 }
 .locked {
   opacity: 0.6;
 }
 .lifted {
   box-shadow:
-    inset 0 0 0 2.5px #fffdf6,
+    inset 0 0 0 2.5px var(--sh-card),
     inset 0 0 0 4px var(--c),
-    0 4px 8px rgba(0, 0, 0, 0.35),
-    0 10px 18px rgba(0, 0, 0, 0.22);
+    0 4px 8px rgb(var(--sh-shadow) / .35),
+    0 10px 18px rgb(var(--sh-shadow) / .22);
 }
 .art {
   flex: none;
@@ -67,12 +67,12 @@
 .stars {
   font-size: 12px;
   letter-spacing: 1.5px;
-  color: #8a2e3b;
+  color: var(--sh-cover);
   line-height: 1;
 }
 .lockedText {
   font-size: 12px;
-  color: #6b5a3a;
+  color: var(--sh-ink-soft);
   line-height: 1;
 }
 .folio {
@@ -81,20 +81,20 @@
   font-weight: 500;
   font-size: 12px;
   line-height: 1;
-  color: #5a5340;
+  color: var(--sh-label-folio-color);
 }
 .seal {
   position: absolute;
   left: -12px;
   top: -13px;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 1px 1.5px rgb(var(--sh-shadow) / .35));
   transform: rotate(-12deg);
 }
 .hints {
   position: absolute;
   left: -10px;
   bottom: -10px;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 1px 1.5px rgb(var(--sh-shadow) / .35));
   transform: rotate(-6deg);
 }
 .brass {
@@ -104,8 +104,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #d2a548;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  background: var(--sh-brass);
+  box-shadow: 0 1px 2px rgb(var(--sh-shadow) / .4);
   display: grid;
   place-items: center;
 }

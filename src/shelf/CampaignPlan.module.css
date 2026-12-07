@@ -35,19 +35,19 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  --baize: #f8f1df;
-  --on-baize: #2a2118;
-  --on-baize-soft: #6b5a3a;
-  --card: #fffcf3;
-  --card-edge: #cbbd9c;
-  --ink-soft: #6b5a3a;
+  --baize: var(--sh-paper);
+  --on-baize: var(--sh-ink);
+  --on-baize-soft: var(--sh-ink-soft);
+  --card: var(--sh-card);
+  --card-edge: var(--sh-card-edge);
+  --ink-soft: var(--sh-ink-soft);
 }
 /* The paper chip keeps a long room name readable where it runs past a narrow room. */
 :global(body.shelf) .plate :global(.room-name) {
   right: auto;
   padding: 0 3px;
   border-radius: 2px;
-  background: rgba(248, 241, 223, 0.85);
+  background: var(--sh-plan-room-name-bg);
   color: var(--on-baize);
 }
 :global(body.shelf) .plate :global(.hint),

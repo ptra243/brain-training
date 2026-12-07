@@ -138,7 +138,7 @@ export function StickerTin({ unsolved, onBack, onStick, sample }: Props) {
             {note}
           </p>
           <button type="button" className={styles.shake} onClick={shake}>
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#e8c66a" strokeWidth="1.8" strokeLinecap="round">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" strokeWidth="1.8" strokeLinecap="round" style={{ stroke: 'var(--sh-brass-light)' }}>
               <rect x="5" y="7" width="12" height="11" rx="2" />
               <path d="M4 7h14M2 5l-1 3M20 5l1 3M2 14l-1 3M20 14l1 3" />
             </svg>

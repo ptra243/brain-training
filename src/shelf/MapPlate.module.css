@@ -33,12 +33,12 @@
   color: var(--ink-soft);
 }
 :global(body.shelf) .plate {
-  --baize: #f8f1df;
-  --on-baize: #2a2118;
-  --on-baize-soft: #6b5a3a;
-  --card: #fffcf3;
-  --card-edge: #cbbd9c;
-  --ink-soft: #6b5a3a;
+  --baize: var(--sh-paper);
+  --on-baize: var(--sh-ink);
+  --on-baize-soft: var(--sh-ink-soft);
+  --card: var(--sh-card);
+  --card-edge: var(--sh-card-edge);
+  --ink-soft: var(--sh-ink-soft);
 }
 /* The shelf's --wall is the pale wallpaper, which vanishes on the room colours.
    The paper chip keeps a long name readable where it runs past a narrow room. */
@@ -46,7 +46,7 @@
   right: auto;
   padding: 0 3px;
   border-radius: 2px;
-  background: rgba(248, 241, 223, 0.85);
+  background: var(--sh-plan-room-name-bg);
   color: var(--on-baize);
 }
 /* The panel's own side padding would shrink the plan inside the page's padding. */
@@ -61,9 +61,9 @@
   color: var(--ink-soft);
 }
 :global(body.shelf) .plate :global(.card) {
-  background: #fffcf3;
+  background: var(--sh-card);
   border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 3px rgb(var(--sh-shadow) / .2);
   padding: 10px 12px;
 }
 :global(body.shelf) .plate :global(.card h2) {
@@ -98,7 +98,7 @@
 /* The piece her notebook page is about: a brass ring. */
 :global(body.shelf) .plate [data-ringed] {
   z-index: 3;
-  box-shadow: 0 0 0 3px #fff4cf, 0 0 0 6px #d2a548, 0 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 3px var(--sh-ring-light), 0 0 0 6px var(--sh-brass), 0 3px 8px rgb(var(--sh-shadow) / .45);
 }
 /* Room to scroll the ringed piece above the notebook at half height. */
 :global(body.shelf) .spacer {

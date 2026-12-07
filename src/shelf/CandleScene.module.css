@@ -7,8 +7,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
-  background: radial-gradient(ellipse at 50% 30%, #2f3a35, #1c2421 65%, #131815);
-  color: #f4f0e4;
+  background: radial-gradient(ellipse at 50% 30%, var(--sh-candle-table-bg), var(--sh-candle-table-bg-2) 65%, var(--sh-candle-table-bg-3));
+  color: var(--sh-table-text);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 :global(body.shelf) .table:focus {
@@ -29,7 +29,7 @@
   justify-content: center;
   gap: 34px;
   padding: 10px 0 4px;
-  border-bottom: 3px solid #5a4630;
+  border-bottom: 3px solid var(--sh-candle-candles-border);
 }
 :global(body.shelf) .candle {
   width: 44px;
@@ -37,17 +37,17 @@
   overflow: visible;
 }
 :global(body.shelf) .glow {
-  fill: #e8b23c;
+  fill: var(--sh-flame);
   opacity: 0.22;
 }
 :global(body.shelf) .flame {
-  fill: #e8b23c;
-  stroke: #b9791f;
+  fill: var(--sh-flame);
+  stroke: var(--sh-candle-flame-stroke);
   stroke-width: 0.8;
 }
 :global(body.shelf) .smoke {
   fill: none;
-  stroke: #9a9484;
+  stroke: var(--sh-candle-smoke-stroke);
   stroke-width: 1.2;
   stroke-linecap: round;
 }
@@ -124,7 +124,7 @@
   font-size: 19px;
   line-height: 1.45;
   text-align: center;
-  color: #e6dfc8;
+  color: var(--sh-candle-text-color);
 }
 :global(body.shelf) .go {
   box-sizing: border-box;
@@ -133,13 +133,13 @@
   font: inherit;
   font-size: 17px;
   font-weight: 600;
-  color: #2a2118;
-  background: #c99a3c;
-  border: 1px solid #a47a28;
+  color: var(--sh-ink);
+  background: var(--sh-ribbon-case);
+  border: 1px solid var(--sh-brass-edge);
   border-radius: 24px;
   cursor: pointer;
 }
 :global(body.shelf) .go:focus-visible {
-  outline: 3px solid #f4f0e4;
+  outline: 3px solid var(--sh-table-text);
   outline-offset: 2px;
 }

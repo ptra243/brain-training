@@ -34,9 +34,9 @@
 }
 :global(body.shelf) .primary {
   align-self: flex-start;
-  color: #2a2118;
-  background: #c99a3c;
-  border: 1px solid #a47a28;
+  color: var(--sh-ink);
+  background: var(--sh-ribbon-case);
+  border: 1px solid var(--sh-brass-edge);
   font-weight: 600;
 }
 :global(body.shelf) .find {
@@ -45,7 +45,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #8a3a1a;
+  color: var(--sh-rust);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 /* The list scrolls inside the page; the page itself never does. */
@@ -87,7 +87,7 @@
   text-align: left;
   cursor: pointer;
   font: inherit;
-  color: #1e2a2f;
+  color: var(--sh-ink-slate);
 }
 :global(body.shelf) .row:disabled {
   cursor: default;
@@ -103,24 +103,24 @@
   line-height: 1.22;
 }
 :global(body.shelf) .done .story {
-  color: #5e584d;
+  color: var(--sh-find-story-color);
 }
 :global(body.shelf) .found {
   display: block;
   margin-top: 2px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 12px;
-  color: #3f6b47;
+  color: var(--sh-find-found-color);
 }
 :global(body.shelf) .locked .found {
-  color: #6b5a3a;
+  color: var(--sh-ink-soft);
 }
 :global(body.shelf) .hide {
   align-self: center;
   margin-top: auto;
-  color: #6b5a3a;
+  color: var(--sh-ink-soft);
   background: transparent;
-  border: 1px solid #e4d8bb;
+  border: 1px solid var(--sh-page-line);
 }
 :global(body.shelf) .added {
   display: block;
@@ -129,7 +129,7 @@
   font-weight: 700;
   font-size: 16px;
   line-height: 1.05;
-  color: #8a2e3b;
+  color: var(--sh-cover);
 }
 /* A pencilled note at the top of the list. */
 :global(body.shelf) .pencil {
@@ -138,6 +138,6 @@
   font-weight: 700;
   font-size: 20px;
   line-height: 1.1;
-  color: #4d4a44;
+  color: var(--sh-ink-note);
   transform: rotate(-1deg);
 }

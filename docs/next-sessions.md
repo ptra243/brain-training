@@ -40,6 +40,17 @@ Starting prompt:
 Read docs/visual-theme.md "Screens 8–10, settled" (the 2026-11-10 status and its "Left" list). The 360px review fixes are done. Ask the owner for the notes from her campaign test on her phone, the midnight palette tuning list and what they made of the flatter ribbons, turn them into one brief per screen for the implementer, look-check with browser-check, and then propose flipping the default look to Shelf (src/game/look.ts). #shelf only until the flip.
 ```
 
+## Session: Shelf colour tokens, then night mode
+Last touched: 2026-12-02 (step 1 done: `src/shelf/palette.css`, no visible change)
+Reads first: `docs/night-mode.md` (the Lamplight look, the four steps, "Step 1 as built"), `docs/workflow.md`.
+Goal: move every shelf colour into `src/shelf/palette.css` tokens with no visible change, add a
+`#dev/palette` tuning page, then the Lamplight night palette; her Night setting waits for the flip
+to Shelf. Steps 1–2 also make the midnight palette tuning in the entry above quick.
+Starting prompt:
+```
+Read docs/night-mode.md ("Step 1 as built" and step 2). Brief the implementer on step 2: give palette.css's one-offs role names and fold them to about 40 tuneable tokens (screenshot every shelf-* preview before and after), then build the #dev/palette page with pickers, the palette switch and Copy CSS.
+```
+
 ## Session: Campaign in the puzzle book (design)
 Last touched: 2026-10-27
 Reads first: `docs/puzzle-book.md` (settled decisions, open questions, how screenshots are made).

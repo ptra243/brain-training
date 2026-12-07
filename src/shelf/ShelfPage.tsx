@@ -1,3 +1,4 @@
+import './palette.css';
 import './fonts.ts';
 import { Bookcase } from './Bookcase.tsx';
 import { GuestBook } from './GuestBook.tsx';

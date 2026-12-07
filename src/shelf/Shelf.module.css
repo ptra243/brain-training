@@ -3,34 +3,34 @@
    Every rule sits under body.shelf, so nothing here reaches the green card table. */
 
 :global(body.shelf) {
-  --wall: #e9ddc2;
-  --pat: rgba(160, 115, 60, 0.22);
-  --ink: #3b2a1d;
-  --ink-soft: #6b5640;
-  --glow: rgba(255, 214, 150, 0.55);
-  --wood: #b37a44;
-  --lip-top: #cf9a5e;
-  --back: #4a2f1d;
-  --foil: #f6e3a8;
-  --brass: #d2a548;
-  --cat: #e39a52;
-  --floor: #8a5a30;
-  --rug: #9c4a3a;
-  --rug-pat: #e2b56a;
-  --rug-ink: #fbeed6;
-  --cur: #8a2e3b;
-  --nw: #3f6f70;
-  --deck: #7b3448;
-  --camp: #5e4a73;
-  --ncamp: #50704f;
-  --d1: #c4847f;
-  --d2: #8ea688;
-  --d3: #cf9f43;
-  --d4: #4d8486;
-  --d5: #e3d3ad;
-  --d6: #7b5a78;
-  --secret: #2a2420;
-  --guest: #5a3a28;
+  --wall: var(--sh-wall);
+  --pat: var(--sh-pat);
+  --ink: var(--sh-ink-wood);
+  --ink-soft: var(--sh-ink-wood-soft);
+  --glow: var(--sh-glow);
+  --wood: var(--sh-wood);
+  --lip-top: var(--sh-lip-top);
+  --back: var(--sh-back);
+  --foil: var(--sh-foil);
+  --brass: var(--sh-brass);
+  --cat: var(--sh-cat);
+  --floor: var(--sh-floor);
+  --rug: var(--sh-rug);
+  --rug-pat: var(--sh-rug-pat);
+  --rug-ink: var(--sh-rug-ink);
+  --cur: var(--sh-cover);
+  --nw: var(--sh-nw);
+  --deck: var(--sh-deck);
+  --camp: var(--sh-camp);
+  --ncamp: var(--sh-ncamp);
+  --d1: var(--sh-d1);
+  --d2: var(--sh-d2);
+  --d3: var(--sh-d3);
+  --d4: var(--sh-d4);
+  --d5: var(--sh-d5);
+  --d6: var(--sh-d6);
+  --secret: var(--sh-secret);
+  --guest: var(--sh-guest);
   --serif: 'EB Garamond', Georgia, serif;
 
   margin: 0;
@@ -95,7 +95,7 @@
 }
 :global(body.shelf) .window {
   flex: none;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 3px rgb(var(--sh-shadow) / .3));
 }
 /* The Options gear: a honey-oak knob left of the window. */
 :global(body.shelf) .gear {
@@ -112,7 +112,7 @@
   border: 2px solid var(--brass);
   background: var(--wood);
   color: var(--ink);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 3px rgb(var(--sh-shadow) / .3);
   cursor: pointer;
 }
 :global(body.shelf) .fillWood { fill: var(--wood); }
@@ -131,7 +131,7 @@
   gap: 2px;
   background: var(--wood);
   border-radius: 6px 6px 0 0;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 22px rgb(var(--sh-shadow) / .35);
 }
 :global(body.shelf) .cat {
   position: absolute;
@@ -147,7 +147,7 @@
   gap: 3px;
   padding: 0 8px;
   background: var(--back);
-  box-shadow: inset 0 8px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 8px 12px rgb(var(--sh-shadow) / .4);
   text-decoration: none;
 }
 /* The board a shelf stands on, with the brass plaque hanging from its lip. */
@@ -169,7 +169,7 @@
   font-size: 12px;
   letter-spacing: 0.16em;
   line-height: 17px;
-  color: #2a1d0f;
+  color: var(--sh-shelf-plaque-color);
 }
 
 /* ---------- Books you can pick up ---------- */
@@ -184,7 +184,7 @@
   padding: 8px 0 6px;
   border-radius: 3px 3px 0 0;
   text-decoration: none;
-  box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.22), inset 3px 0 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset -4px 0 0 rgb(var(--sh-shadow) / .22), inset 3px 0 0 rgb(var(--sh-sheen) / .1);
 }
 :global(body.shelf) .spineTitle {
   min-height: 0;
@@ -202,7 +202,7 @@
 }
 :global(body.shelf) .seal {
   flex: none;
-  filter: drop-shadow(0 1px 1.2px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 1px 1.2px rgb(var(--sh-shadow) / .45));
 }
 :global(body.shelf) .tiltL8 { transform: rotate(-8deg); }
 :global(body.shelf) .tiltL5 { transform: rotate(-5deg); }
@@ -218,7 +218,7 @@
 :global(body.shelf) .out {
   transform: scale(1.05);
   transform-origin: bottom center;
-  box-shadow: inset -4px 0 0 rgba(0, 0, 0, 0.22), 0 8px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: inset -4px 0 0 rgb(var(--sh-shadow) / .22), 0 8px 12px rgb(var(--sh-shadow) / .5);
 }
 :global(body.shelf) .ribbon {
   position: absolute;
@@ -251,9 +251,9 @@
   bottom: 56px;
   transform: translateX(-50%) rotate(-2deg);
   padding: 1px 6px 2px;
-  background: #fbf4e2;
+  background: var(--sh-cream);
   border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgb(var(--sh-shadow) / .3);
   font-family: var(--serif);
   font-style: italic;
   font-weight: 600;
@@ -261,11 +261,11 @@
   line-height: 1.1;
   text-align: center;
   white-space: nowrap;
-  color: #3b2a1d;
+  color: var(--sh-ink-wood);
 }
 :global(body.shelf) .tinArt {
   display: block;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 2px 2px rgb(var(--sh-shadow) / .4));
 }
 
 
@@ -310,7 +310,7 @@
   filter: saturate(0.6) brightness(0.85);
   position: relative;
   border-radius: 3px 3px 0 0;
-  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18);
+  box-shadow: inset -3px 0 0 rgb(var(--sh-shadow) / .18);
 }
 :global(body.shelf) .q1 { width: 20px; height: 116px; background: var(--d1); }
 :global(body.shelf) .q2 { width: 22px; height: 124px; background: var(--d2); }
@@ -337,7 +337,7 @@
   height: 22px;
   background: var(--guest);
   border-radius: 2px;
-  box-shadow: inset 0 -3px 0 #f3ead6;
+  box-shadow: inset 0 -3px 0 var(--sh-ivory);
 }
 :global(body.shelf) .guestTop {
   position: absolute;
@@ -347,21 +347,21 @@
   height: 18px;
   background: var(--d6);
   border-radius: 2px;
-  box-shadow: inset 0 -3px 0 #f3ead6;
+  box-shadow: inset 0 -3px 0 var(--sh-ivory);
 }
 :global(body.shelf) .guestLabel {
   position: absolute;
   left: 14px;
   bottom: 25px;
   padding: 2px 8px 3px;
-  background: #fbf4e2;
+  background: var(--sh-cream);
   border-radius: 2px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgb(var(--sh-shadow) / .3);
   font-family: var(--serif);
   font-style: italic;
   font-weight: 600;
   font-size: 13px;
-  color: #3b2a1d;
+  color: var(--sh-ink-wood);
 }
 :global(body.shelf) .r1 { width: 18px; height: 118px; background: var(--d1); }
 :global(body.shelf) .r2 { width: 20px; height: 126px; background: var(--d4); }
@@ -381,7 +381,7 @@
   position: absolute;
   left: 1px;
   top: 12px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 1px 1px rgb(var(--sh-shadow) / .4));
 }
 
 /* ---------- The floor and the rug ---------- */
@@ -392,7 +392,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--floor);
-  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 60px);
+  background-image: repeating-linear-gradient(90deg, rgb(var(--sh-shadow) / .14) 0 1px, transparent 1px 60px);
 }
 /* A woven rug, not a button: muted against the floor, a woven border, fringe on the short ends. */
 :global(body.shelf) .rug {
@@ -400,15 +400,15 @@
   box-sizing: border-box;
   width: 264px;
   height: 52px;
-  background-color: #7f4a3c;
+  background-color: var(--sh-rug-edge);
   background-image:
-    repeating-linear-gradient(90deg, rgba(226, 181, 106, 0.28) 0 6px, transparent 6px 12px),
-    linear-gradient(#7f4a3c, #7f4a3c);
+    repeating-linear-gradient(90deg, var(--sh-shelf-rug-bg) 0 6px, transparent 6px 12px),
+    linear-gradient(var(--sh-rug-edge), var(--sh-rug-edge));
   background-clip: padding-box, padding-box;
   border: 6px solid transparent;
-  border-image: repeating-linear-gradient(90deg, #a98552 0 6px, #6b4030 6px 12px) 6;
+  border-image: repeating-linear-gradient(90deg, var(--sh-shelf-rug-border-image) 0 6px, var(--sh-shelf-rug-border-image-2) 6px 12px) 6;
   border-radius: 2px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 4px rgb(var(--sh-shadow) / .22);
 }
 :global(body.shelf) .rug::before,
 :global(body.shelf) .rug::after {
@@ -417,7 +417,7 @@
   top: 2px;
   bottom: 2px;
   width: 8px;
-  background: repeating-linear-gradient(0deg, #c9b48a 0 2px, transparent 2px 4px);
+  background: repeating-linear-gradient(0deg, var(--sh-shelf-rug-bg-2) 0 2px, transparent 2px 4px);
   opacity: 0.8;
 }
 :global(body.shelf) .rug::before { left: -14px; }
@@ -442,9 +442,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #8a3a1a;
+  color: var(--sh-rust);
   font-size: 16px;
 }
 :global(body.shelf) .back:hover {
-  color: #5c230c;
+  color: var(--sh-shelf-back-color);
 }

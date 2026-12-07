@@ -5,7 +5,7 @@
   font-weight: 700;
   font-size: 30px;
   line-height: 1.1;
-  color: #a8322d;
+  color: var(--sh-pencil);
   transform: rotate(-1deg);
 }
 :global(body.shelf) .redLine {
@@ -14,5 +14,5 @@
   font-weight: 700;
   font-size: 22px;
   line-height: 1.4;
-  color: #a8322d;
+  color: var(--sh-pencil);
 }

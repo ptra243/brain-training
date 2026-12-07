@@ -7,11 +7,11 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background-color: #3a7058;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-color: var(--sh-felt);
+  background-image: radial-gradient(rgb(var(--sh-sheen) / .045) 1px, transparent 1px);
   background-size: 5px 5px;
-  border-top: 10px solid #b37a44;
-  color: #f6eedb;
+  border-top: 10px solid var(--sh-wood);
+  color: var(--sh-tin-stage-color);
 }
 :global(body.shelf) .screen {
   box-sizing: border-box;
@@ -41,7 +41,7 @@
   background: none;
   border-radius: 50%;
   cursor: pointer;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 1px 1.5px rgb(var(--sh-shadow) / .45));
   transform: rotate(-6deg);
 }
 :global(body.shelf) .titles {
@@ -57,7 +57,7 @@
 :global(body.shelf) .sub {
   margin: 2px 0 0;
   font-size: 13px;
-  color: #eadfc4;
+  color: var(--sh-tin-sub-color);
 }
 
 /* ---------- The tin ---------- */
@@ -90,8 +90,8 @@
   top: -26px;
   height: 30px;
   border-radius: 10px 10px 4px 4px;
-  background: linear-gradient(#5e1f1b, #7a2a24);
-  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(var(--sh-tin-lid-bg), var(--sh-seal-dark));
+  box-shadow: 0 -2px 4px rgb(var(--sh-shadow) / .3);
   transform: perspective(300px) rotateX(38deg);
   transform-origin: bottom;
   display: grid;
@@ -100,7 +100,7 @@
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.28em;
-  color: #e8c66a;
+  color: var(--sh-brass-light);
   animation: lift 600ms ease-out 360ms both;
 }
 @keyframes lift {
@@ -109,21 +109,21 @@
 }
 :global(body.shelf) .body {
   position: relative;
-  background: linear-gradient(#8a3029, #6e231e);
+  background: linear-gradient(var(--sh-tin-body-bg), var(--sh-tin-body-bg-2));
   border-radius: 12px;
   padding: 10px;
-  box-shadow: inset 0 0 0 2px #c8a24c, inset 0 0 0 5px #7a2a24, inset 0 0 0 6px #c8a24c, 0 14px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 2px var(--sh-brass-dim), inset 0 0 0 5px var(--sh-seal-dark), inset 0 0 0 6px var(--sh-brass-dim), 0 14px 24px rgb(var(--sh-shadow) / .45);
 }
 :global(body.shelf) .sheet {
-  background-color: #e6ecee;
-  background-image: repeating-linear-gradient(135deg, rgba(120, 140, 150, 0.08) 0 2px, transparent 2px 8px);
+  background-color: var(--sh-notebook-cb-tray-bg);
+  background-image: repeating-linear-gradient(135deg, var(--sh-notebook-cb-tray-bg-2) 0 2px, transparent 2px 8px);
   border-radius: 6px;
   padding: 12px 10px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   justify-items: center;
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 2px 5px rgb(var(--sh-shadow) / .25);
 }
 
 /* ---------- A sticker: the button around a PuzzleLabel ---------- */
@@ -148,7 +148,7 @@
   transform: translateY(-5px) scale(1.05);
 }
 :global(body.shelf) .sticker:focus-visible {
-  outline: 3px solid #e8c66a;
+  outline: 3px solid var(--sh-brass-light);
   outline-offset: 3px;
 }
 
@@ -172,7 +172,7 @@
   font-weight: 700;
   font-size: 20px;
   line-height: 24px;
-  color: #fbe7a8;
+  color: var(--sh-tin-note-color);
 }
 :global(body.shelf) .shake,
 :global(body.shelf) .stick {
@@ -190,20 +190,20 @@
   cursor: pointer;
 }
 :global(body.shelf) .shake {
-  border: 2px solid #c8a24c;
-  background: rgba(0, 0, 0, 0.12);
-  color: #fbf3e0;
+  border: 2px solid var(--sh-brass-dim);
+  background: rgb(var(--sh-shadow) / .12);
+  color: var(--sh-cream);
 }
 :global(body.shelf) .stick {
   border: 0;
-  background: #d2a548;
-  box-shadow: 0 3px 0 #9a7426;
-  color: #2a1d0f;
+  background: var(--sh-brass);
+  box-shadow: 0 3px 0 var(--sh-brass-dark);
+  color: var(--sh-shelf-plaque-color);
 }
 :global(body.shelf) .short {
-  background: #b8a477;
-  box-shadow: 0 3px 0 #8a7a50;
-  color: #4a3d22;
+  background: var(--sh-tin-short-bg);
+  box-shadow: 0 3px 0 var(--sh-tin-short-shadow);
+  color: var(--sh-tin-short-color);
   cursor: default;
   opacity: 1;
 }

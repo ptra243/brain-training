@@ -1,0 +1,224 @@
+/* The #shelf colours, in one place. Every colour the shelf shell paints is a token here, named for
+   what it paints; the rules in src/shelf/*.css read them, none holds a colour of its own (art printed
+   on paper stays literal in the .tsx: see docs/night-mode.md). Imported from ShelfPage.tsx and DevPreview.tsx, so every
+   shelf screen and #dev/shelf-* preview has it.
+   Tokens are --sh-* because the classic game defines --ink, --brass, --card and --pencil of its own
+   and the puzzle page, which sits on body, still reads those. Alphas stay at the use site:
+   rgb(var(--sh-shadow) / .3). */
+body.shelf {
+  /* Paper and cards */
+  --sh-paper: #f8f1df; /* the open book's page paper */
+  --sh-paper-warm: #f4ecd8; /* a puzzle or notebook page (the classic game's "baize") */
+  --sh-paper-deep: #e6dbc1; /* the darker tint of a printed page */
+  --sh-paper-edge: #d3c6a6; /* a printed page's fold and divider line */
+  --sh-paper-pale: #fbf7ea; /* a notebook sheet and its tab strip */
+  --sh-paper-tint: #f1ead3; /* a sheet that sits on the notebook paper */
+  --sh-paper-rule: #c9bd9f; /* a hairline or tray edge on paper */
+  --sh-page-line: #e4d8bb; /* the line around an open-book page */
+  --sh-card: #fffcf3; /* a white label card (merges #fffdf6) */
+  --sh-card-edge: #cbbd9c; /* the edge of a card */
+  --sh-card-label: #fff8e6; /* the finale label card */
+  --sh-slip: #fff6d6; /* a note slip */
+  --sh-ring-light: #fff4cf; /* a pale highlight ring or hover wash */
+  --sh-ivory: #f3ead3; /* text and cards on the felt (merges #f3ead6) */
+  --sh-cream: #fbf4e2; /* pale tags and lids (merges #fbf3e0) */
+  --sh-table-text: #f4f0e4; /* text on the dark talk table */
+
+  /* Ink */
+  --sh-ink: #2a2118; /* main text on paper */
+  --sh-ink-soft: #6b5a3a; /* quiet text on paper */
+  --sh-ink-wood: #3b2a1d; /* text on the bookcase (the shelf page's --ink) */
+  --sh-ink-slate: #1e2a2f; /* cool dark text inside a puzzle page */
+  --sh-slate-soft: #55615f; /* cool quiet text inside a puzzle page */
+  --sh-ink-pencil: #2a2a3a; /* graphite pencil writing */
+  --sh-ink-blue: #2b3f6b; /* blue-pen ticks and choices */
+  --sh-ink-grey: #6b6458; /* faint grey control text */
+  --sh-ink-note: #4d4a44; /* a handwritten note */
+  --sh-rust: #8a3a1a; /* rust-brown small print */
+  --sh-pencil: #a8322d; /* red pencil: crosses and marks */
+
+  /* Cover, wax and ribbons */
+  --sh-cover: #8a2e3b; /* the book's cover and the red accents */
+  --sh-wax: #8a2620; /* the wax seal */
+  --sh-wax-light: #d4524a; /* the wax seal highlight */
+  --sh-seal-dark: #7a2a24; /* the tin lid and the shadow of its edge */
+  --sh-ribbon-case: #c99a3c; /* the case ribbon and its buttons */
+  --sh-ribbon-map: #345238; /* the map ribbon */
+  --sh-ribbon-answer: #6e4023; /* the answer ribbon */
+  --sh-rug-edge: #7f4a3c; /* the rug */
+
+  /* Brass */
+  --sh-brass: #d2a548; /* brass fittings */
+  --sh-brass-dim: #c8a24c; /* brass focus rings and outlines */
+  --sh-brass-light: #e8c66a; /* bright brass lettering */
+  --sh-brass-deep: #8e6f27; /* dark brass text */
+  --sh-brass-edge: #a47a28; /* the edge of a brass button */
+  --sh-brass-dark: #9a7425; /* the deepest brass (merges #9a7426) */
+  --sh-flame: #e8b23c; /* candle flame and glow */
+
+  /* Felt and the talk table */
+  --sh-felt: #3a7058; /* the felt the book lies on */
+  --sh-felt-deep: #2c5745; /* the felt at its edges */
+  --sh-table-green: #2f5a4d; /* the talk table, centre */
+  --sh-table-green-2: #24463c; /* the talk table, middle */
+  --sh-table-green-3: #1a352d; /* the talk table, edge */
+
+  /* Shadow and sheen, as RGB channels: use rgb(var(--sh-shadow) / .3) so every alpha stays as written. */
+  --sh-shadow: 0 0 0; /* every drop shadow and dim */
+  --sh-sheen: 255 255 255; /* every white highlight */
+
+  /* One-offs: a colour used by one place (or two), named for where it paints. */
+  --sh-guest-paper: #f7edd3; /* src/shelf/GuestBook.module.css --paper */
+  --sh-guest-rule: rgba(90, 120, 150, 0.35); /* src/shelf/GuestBook.module.css --rule */
+  --sh-guest-inkblue: #1f2a52; /* src/shelf/GuestBook.module.css --inkblue */
+  --sh-notebook-kraft: #b98a5a; /* src/shelf/Notebook.module.css --kraft */
+  --sh-notebook-ring: #5b4a3a; /* src/shelf/Notebook.module.css --ring */
+  --sh-label-words: #34436a; /* src/shelf/PuzzleLabel.module.css --c */
+  --sh-wall: #e9ddc2; /* src/shelf/Shelf.module.css --wall */
+  --sh-pat: rgba(160, 115, 60, 0.22); /* src/shelf/Shelf.module.css --pat */
+  --sh-ink-wood-soft: #6b5640; /* src/shelf/Shelf.module.css --ink-soft */
+  --sh-glow: rgba(255, 214, 150, 0.55); /* src/shelf/Shelf.module.css --glow */
+  --sh-wood: #b37a44; /* src/shelf/Shelf.module.css --wood */
+  --sh-lip-top: #cf9a5e; /* src/shelf/Shelf.module.css --lip-top */
+  --sh-back: #4a2f1d; /* src/shelf/Shelf.module.css --back */
+  --sh-foil: #f6e3a8; /* src/shelf/Shelf.module.css --foil */
+  --sh-cat: #e39a52; /* src/shelf/Shelf.module.css --cat */
+  --sh-floor: #8a5a30; /* src/shelf/Shelf.module.css --floor */
+  --sh-rug: #9c4a3a; /* src/shelf/Shelf.module.css --rug */
+  --sh-rug-pat: #e2b56a; /* src/shelf/Shelf.module.css --rug-pat */
+  --sh-rug-ink: #fbeed6; /* src/shelf/Shelf.module.css --rug-ink */
+  --sh-nw: #3f6f70; /* src/shelf/Shelf.module.css --nw */
+  --sh-deck: #7b3448; /* src/shelf/Shelf.module.css --deck */
+  --sh-camp: #5e4a73; /* src/shelf/Shelf.module.css --camp */
+  --sh-ncamp: #50704f; /* src/shelf/Shelf.module.css --ncamp */
+  --sh-d1: #c4847f; /* src/shelf/Shelf.module.css --d1 */
+  --sh-d2: #8ea688; /* src/shelf/Shelf.module.css --d2 */
+  --sh-d3: #cf9f43; /* src/shelf/Shelf.module.css --d3 */
+  --sh-d4: #4d8486; /* src/shelf/Shelf.module.css --d4 */
+  --sh-d5: #e3d3ad; /* src/shelf/Shelf.module.css --d5 */
+  --sh-d6: #7b5a78; /* src/shelf/Shelf.module.css --d6 */
+  --sh-secret: #2a2420; /* src/shelf/Shelf.module.css --secret */
+  --sh-guest: #5a3a28; /* src/shelf/Shelf.module.css --guest */
+  --sh-answer-submit-bg: #cdbfa3; /* AnswerPage.module.css body.shelf .submit:disabled background */
+  --sh-plan-room-name-bg: rgba(248, 241, 223, 0.85); /* CampaignPlan.module.css body.shelf .plate .room-name background */
+  --sh-title-paper-shadow: rgba(60, 30, 10, 0.38); /* CampaignTitle.module.css body.shelf .paper box-shadow */
+  --sh-title-slot-filter: rgba(40, 20, 5, 0.32); /* CampaignTitle.module.css body.shelf .slot filter */
+  --sh-title-slot-filter-2: rgba(40, 20, 5, 0.16); /* CampaignTitle.module.css body.shelf .slot filter */
+  --sh-title-wax-shadow: rgba(40, 10, 5, 0.4); /* CampaignTitle.module.css body.shelf .wax box-shadow */
+  --sh-candle-wax-line: #d9c9a0; /* the ring lines on a drawn candle (CampaignRoom.tsx, CandleScene.tsx) */
+  --sh-room-smoke: #8d8676; /* the smoke curl of a blown-out candle (CampaignRoom.tsx) */
+  --sh-candle-table-bg: #2f3a35; /* CandleScene.module.css body.shelf .table background */
+  --sh-candle-table-bg-2: #1c2421; /* CandleScene.module.css body.shelf .table background */
+  --sh-candle-table-bg-3: #131815; /* CandleScene.module.css body.shelf .table background */
+  --sh-candle-candles-border: #5a4630; /* CandleScene.module.css body.shelf .candles border-bottom */
+  --sh-candle-flame-stroke: #b9791f; /* CandleScene.module.css body.shelf .flame stroke */
+  --sh-candle-smoke-stroke: #9a9484; /* CandleScene.module.css body.shelf .smoke stroke */
+  --sh-candle-text-color: #e6dfc8; /* CandleScene.module.css body.shelf .text color */
+  --sh-find-story-color: #5e584d; /* FindAClue.module.css body.shelf .done .story color */
+  --sh-find-found-color: #3f6b47; /* FindAClue.module.css body.shelf .found color */
+  --sh-grid-striphouse-border: rgba(42, 42, 58, 0.18); /* GridSheet.module.css body.shelf .stripHouse border-left */
+  --sh-guestbook-book-border: #7a2e35; /* GuestBook.module.css body.shelf .book border-left */
+  --sh-guestbook-book-shadow: rgba(58, 36, 20, 0.35); /* GuestBook.module.css body.shelf .book box-shadow */
+  --sh-guestbook-sign-color: #14204a; /* GuestBook.module.css body.shelf .sign color */
+  --sh-replay-spine-bg: rgba(60, 40, 20, 0.28); /* NightReplay.module.css body.shelf .spine background */
+  --sh-replay-spine-bg-2: rgba(60, 40, 20, 0.08); /* NightReplay.module.css body.shelf .spine background */
+  --sh-notebook-peek-color: #2a1f14; /* Notebook.module.css body.shelf .peek color */
+  --sh-notebook-scrim-bg: rgba(20, 14, 8, 0.42); /* Notebook.module.css body.shelf .scrim background */
+  --sh-notebook-paper-bg: rgba(80, 120, 170, 0.16); /* Notebook.module.css body.shelf .paper background-image */
+  --sh-notebook-row-border: rgba(42, 42, 58, 0.15); /* Notebook.module.css body.shelf .row border-bottom */
+  --sh-notebook-grid-bg: rgba(60, 40, 20, 0.22); /* Notebook.module.css body.shelf .grid background */
+  --sh-notebook-logic-grid-border: rgba(43, 36, 28, 0.55); /* Notebook.module.css body.shelf .grid .logic-grid td border-color */
+  --sh-notebook-rooms-border: rgba(42, 42, 58, 0.45); /* Notebook.module.css body.shelf .rooms button border */
+  --sh-notebook-cb-tray-bg: #e6ecee; /* Notebook.module.css body.shelf .jigsaw .cb-tray background-color */
+  --sh-notebook-cb-tray-bg-2: rgba(120, 140, 150, 0.08); /* Notebook.module.css body.shelf .jigsaw .cb-tray background-image */
+  --sh-notebook-over-bg: #dfe8d8; /* Notebook.module.css body.shelf .jigsaw .cb-tray.over background-color */
+  --sh-book-stage-bg: rgba(58, 36, 20, 0.5); /* OpenBook.module.css body.shelf .stage background */
+  --sh-book-root-bg: rgba(58, 36, 20, 0); /* OpenBook.module.css from background-color */
+  --sh-book-quick-bg: #7a1c33; /* OpenBook.module.css body.shelf .quick background */
+  --sh-book-quick-bg-2: #8c2340; /* OpenBook.module.css body.shelf .quick background */
+  --sh-book-quick-bg-3: #6c1830; /* OpenBook.module.css body.shelf .quick background */
+  --sh-book-fresh-bg: #2d5a4c; /* OpenBook.module.css body.shelf .fresh background */
+  --sh-book-fresh-bg-2: #386b5b; /* OpenBook.module.css body.shelf .fresh background */
+  --sh-book-fresh-bg-3: #2a5144; /* OpenBook.module.css body.shelf .fresh background */
+  --sh-book-round-border: rgba(243, 234, 211, 0.25); /* OpenBook.module.css body.shelf .round border */
+  --sh-book-verso-bg: rgba(120, 90, 50, 0.16); /* OpenBook.module.css body.shelf .verso background */
+  --sh-book-verso-bg-2: #eee3c7; /* OpenBook.module.css body.shelf .verso background */
+  --sh-book-verso-bg-3: #f5ecd6; /* OpenBook.module.css body.shelf .verso background */
+  --sh-book-verso-bg-4: #eadcbc; /* OpenBook.module.css body.shelf .verso background */
+  --sh-book-verso-bg-5: #cdb98f; /* OpenBook.module.css body.shelf .verso background */
+  --sh-book-gutter-bg: rgba(60, 35, 12, 0); /* OpenBook.module.css body.shelf .gutter background */
+  --sh-book-gutter-bg-2: rgba(60, 35, 12, 0.32); /* OpenBook.module.css body.shelf .gutter background */
+  --sh-book-gutter-bg-3: rgba(255, 248, 230, 0.25); /* OpenBook.module.css body.shelf .gutter background */
+  --sh-book-back-bg: #efe4c8; /* OpenBook.module.css body.shelf .leaf .page.back background */
+  --sh-book-shade-bg: rgba(60, 30, 10, 0.5); /* OpenBook.module.css body.shelf .shade background */
+  --sh-book-shade-bg-2: rgba(60, 30, 10, 0); /* OpenBook.module.css body.shelf .shade background */
+  --sh-book-under-bg: rgba(40, 20, 8, 0.45); /* OpenBook.module.css body.shelf .under background */
+  --sh-book-under-bg-2: rgba(40, 20, 8, 0); /* OpenBook.module.css body.shelf .under background */
+  --sh-book-scrim-bg: rgba(42, 33, 24, 0.12); /* OpenBook.module.css body.shelf .scrim background */
+  --sh-book-slot-bg: rgba(20, 10, 4, 0.5); /* OpenBook.module.css body.shelf .slot::after background */
+  --sh-book-slot-bg-2: rgba(20, 10, 4, 0.12); /* OpenBook.module.css body.shelf .slot::after background */
+  --sh-book-slot-bg-3: rgba(255, 250, 235, 0.2); /* OpenBook.module.css body.shelf .slot::after background */
+  --sh-book-slot-bg-4: rgba(255, 250, 235, 0); /* OpenBook.module.css body.shelf .slot::after background */
+  --sh-book-crease-filter: rgba(40, 20, 5, 0.35); /* OpenBook.module.css body.shelf .crease filter */
+  --sh-book-verso-bg-6: rgba(30, 70, 60, 0.18); /* OpenBook.module.css body.shelf.midnight .verso background */
+  --sh-book-verso-bg-7: #d9e4d3; /* OpenBook.module.css body.shelf.midnight .verso background */
+  --sh-book-verso-bg-8: #e4ecdc; /* OpenBook.module.css body.shelf.midnight .verso background */
+  --sh-book-verso-bg-9: #d3dfcc; /* OpenBook.module.css body.shelf.midnight .verso background */
+  --sh-book-verso-bg-10: #a9bba6; /* OpenBook.module.css body.shelf.midnight .verso background */
+  --sh-book-back-bg-2: #d8e3d2; /* OpenBook.module.css body.shelf.midnight .leaf .page.back background */
+  --sh-label-folio-color: #5a5340; /* PuzzleLabel.module.css .folio color */
+  --sh-page-edge-bg: #e9e0c8; /* PuzzlePage.module.css body.shelf .edge background */
+  --sh-page-edge-shadow: #d8ccb0; /* PuzzlePage.module.css body.shelf .edge box-shadow */
+  --sh-page-rule-color: #3b4649; /* PuzzlePage.module.css body.shelf .rule color */
+  --sh-page-fold-border: #8a948f; /* PuzzlePage.module.css body.shelf .fold border-bottom */
+  --sh-shelf-plaque-color: #2a1d0f; /* Shelf.module.css body.shelf .plaque color */
+  --sh-shelf-rug-bg: rgba(226, 181, 106, 0.28); /* Shelf.module.css body.shelf .rug background-image */
+  --sh-shelf-rug-border-image: #a98552; /* Shelf.module.css body.shelf .rug border-image */
+  --sh-shelf-rug-border-image-2: #6b4030; /* Shelf.module.css body.shelf .rug border-image */
+  --sh-shelf-rug-bg-2: #c9b48a; /* Shelf.module.css elf .rug::before, body.shelf .rug::after background */
+  --sh-shelf-back-color: #5c230c; /* Shelf.module.css body.shelf .back:hover color */
+  --sh-tin-stage-color: #f6eedb; /* StickerTin.module.css body.shelf .stage color */
+  --sh-tin-sub-color: #eadfc4; /* StickerTin.module.css body.shelf .sub color */
+  --sh-tin-lid-bg: #5e1f1b; /* StickerTin.module.css body.shelf .lid background */
+  --sh-tin-body-bg: #8a3029; /* StickerTin.module.css body.shelf .body background */
+  --sh-tin-body-bg-2: #6e231e; /* StickerTin.module.css body.shelf .body background */
+  --sh-tin-note-color: #fbe7a8; /* StickerTin.module.css body.shelf .note color */
+  --sh-tin-short-bg: #b8a477; /* StickerTin.module.css body.shelf .short background */
+  --sh-tin-short-shadow: #8a7a50; /* StickerTin.module.css body.shelf .short box-shadow */
+  --sh-tin-short-color: #4a3d22; /* StickerTin.module.css body.shelf .short color */
+
+  /* The book's live roles: what the book reads (OpenBook.module.css sets --felt, --paper, --ink... on
+     .app and .leaf from these). Light by default; the midnight block below swaps them. They are
+     separate from the tokens above so a rule that paints a fixed colour keeps it at midnight. */
+  --sh-live-felt: var(--sh-felt);
+  --sh-live-felt-deep: var(--sh-felt-deep);
+  --sh-live-cover-red: var(--sh-cover);
+  --sh-live-paper: var(--sh-paper);
+  --sh-live-page-line: var(--sh-page-line);
+  --sh-live-ink: var(--sh-ink);
+  --sh-live-ink-soft: var(--sh-ink-soft);
+  --sh-live-ivory: var(--sh-ivory);
+  --sh-live-brass: var(--sh-brass);
+  --sh-live-r-case: var(--sh-ribbon-case);
+  --sh-live-r-map: var(--sh-ribbon-map);
+  --sh-live-r-answer: var(--sh-ribbon-answer);
+}
+
+/* Midnight green, for the Midnight and 3am chapters. The felt goes to deep night green, the cover to dark
+   spruce, and the paper to a cool pale green so the ink, the label cards and every game drawn for
+   light paper stay readable. The class is on body, so the turning leaf, which lives outside .app, takes
+   it too. */
+body.shelf.shelf-midnight {
+  --sh-live-felt: #1f4640;
+  --sh-live-felt-deep: #122b28;
+  --sh-live-cover-red: #1b3d38;
+  --sh-live-paper: #e9efe2;
+  --sh-live-page-line: #c3d1bf;
+  --sh-live-ink: #17231f;
+  --sh-live-ink-soft: #4a5f55;
+  --sh-live-ivory: #e6eddc;
+  --sh-live-brass: #c9ae62;
+  --sh-live-r-case: #b9a263;
+  --sh-live-r-map: #2d504a;
+  --sh-live-r-answer: #5e433d;
+}

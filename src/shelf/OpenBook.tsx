@@ -137,8 +137,9 @@ export function OpenBook({ title: coverTitle, tone, from, onBack, startOpen, sam
   // Midnight and 3am use the midnight-green palette. It is a body class so a turning leaf (added to body) takes it too.
   useLayoutEffect(() => {
     if (!night) return;
-    document.body.classList.add(styles.midnight);
-    return () => document.body.classList.remove(styles.midnight);
+    // `shelf-midnight` is the plain name palette.css can select; styles.midnight is this module's hashed one.
+    document.body.classList.add(styles.midnight, 'shelf-midnight');
+    return () => document.body.classList.remove(styles.midnight, 'shelf-midnight');
   }, [night]);
   const title = campaign ? (campaignBook ? chapterTitle(campaignBook.round) : coverTitle) : book && book.fullRef ? caseTitle(book.fullRef) : coverTitle;
   // A guest page's Accuse without a weapon: the Answer form gets the guest written in. A new `seq` is a new request.
