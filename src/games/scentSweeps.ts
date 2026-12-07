@@ -160,7 +160,7 @@ export function wallChecks(house: ScentHouse, answerPath: number[]): void {
 }
 
 /** How often each fallback was used, per base house and level. */
-export const wallStats: Record<string, { built: number; doorways: [number, number, number] }> = {};
+export const wallStats: Record<string, { built: number; doorways: [number, number, number, number] }> = {};
 export const WALL_SEEDS = 12;
 
 /** Every house in every orientation, at every level: a house with the plan's walls builds and plays. */
@@ -169,7 +169,7 @@ export function wallsSeed(baseIndex: number, level: ScentLevel, i: number): void
   for (const plan of variantsOf(base)) {
     const rng = new Rng(hashSeed(`scent-walls-${plan.id}-${level}-${i}`));
     const { house, doorways } = scentHouseFor(plan, level, rng);
-    const st = (wallStats[`${base.name} ${level}`] ??= { built: 0, doorways: [0, 0, 0] });
+    const st = (wallStats[`${base.name} ${level}`] ??= { built: 0, doorways: [0, 0, 0, 0] });
     st.built++;
     st.doorways[doorways]++;
     assert.equal(!!house.walls, doorways > 0, 'walls exactly when a doorway count is reported');

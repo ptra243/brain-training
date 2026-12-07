@@ -72,12 +72,14 @@ test('houses with the plan walls: the answer never crosses a wall, on every hous
   for (let b = 0; b < allHouses.length; b++) for (const level of ['easy', 'medium', 'hard'] as ScentLevel[]) wallsSeed(b, level, 0);
 });
 
-test('scentHouseFor falls back to no walls when the plan cuts the start off', () => {
+test('scentHouseFor opens every shared wall when the plan cuts the start off', () => {
   // The T lodge turned a quarter has its only west room joined through a bedroom that touches no other door room.
-  const plan = houseById('tlodge/r90');
-  const built = scentHouseFor(plan, 'easy', new Rng(hashSeed('fallback')));
-  assert.equal(built.doorways, 0);
-  assert.equal(built.house.walls, undefined);
+  for (const id of ['tlodge/r90', 'tlodge/m270']) {
+    const built = scentHouseFor(houseById(id), 'easy', new Rng(hashSeed('fallback')));
+    assert.equal(built.doorways, 3);
+    assert.ok(built.house.walls);
+    wallChecks(built.house, scentWalk(built.house, scentAnswer(built.house)).path);
+  }
   const ok = scentHouseFor(houseById('lodge'), 'easy', new Rng(hashSeed('fallback')));
   assert.equal(ok.doorways, 1);
   wallChecks(ok.house, scentWalk(ok.house, scentAnswer(ok.house)).path);

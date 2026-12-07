@@ -17,7 +17,7 @@ allHouses.forEach((base, b) => {
 
 test('summary', (t) => {
   for (const [name, st] of Object.entries(wallStats)) {
-    t.diagnostic(`Scent walls ${name}: ${st.built} houses; 1 doorway ${st.doorways[1]}, 2 doorways ${st.doorways[2]}, no walls ${st.doorways[0]}`);
+    t.diagnostic(`Scent walls ${name}: ${st.built} houses; 1 doorway ${st.doorways[1]}, 2 doorways ${st.doorways[2]}, every wall ${st.doorways[3]}, no walls ${st.doorways[0]}`);
   }
   for (const level of SCENT_LEVELS) {
     const { ms, attempts } = scentStats[level];

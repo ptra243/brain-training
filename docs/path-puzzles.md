@@ -78,8 +78,9 @@ obeys the walls (trail, side passages, food, toys, filler); a piece may be turne
 the dog and the paw trail stop there. **The lantern's beam ignores walls.** The engine knows only
 blocked edges, never rooms; without walls it builds exactly the houses it built before.
 Measured with the engine's trail search (50 seeds × 8 orientations × 6 houses): a trail exists at
-every level for every house except the T Lodge on Easy (2 of 8 orientations), which falls back to
-a second doorway per pair; the trail passes through 4–6 rooms and 3–5 doorways. The old "doors on
+every level for every house except the T Lodge on Easy (2 of 8 orientations: its start side reaches
+only the bedroom), which falls back to a doorway in every wall two rooms share. Fallbacks in order: 1
+doorway per pair, 2, every shared wall, no walls (no house in the full sweep needs the last); the trail passes through 4–6 rooms and 3–5 doorways. The old "doors on
 food" pieces may want another name (gates) so they aren't confused with room doors.
 
 **Later:** Mirrors on its own as a second game on the same engine; Railroad's sliding stays out.

@@ -58,9 +58,10 @@ const W_BIT = 8;
  * doorways. Each door-joined pair of rooms (the manor has no doors: rooms sharing a wall) gets `perPair`
  * doorways among the board edges where the two meet, in row-major order (square, then its right, then its
  * bottom neighbour): 1 is the middle edge, 2 are the edges a third and two thirds along. A pair that does
- * not meet on the board has no doorway.
+ * not meet on the board has no doorway. With `everyWall`, every pair of rooms that meets on the board counts
+ * as joined, door or not.
  */
-export function scentWallsFor(house: House, n: number, perPair: 1 | 2 = 1): number[] {
+export function scentWallsFor(house: House, n: number, perPair: 1 | 2 = 1, everyWall = false): number[] {
   const ids = scentRooms(house, n).map((r) => r.id);
   const key = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
   const joined = new Set<string>();
@@ -72,7 +73,7 @@ export function scentWallsFor(house: House, n: number, perPair: 1 | 2 = 1): numb
   }
   const byPair = new Map<string, number[]>();
   edges.forEach((e, k) => {
-    if (!joined.has(e.pair)) return;
+    if (!everyWall && !joined.has(e.pair)) return;
     const list = byPair.get(e.pair);
     if (list) list.push(k);
     else byPair.set(e.pair, [k]);
@@ -93,21 +94,27 @@ export function scentWallsFor(house: House, n: number, perPair: 1 | 2 = 1): numb
 
 export interface ScentBuilt {
   house: ScentHouse;
-  /** Doorways per pair actually used: 0 means the house has no walls (the last fallback). */
-  doorways: 0 | 1 | 2;
+  /** The fallback used: 1 or 2 doorways per door-joined pair, 3 a doorway in every wall two rooms share, 0 no walls. */
+  doorways: 0 | 1 | 2 | 3;
   attempts: number;
 }
 
 /**
- * A house for this floor plan: one doorway per room pair, then two, then no walls, so a case never fails to
+ * A house for this floor plan: one doorway per room pair, then two, then one in every wall two rooms share
+ * (when the plan's doors cut the start side off on a small board), then no walls, so a case never fails to
  * build because of the plan. Every try draws from the same `rng`.
  */
 export function scentHouseFor(plan: House, level: ScentLevel, rng: Rng): ScentBuilt {
   const n = scentSize(level);
-  for (const perPair of [1, 2] as const) {
+  const tries: [1 | 2 | 3, number[]][] = [
+    [1, scentWallsFor(plan, n, 1)],
+    [2, scentWallsFor(plan, n, 2)],
+    [3, scentWallsFor(plan, n, 1, true)],
+  ];
+  for (const [doorways, walls] of tries) {
     try {
-      const { house, attempts } = generateScentCounted(level, rng, scentWallsFor(plan, n, perPair));
-      return { house, doorways: perPair, attempts };
+      const { house, attempts } = generateScentCounted(level, rng, walls);
+      return { house, doorways, attempts };
     } catch {
       // try the next fallback
     }
