@@ -51,6 +51,33 @@ Starting prompt:
 Read docs/night-mode.md ("Step 1 as built" and step 2). Brief the implementer on step 2: give palette.css's one-offs role names and fold them to about 40 tuneable tokens (screenshot every shelf-* preview before and after), then build the #dev/palette page with pickers, the palette switch and Copy CSS.
 ```
 
+## Session: Her own notes in the notebook (design)
+Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas; listed under "Unexplored ideas" in `docs/visual-theme.md`)
+Reads first: `src/shelf/Notebook.tsx`, `src/game/storage.ts`, `src/game/CLAUDE.md`.
+Goal: let her type a short note on each guest's notebook page (and maybe one for the case), saved with her moves. Notes never change a case. Settle where the field sits at 360 × 780, how it looks in the notebook style, and whether notes carry across campaign rounds, then build it on `#shelf`.
+Starting prompt:
+```
+Read src/shelf/Notebook.tsx and how a case's moves are saved in src/game/storage.ts. Propose where her own notes go (which pages, how long, whether they carry across campaign rounds) with a quick mockup at 360px, settle it with me, then brief the implementer. #shelf only.
+```
+
+## Session: A daily case and a streak (design)
+Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas)
+Reads first: `src/engine/caseRef.ts` (Quick codes, `codeFor`), `src/shelf/Bookcase.tsx`, `src/shelf/GuestBook.tsx`.
+Goal: one Quick case a day, its code picked from the date so it needs no backend, a book for it on the bookcase, and her streak in the guest book. Settle the difficulty (fixed, or one per weekday), what a missed day does to the streak, and how a revealed puzzle counts.
+Starting prompt:
+```
+Read src/engine/caseRef.ts and src/shelf/Bookcase.tsx. Propose the daily case: a Quick code from the date (no new seed text, so no existing case changes), its difficulty, where it sits on the bookcase, and the streak rules in the guest book. Settle it with me, then brief the implementer. #shelf only.
+```
+
+## Session: Play the same case, with a result to share (design)
+Last touched: 2026-12-07 (idea only, from the 2026-12-07 feature ideas; pairs well with the daily case above)
+Reads first: `src/engine/caseRef.ts` (case codes and names), `src/shelf/AnswerPage.tsx`, `src/game/storage.ts`.
+Goal: after a solve, a Share button sends a small result card from her phone (the case code, clues used, wrong guesses, cat hints, time) so the owner can play the same code and compare. It must never give away the answer. Settle what the card says, plain text or an image, and how a shared code opens on `#shelf`.
+Starting prompt:
+```
+Read src/shelf/AnswerPage.tsx and the case codes in src/engine/caseRef.ts. Propose the shared result card (what it says, with no spoilers; navigator.share with a copy fallback) and how a code sent to someone opens the same case on #shelf. Settle it with me, then brief the implementer.
+```
+
 ## Session: Campaign in the puzzle book (design)
 Last touched: 2026-10-27
 Reads first: `docs/puzzle-book.md` (settled decisions, open questions, how screenshots are made).
