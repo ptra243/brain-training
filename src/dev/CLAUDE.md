@@ -206,7 +206,8 @@ What a look check judges on each:
   guest; text wraps, no sideways scroll.
 - `scent`: Follow the scent on a generated house (baize page, playable, nothing saved): Easy / Medium / Hard buttons, the
   house code and "New house", a Floor plan picker (None or a house, default the manor) that colours the squares by room with
-  a room key under the board, the cat's line, Lantern / Dog tabs (Medium and Hard only), the square board filling the width
+  a room key under the board and builds the house with that plan's walls (thick brown lines between rooms, a gap
+  at each doorway; None = no walls), the cat's line, Lantern / Dog tabs (Medium and Hard only), the square board filling the width
   (gold turning squares, dashed rings, brown paw trail stopping at "?" or "stops here", the dog at "scene", the "?" goal,
   item words readable, dark squares black, the amber beam and mirrors on the Lantern tab), the counter line and bell buttons
   (Medium, Hard), "Off you go", Hint / Undo / Solve (44px+), the key line; Solve asks "Show the answer?"; after a finish a

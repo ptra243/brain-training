@@ -68,9 +68,19 @@ skippable, seen-once flag in storage, and a small "How to play" link to see it a
 
 **The case's map:** in the app the board uses the case's floor plan, not four made-up rooms. The
 house's cell grid is sampled onto the level's grid (each square takes the room under its centre),
-with the case's room names and colours. Rooms are only colour: generation and its checks are
-unchanged. Later, maybe: corridors cross between rooms only at the case's doors (more like walking
-the house, but it limits the trail); try only once the simple version plays well.
+with the case's room names and colours, listed in a key under the board (done 2026-12-07).
+
+**Walls and doorways** (decided 2026-12-08; colour alone did nothing for play). A wall stands
+between squares of different rooms; each pair of rooms the case joins by a door gets one doorway on
+the board, the middle of the edges where they meet (the manor has no doors: rooms that share a wall
+get one). A door can vanish when two rooms don't meet on the small board; that's fine. Every corridor
+obeys the walls (trail, side passages, food, toys, filler); a piece may be turned to face a wall, and
+the dog and the paw trail stop there. **The lantern's beam ignores walls.** The engine knows only
+blocked edges, never rooms; without walls it builds exactly the houses it built before.
+Measured with the engine's trail search (50 seeds × 8 orientations × 6 houses): a trail exists at
+every level for every house except the T Lodge on Easy (2 of 8 orientations), which falls back to
+a second doorway per pair; the trail passes through 4–6 rooms and 3–5 doorways. The old "doors on
+food" pieces may want another name (gates) so they aren't confused with room doors.
 
 **Later:** Mirrors on its own as a second game on the same engine; Railroad's sliding stays out.
 

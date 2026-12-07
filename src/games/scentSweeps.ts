@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { allHouses, variantsOf } from '../content/houses.ts';
 import { Rng, hashSeed } from '../engine/rng.ts';
 import {
   SCENT_LEVELS,
@@ -18,6 +19,7 @@ import {
   type ScentMove,
   type ScentState,
 } from './scent.ts';
+import { scentHouseFor } from './scentMap.ts';
 
 /** Per-seed Follow-the-scent checks. `npm test` runs a few fixed seeds; the sweep runs a sample (quick) or all (--full). */
 export { SCENT_LEVELS };
@@ -114,6 +116,7 @@ export function scentHouseChecks(house: ScentHouse): void {
   house.cells.forEach((c, i) => assert.ok(c.bell < 0 || seen.has(i)));
   // Dark squares are trail squares or doors (a door is shut to the trail in the answer).
   for (const d of house.dark) assert.ok(house.cells[d].role === 'door' || walk.path.includes(d), 'dark square on the route or a door');
+  if (house.walls) wallChecks(house, walk.path);
   // Items sit only on a dead end's last square.
   house.cells.forEach((c) => c.item && assert.ok(['food', 'toy', 'side'].includes(c.role)));
 }
@@ -125,4 +128,52 @@ export function scentSeed(level: ScentLevel, i: number): void {
   followHints(house, scentStart(house));
   const rng = scentRng(level, i + 100000);
   for (let k = 0; k < 3; k++) followHints(house, randomState(house, rng).state);
+}
+
+const DY = [-1, 0, 1, 0];
+const DX = [0, 1, 0, -1];
+
+/** The answer links and the answer walk never cross a wall. */
+export function wallChecks(house: ScentHouse, answerPath: number[]): void {
+  const walls = house.walls as number[];
+  const n = house.size;
+  assert.equal(walls.length, n * n);
+  house.cells.forEach((c, i) => {
+    for (let d = 0; d < 4; d++) {
+      if (!(walls[i] & (1 << d))) continue;
+      assert.ok(!(c.sol & (1 << d)), `answer opens square ${i} side ${d} onto a wall`);
+      const r = Math.floor(i / n) + DY[d];
+      const col = (i % n) + DX[d];
+      assert.ok(r >= 0 && col >= 0 && r < n && col < n, 'a wall only stands between two squares');
+      assert.ok(walls[r * n + col] & (1 << ((d + 2) & 3)), 'walls are on both sides of an edge');
+    }
+  });
+  for (let k = 0; k + 1 < answerPath.length; k++) {
+    const a = answerPath[k];
+    const b = answerPath[k + 1];
+    for (let d = 0; d < 4; d++) {
+      const r = Math.floor(a / n) + DY[d];
+      const col = (a % n) + DX[d];
+      if (r * n + col === b) assert.ok(!(walls[a] & (1 << d)), 'the answer walk crosses a wall');
+    }
+  }
+}
+
+/** How often each fallback was used, per base house and level. */
+export const wallStats: Record<string, { built: number; doorways: [number, number, number] }> = {};
+export const WALL_SEEDS = 12;
+
+/** Every house in every orientation, at every level: a house with the plan's walls builds and plays. */
+export function wallsSeed(baseIndex: number, level: ScentLevel, i: number): void {
+  const base = allHouses[baseIndex];
+  for (const plan of variantsOf(base)) {
+    const rng = new Rng(hashSeed(`scent-walls-${plan.id}-${level}-${i}`));
+    const { house, doorways } = scentHouseFor(plan, level, rng);
+    const st = (wallStats[`${base.name} ${level}`] ??= { built: 0, doorways: [0, 0, 0] });
+    st.built++;
+    st.doorways[doorways]++;
+    assert.equal(!!house.walls, doorways > 0, 'walls exactly when a doorway count is reported');
+    scentHouseChecks(house);
+    followHints(house, scentStart(house));
+  }
 }

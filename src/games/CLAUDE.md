@@ -101,3 +101,8 @@ Pure puzzle logic, no React. Components live in `src/game/games/`.
   problem and its `fix` moves; the UI owns the cat's three steps. Tests and the
   300-seed sweep (`scentSweeps.ts`, `scent.sweep.ts`) check the answer wins,
   the start doesn't, toys stay dark, dark squares are lit, and hints win.
+  **Walls** (`scentMap.ts`; `docs/path-puzzles.md`, "Walls and doorways"): the engine only knows
+  `ScentHouse.walls` (a 4-bit blocked-sides mask per square) and never rooms; `generateScent(level, rng, walls?)`
+  must build exactly the old houses without walls (every Rng draw kept in order; pinned in `scentMap.test.ts`).
+  `scentWallsFor(plan, n, perPair)` makes the walls, `scentHouseFor` builds with 1 doorway per room pair, then 2, then
+  none, so a case never fails to build. Generation, `scentWalk` and the paw trail respect walls; the lantern beam ignores them.

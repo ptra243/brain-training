@@ -379,6 +379,16 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
     }
   }
 
+  // Walls between rooms: a thick line on each walled edge (drawn from the east and south sides only).
+  if (house.walls) {
+    house.walls.forEach((w, c) => {
+      const x = (c % N) * 100;
+      const y = Math.floor(c / N) * 100;
+      if (w & 2) out.push(<line key={`we${c}`} data-testid="scent-wall" x1={x + 100} y1={y} x2={x + 100} y2={y + 100} stroke="#4a2f1d" strokeWidth={6} strokeLinecap="square" />);
+      if (w & 4) out.push(<line key={`ws${c}`} data-testid="scent-wall" x1={x} y1={y + 100} x2={x + 100} y2={y + 100} stroke="#4a2f1d" strokeWidth={6} strokeLinecap="square" />);
+    });
+  }
+
   out.push(...itemNodes);
 
   if (!run?.running) {

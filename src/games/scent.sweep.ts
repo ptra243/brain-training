@@ -3,13 +3,22 @@
 
 import { test } from 'node:test';
 import { FULL, seedsOf, sweep } from '../sweep.ts';
-import { SCENT_LEVELS, SCENT_SEEDS, scentSeed, scentStats } from './scentSweeps.ts';
+import { allHouses } from '../content/houses.ts';
+import { SCENT_LEVELS, SCENT_SEEDS, WALL_SEEDS, scentSeed, scentStats, wallStats, wallsSeed } from './scentSweeps.ts';
 
 for (const level of SCENT_LEVELS) {
   sweep(`scent houses and hints, ${level}`, seedsOf(4, SCENT_SEEDS, 24), (i) => scentSeed(level, i));
 }
 
+// Every house x 8 orientations x 3 levels, built with the plan's walls (1 doorway per pair, then 2, then none).
+allHouses.forEach((base, b) => {
+  for (const level of SCENT_LEVELS) sweep(`scent walls, ${base.name}, ${level}`, seedsOf(0, WALL_SEEDS, FULL ? WALL_SEEDS : 2), (i) => wallsSeed(b, level, i));
+});
+
 test('summary', (t) => {
+  for (const [name, st] of Object.entries(wallStats)) {
+    t.diagnostic(`Scent walls ${name}: ${st.built} houses; 1 doorway ${st.doorways[1]}, 2 doorways ${st.doorways[2]}, no walls ${st.doorways[0]}`);
+  }
   for (const level of SCENT_LEVELS) {
     const { ms, attempts } = scentStats[level];
     if (!ms.length) continue;

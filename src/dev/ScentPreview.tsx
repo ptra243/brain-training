@@ -7,8 +7,8 @@ import type { House } from '../engine/types.ts';
 import { Rng, hashSeed } from '../engine/rng.ts';
 import type { Difficulty } from '../engine/types.ts';
 import { ScentGame } from '../game/games/ScentGame.tsx';
-import { scentRooms } from '../game/games/scentUi.ts';
 import { SCENT_LEVELS, generateScent, type ScentLevel, type ScentSave } from '../games/scent.ts';
+import { scentHouseFor, scentRooms } from '../games/scentMap.ts';
 
 const LABELS: Record<ScentLevel, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
@@ -20,7 +20,11 @@ function newSeed(): string {
 
 function Board({ level, seed, plan }: { level: Difficulty; seed: string; plan: House | null }) {
   // The house is built once per level and seed, never per render.
-  const [house] = useState(() => generateScent(level, new Rng(hashSeed(`scent-${level}-${seed}`))));
+  // With a floor plan it has that plan's walls and doorways (the fallbacks inside scentHouseFor keep it buildable).
+  const [house] = useState(() => {
+    const rng = new Rng(hashSeed(`scent-${level}-${seed}`));
+    return plan ? scentHouseFor(plan, level, rng).house : generateScent(level, rng);
+  });
   const [data, setData] = useState<ScentSave>({ moves: [], hints: 0 });
   const [finished, setFinished] = useState<'won' | 'revealed' | null>(null);
   return (
@@ -81,7 +85,7 @@ export function ScentPreview() {
           </select>
         </label>
       </p>
-      <Board key={`${level}-${seed}`} level={level} seed={seed} plan={plan} />
+      <Board key={`${level}-${seed}-${planId}`} level={level} seed={seed} plan={plan} />
       </div>
     </main>
   );

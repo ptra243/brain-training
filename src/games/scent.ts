@@ -41,6 +41,8 @@ export interface ScentHouse {
   trayTotal: number;
   startRots: number[];
   startMirrors: Record<number, Lean>;
+  /** Per square, a 4-bit mask of sides with a wall (N E S W, same bits as `sol`). Absent = no walls. */
+  walls?: number[];
 }
 export interface ScentState {
   rots: number[];
@@ -87,6 +89,7 @@ export const SCENT_TOYS = 3;
 export const SCENT_PLAINS = 4;
 export const SCENT_LEVELS: ScentLevel[] = ['easy', 'medium', 'hard'];
 export const SCENT_MAX_ATTEMPTS = 60;
+export const scentSize = (level: ScentLevel): number => CFG[level].n;
 
 interface Cfg {
   n: number;
@@ -168,13 +171,14 @@ interface Work {
   bell: number;
 }
 
-function build(level: ScentLevel, rng: Rng): ScentHouse {
+function build(level: ScentLevel, rng: Rng, walls?: number[]): ScentHouse {
   const cfg = CFG[level];
   const N = cfg.n;
   const NN = N * N;
   const int = (a: number, b: number) => a + rng.int(b - a + 1);
   const rand = () => rng.next();
-  const nb = (i: number, d: number) => nbr(N, i, d);
+  // A walled edge counts as no neighbour, so every corridor the generator links keeps off the walls.
+  const nb = (i: number, d: number) => (walls && (walls[i] & bit(d)) ? -1 : nbr(N, i, d));
   const cells: Work[] = [];
   for (let i = 0; i < NN; i++) cells.push({ sol: 0, turn: false, role: 'free', item: null, toyEnd: -1, bell: -1 });
   const freeAt = (i: number) => i >= 0 && cells[i].role === 'free';
@@ -282,7 +286,8 @@ function build(level: ScentLevel, rng: Rng): ScentHouse {
       for (let d = 0; d < 4; d++) {
         const D = nb(t, d);
         const B = D >= 0 ? nb(D, d) : -1;
-        if (freeAt(D) && freeAt(B)) cand.push([t, d, D, B]);
+        // D's answer mask opens sideways, which must not face a wall either.
+        if (freeAt(D) && freeAt(B) && !(walls && (walls[D] & (bit((d + 1) & 3) | bit((d + 3) & 3))))) cand.push([t, d, D, B]);
       }
     }
     if (!cand.length) throw new Error('door');
@@ -556,6 +561,7 @@ function build(level: ScentLevel, rng: Rng): ScentHouse {
     startRots: [],
     startMirrors: {},
   };
+  if (walls) house.walls = walls;
 
   // 6b mirror scramble
   let mirrors0: Record<number, Lean> = {};
@@ -631,19 +637,19 @@ function build(level: ScentLevel, rng: Rng): ScentHouse {
 }
 
 /** The house and how many tries it took (0 = the first built). */
-export function generateScentCounted(level: ScentLevel, rng: Rng): { house: ScentHouse; attempts: number } {
+export function generateScentCounted(level: ScentLevel, rng: Rng, walls?: number[]): { house: ScentHouse; attempts: number } {
   let err: unknown = null;
   for (let k = 0; k < SCENT_MAX_ATTEMPTS; k++) {
     try {
-      return { house: build(level, rng), attempts: k };
+      return { house: build(level, rng, walls), attempts: k };
     } catch (e) {
       err = e;
     }
   }
   throw new Error(`scent: ${level} failed ${SCENT_MAX_ATTEMPTS} attempts: ${err instanceof Error ? err.message : String(err)}`);
 }
-export function generateScent(level: ScentLevel, rng: Rng): ScentHouse {
-  return generateScentCounted(level, rng).house;
+export function generateScent(level: ScentLevel, rng: Rng, walls?: number[]): ScentHouse {
+  return generateScentCounted(level, rng, walls).house;
 }
 
 // ---------------------------------------------------------------- state and moves
@@ -710,6 +716,7 @@ export function scentWalk(house: ScentHouse, state: ScentState): ScentWalk {
       if (!(m & bit(d))) continue;
       const n = nbr(house.size, cur, d);
       if (n < 0 || seen.has(n)) continue;
+      if (house.walls && house.walls[cur] & bit(d)) continue;
       if (!(maskOf(house, state, n) & bit(opp(d)))) continue;
       const s = smell(house, n, lit);
       if (s > bs) {
