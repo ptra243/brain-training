@@ -60,12 +60,12 @@ interface Run {
 }
 
 type Props = GameProps<ScentHouse, ScentSave> & {
-  /** The floor colour of a square; the case's floor-plan colours come in here later. */
-  roomTint?: (cell: number) => string;
+  /** The room under each square (row-major, one per square): its colour and name for the key. Without it, made-up quarters. */
+  rooms?: readonly { name: string; tint: string }[];
   words?: ScentWords;
 };
 
-export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', onChange, onFinish, roomTint, words = defaultWords }: Props) {
+export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', onChange, onFinish, rooms, words = defaultWords }: Props) {
   const N = house.size;
   const W = N * 100 + 48;
   const state: ScentState = scentView(house, data);
@@ -96,7 +96,8 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
   const locked = !!finished || !!data.solved || busy;
   const darkUnlit = (i: number) => house.dark.includes(i) && !lit.has(i);
   const centre = (i: number) => ({ x: (i % N) * 100 + 50, y: Math.floor(i / N) * 100 + 50 });
-  const tint = roomTint ?? ((i: number) => TINT[(Math.floor(i / N) * 2 >= N ? 2 : 0) + ((i % N) * 2 >= N ? 1 : 0)]);
+  const tint = (i: number) => rooms?.[i]?.tint ?? TINT[(Math.floor(i / N) * 2 >= N ? 2 : 0) + ((i % N) * 2 >= N ? 1 : 0)];
+  const key = rooms ? [...new Map(rooms.slice(0, N * N).map((r) => [r.name, r])).values()] : [];
   const neighbour = (i: number, d: number) => {
     const r = Math.floor(i / N) + DY[d];
     const c = (i % N) + DX[d];
@@ -515,6 +516,16 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       <svg className={styles.board} viewBox={`-24 -24 ${W} ${W}`} role="group" aria-label="The house">
         {out}
       </svg>
+      {key.length > 0 && (
+        <ul className={styles.rooms} aria-label="Rooms">
+          {key.map((r) => (
+            <li key={r.name}>
+              <span className={styles.swatch} style={{ background: r.tint }} aria-hidden="true" />
+              {r.name}
+            </li>
+          ))}
+        </ul>
+      )}
       {hasLantern && (
         <p className={styles.counter}>
           {counterLine(house, state)}

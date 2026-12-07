@@ -2,9 +2,12 @@
 
 import { useState } from 'react';
 import { cats } from '../content/index.ts';
+import { allHouses } from '../content/houses.ts';
+import type { House } from '../engine/types.ts';
 import { Rng, hashSeed } from '../engine/rng.ts';
 import type { Difficulty } from '../engine/types.ts';
 import { ScentGame } from '../game/games/ScentGame.tsx';
+import { scentRooms } from '../game/games/scentUi.ts';
 import { SCENT_LEVELS, generateScent, type ScentLevel, type ScentSave } from '../games/scent.ts';
 
 const LABELS: Record<ScentLevel, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
@@ -15,7 +18,7 @@ function newSeed(): string {
   return Array.from(r, (n) => CODE_LETTERS[n % CODE_LETTERS.length]).join('');
 }
 
-function Board({ level, seed }: { level: Difficulty; seed: string }) {
+function Board({ level, seed, plan }: { level: Difficulty; seed: string; plan: House | null }) {
   // The house is built once per level and seed, never per render.
   const [house] = useState(() => generateScent(level, new Rng(hashSeed(`scent-${level}-${seed}`))));
   const [data, setData] = useState<ScentSave>({ moves: [], hints: 0 });
@@ -24,6 +27,7 @@ function Board({ level, seed }: { level: Difficulty; seed: string }) {
     <>
       <ScentGame
         puzzle={house}
+        rooms={plan ? scentRooms(plan, house.size) : undefined}
         data={data}
         finished={finished}
         helper={cats[0]}
@@ -45,6 +49,8 @@ function Board({ level, seed }: { level: Difficulty; seed: string }) {
 export function ScentPreview() {
   const [level, setLevel] = useState<ScentLevel>('easy');
   const [seed, setSeed] = useState('K7QF2');
+  const [planId, setPlanId] = useState<string>(allHouses[0].id);
+  const plan = allHouses.find((h) => h.id === planId) ?? null;
   return (
     <main className="game-screen">
       <h1 style={{ padding: '0 1rem' }}>Follow the scent</h1>
@@ -62,7 +68,20 @@ export function ScentPreview() {
           New house
         </button>
       </p>
-      <Board key={`${level}-${seed}`} level={level} seed={seed} />
+      <p className="hint dark">
+        <label>
+          Floor plan{' '}
+          <select value={planId} onChange={(e) => setPlanId(e.target.value)} style={{ minHeight: 44 }}>
+            <option value="">None</option>
+            {allHouses.map((h) => (
+              <option key={h.id} value={h.id}>
+                {h.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </p>
+      <Board key={`${level}-${seed}`} level={level} seed={seed} plan={plan} />
       </div>
     </main>
   );

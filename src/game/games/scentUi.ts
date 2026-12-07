@@ -1,6 +1,7 @@
 // What the cat says in "Follow the scent". Pure text, from her point of view; the board is ScentGame.tsx.
 
 import type { ScentWords } from '../../content/scent.ts';
+import type { House, Room } from '../../engine/types.ts';
 import {
   lanternReport,
   scentWalk,
@@ -133,4 +134,45 @@ export function hintText(cat: string, hint: ScentHint, step: 1 | 2 | 3, words: S
     return `${name ? `The ${name} bell` : 'The bell'} needs ${NUM[w.n]} more ${w.n === 1 ? 'pull' : 'pulls'}.`;
   }
   return `${cat} says this one needs ${NUM[w.n]} more ${w.n === 1 ? 'turn' : 'turns'}.`;
+}
+
+// ---------- Room colours for the board ----------
+
+/**
+ * The room under each of the n*n squares (row-major). The bounding box of the house's rooms is split into
+ * n by n squares; a square takes the room under its centre, or the nearest room cell when the centre is
+ * in the void (ties: room order, then cell order). Rooms are only colour on the board.
+ */
+export function scentRooms(house: House, n: number): Room[] {
+  const cells: { room: Room; r: number; c: number }[] = [];
+  for (const room of house.rooms) for (const [r, c] of room.cells) cells.push({ room, r, c });
+  if (!cells.length) return [];
+  const minR = Math.min(...cells.map((x) => x.r));
+  const maxR = Math.max(...cells.map((x) => x.r));
+  const minC = Math.min(...cells.map((x) => x.c));
+  const maxC = Math.max(...cells.map((x) => x.c));
+  const boxR = maxR - minR + 1;
+  const boxC = maxC - minC + 1;
+  const out: Room[] = [];
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const y = minR + ((r + 0.5) * boxR) / n;
+      const x = minC + ((c + 0.5) * boxC) / n;
+      const fr = Math.floor(y);
+      const fc = Math.floor(x);
+      let best = cells.find((k) => k.r === fr && k.c === fc);
+      if (!best) {
+        let bd = Infinity;
+        for (const k of cells) {
+          const d = Math.abs(k.r + 0.5 - y) + Math.abs(k.c + 0.5 - x);
+          if (d < bd) {
+            bd = d;
+            best = k;
+          }
+        }
+      }
+      out.push(best!.room);
+    }
+  }
+  return out;
 }

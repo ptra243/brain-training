@@ -16,7 +16,10 @@ import {
   type ScentHint,
   type ScentRefusal,
 } from '../../games/scent.ts';
-import { counterLine, hintText, itemWord, refusalText, runEnding, START_LINES, summaryFor } from './scentUi.ts';
+import { house as manorHouse } from '../../content/index.ts';
+import { tLodge, lodge } from '../../content/houses.ts';
+import type { House, Room } from '../../engine/types.ts';
+import { counterLine, hintText, itemWord, refusalText, runEnding, scentRooms, START_LINES, summaryFor } from './scentUi.ts';
 
 test('word lists match the engine slots', () => {
   assert.equal(scentWords.foods.length, SCENT_FOODS);
@@ -82,4 +85,31 @@ test('a lit toy shows in the counter and wins over "all dark squares lit"', () =
   assert.ok(r.toyLit && r.darkLit === r.dark, 'this house starts with the toy lit and the dark squares lit');
   assert.equal(counterLine(house, start), '2 of 2 dark squares lit · a toy is lit');
   assert.equal(summaryFor('lantern', house, start, scentWords), "The light is on a toy. He'll want that.");
+});
+
+// ---------- scentRooms ----------
+
+
+test('scentRooms: n*n entries, each a room of the house, for the manor and an L/T house', () => {
+  for (const h of [manorHouse, tLodge, lodge]) {
+    for (const n of [5, 6, 7]) {
+      const rooms = scentRooms(h, n);
+      assert.equal(rooms.length, n * n);
+      for (const r of rooms) assert.ok(h.rooms.includes(r));
+      assert.deepEqual(scentRooms(h, n), rooms);
+    }
+  }
+});
+
+test('scentRooms: a tiny house maps exactly, a void centre takes the nearest room', () => {
+  const mk = (id: string, cells: [number, number][]): Room => ({ id, name: id, tint: '#000', objects: [], things: [], cells });
+  // 2x2 box: A at (0,0),(0,1),(1,0); B at (1,1) is absent, so (1,1) is void. C far at (0,3) widens the box to 2x4.
+  const A = mk('A', [[0, 0], [0, 1], [1, 0]]);
+  const C = mk('C', [[0, 3]]);
+  const h: House = { id: 't', name: 't', rows: 2, cols: 4, rooms: [A, C] };
+  // n=2: centres (0.5, 1) -> cell (0,1)=A; (0.5, 3) -> (0,3)=C; (1.5, 1) -> (1,1) void: A(1,0) dist .5+.5=1, A(0,1) 1+.5... nearest A;
+  // (1.5, 3) -> (1,3) void: C(0,3) dist 1+.5=1.5 vs A(0,1) 1+1.5... C
+  assert.deepEqual(scentRooms(h, 2).map((r) => r.id), ['A', 'C', 'A', 'C']);
+  // n=1: centre (1, 2) -> cell (1,2) void: C(0,3) 0.5+0.5... distance |0.5-1|+|3.5-2|=2, A(0,1) |0.5-1|+|1.5-2|=1 -> A
+  assert.deepEqual(scentRooms(h, 1).map((r) => r.id), ['A']);
 });
