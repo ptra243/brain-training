@@ -119,12 +119,12 @@ export function AnswerPage({ book, onBack, prefill }: { book: QuickBook; onBack:
 
       <p className={styles.form}>
         It was{' '}
-        <button type="button" className={styles.blank} aria-expanded={open === 'suspect'} aria-label={`Who: ${blanks.suspect ? suspectName(blanks.suspect, c.guests) : 'choose'}`} onClick={() => toggle('suspect')}>
-          <span className={styles.pencil}>{blanks.suspect ? suspectName(blanks.suspect, c.guests) : ''}</span>
+        <button type="button" className={styles.blank} data-empty={!blanks.suspect} aria-expanded={open === 'suspect'} aria-label={`Who: ${blanks.suspect ? suspectName(blanks.suspect, c.guests) : 'choose'}`} onClick={() => toggle('suspect')}>
+          {blanks.suspect ? <span className={styles.pencil}>{suspectName(blanks.suspect, c.guests)}</span> : <span className={styles.placeholder}>tap to choose</span>}
         </button>{' '}
         in the {room ? <strong className={styles.printed}>{room}</strong> : <span className={styles.unknown}>somewhere</span>}, with the{' '}
-        <button type="button" className={styles.blank} aria-expanded={open === 'item'} aria-label={`With what: ${blanks.item ? itemName(blanks.item) : 'choose'}`} onClick={() => toggle('item')}>
-          <span className={styles.pencil}>{blanks.item ? itemName(blanks.item) : ''}</span>
+        <button type="button" className={styles.blank} data-empty={!blanks.item} aria-expanded={open === 'item'} aria-label={`With what: ${blanks.item ? itemName(blanks.item) : 'choose'}`} onClick={() => toggle('item')}>
+          {blanks.item ? <span className={styles.pencil}>{itemName(blanks.item)}</span> : <span className={styles.placeholder}>tap to choose</span>}
         </button>
         .
       </p>

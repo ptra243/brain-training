@@ -112,10 +112,15 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
       <div className={styles.scroll} ref={scrollRef}>
         <header className={styles.head}>
           <p className={styles.clock}>{clockLine(book.c, progress)}</p>
-          <div className={styles.candles} role="img" aria-label={candleLabel(left)}>
-            {Array.from({ length: ROUNDS }, (_, i) => (
-              <Candle key={i} lit={i < left} />
-            ))}
+          <div className={styles.candleBox} role="img" aria-label={candleLabel(left)}>
+            <div className={styles.candles} aria-hidden="true">
+              {Array.from({ length: ROUNDS }, (_, i) => (
+                <Candle key={i} lit={i < left} />
+              ))}
+            </div>
+            <span className={styles.candleCaption} aria-hidden="true">
+              {candleLabel(left)}
+            </span>
           </div>
         </header>
 
@@ -166,7 +171,9 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
               ))}
             </ul>
           </>
-        ) : null}
+        ) : (
+          <p className={styles.empty}>{readOnly ? 'Nothing to play in here.' : 'Nothing to play in here. Walk to another room.'}</p>
+        )}
 
         {readOnly ? null : (
           <>
@@ -234,7 +241,7 @@ export function CampaignRoom({ book, onPuzzleOpen, onSubject, initialTalk, talkR
           turn
           turnSource={() => scrollRef.current?.closest<HTMLElement>('[data-section]') ?? null}
           onClose={() => setPicked(null)}
-          backTo="the room"
+          backTo="Back to the room"
         />
       ) : null}
     </>

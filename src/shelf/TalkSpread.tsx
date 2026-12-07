@@ -100,7 +100,7 @@ export function TalkSpread({ c, progress, dispatch, person, picked, left, gameRo
           ))}
         </div>
         <div className={styles.pane} role="tabpanel">
-          {tab === 'talk' && <TalkSection c={c} progress={progress} dispatch={dispatch} suspect={person} idleLine="Nothing more to say for now." />}
+          {tab === 'talk' && <TalkSection c={c} progress={progress} dispatch={dispatch} suspect={person} hideSoFar idleLine={game.state === 'open' ? 'Play their game to hear more.' : 'Nothing more to say for now.'} />}
           {tab === 'minigame' && (
             <div className={styles.note}>
               {game.state === 'none' && <p>Nothing to play with them.</p>}

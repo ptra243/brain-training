@@ -354,16 +354,42 @@
   width: 20px;
   height: 20px;
 }
-:global(body.shelf) .grid {
-  /* Use the paper's full width, starting on a paper line. */
+/* The grid's box: full paper width, with the paper fade laid over its right edge while it can scroll further. */
+:global(body.shelf) .gridWrap {
+  position: relative;
   margin: 0 calc(-1 * var(--square));
+}
+:global(body.shelf) .fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  pointer-events: none;
+  background: linear-gradient(to left, var(--sh-paper-pale) 20%, transparent);
+  opacity: 0;
+  transition: opacity 160ms;
+}
+:global(body.shelf) .gridWrap[data-more='true'] .fade {
+  opacity: 1;
+}
+:global(body.shelf) .swipeNote {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--sh-ink-soft);
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(body.shelf) .fade {
+    transition: none;
+  }
+}
+:global(body.shelf) .grid {
   /* Set by GridTab so the cells land on the paper's squares. */
   padding-top: var(--grid-nudge, 0px);
   /* Three squares (45px) a side: the 44px touch target. A wide grid scrolls inside this box, not the page. */
   --cell: calc(3 * var(--square));
   overflow-x: auto;
-  /* A soft shadow on the right edge says the grid scrolls sideways. */
-  background: linear-gradient(to left, var(--sh-notebook-grid-bg), transparent 14px) no-repeat;
 }
 /* The instructions wrap within the page, and stay put while the grid scrolls under them. */
 :global(body.shelf) .grid :global(.hint) {

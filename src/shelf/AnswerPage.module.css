@@ -111,6 +111,34 @@
 :global(body.shelf) .blank[aria-expanded='true'] {
   background: var(--sh-slip);
 }
+/* An empty blank reads as a space to fill: a faint tint, a dotted pencil line, a muted prompt. */
+:global(body.shelf) .blank[data-empty='true'] {
+  background: var(--sh-paper-tint);
+  border-bottom: 2px dotted var(--sh-ink-pencil);
+  border-radius: 3px 3px 0 0;
+}
+:global(body.shelf) .blank[data-empty='true'][aria-expanded='true'] {
+  background: var(--sh-slip);
+}
+:global(body.shelf) .placeholder {
+  align-self: center;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+/* The campaign Answer page's three rules: lead words in ink, the rest muted. */
+:global(body.shelf) .rules {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+:global(body.shelf) .rules strong {
+  color: var(--ink);
+}
 :global(body.shelf) .printed {
   font-weight: 600;
 }

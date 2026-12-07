@@ -30,7 +30,7 @@ test('a puzzle page: Solve, the clues, turn back, and the shared save says revea
 
   const paper = page.getByTestId('puzzle-page');
   await expect(paper).toBeVisible();
-  await expect(paper.getByRole('button', { name: 'Turn back to page 3' }).first()).toBeVisible();
+  await expect(paper.getByRole('button', { name: 'Back to the puzzles' }).first()).toBeVisible();
 
   await paper.getByRole('button', { name: 'Solve', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Solve it' }).click();
@@ -42,7 +42,7 @@ test('a puzzle page: Solve, the clues, turn back, and the shared save says revea
   await expect(paper.getByRole('button', { name: 'Solve', exact: true })).toHaveCount(0);
   await expect(paper.locator('li').first()).toBeVisible();
 
-  await paper.getByRole('button', { name: 'Turn back to page 3' }).last().click();
+  await paper.getByRole('button', { name: 'Back to the puzzles' }).last().click();
   await expect(paper).toHaveCount(0);
   await expect(page.getByRole('button', { name: /, solved by the cat$/ })).toBeVisible();
 

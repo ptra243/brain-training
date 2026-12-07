@@ -65,7 +65,7 @@ export function QuestionSpread({ c, interrogation, killer, rightWeapon, found, s
           <span className="sr-only">Questioning </span>
           {name}
         </h2>
-        <div className={styles.cards}>
+        <div className={`${styles.cards} ${data.asked.length > 0 || finished ? styles.compact : ''}`}>
           <PortraitCard parts={playerPortrait} tint="none" caption="You" />
           <PortraitCard
             parts={hasPortrait(who) ? portraits[who] : undefined}

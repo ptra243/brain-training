@@ -95,7 +95,7 @@ export function StickerTin({ unsolved, onBack, onStick, sample }: Props) {
           <div className={styles.titles}>
             <h1 className={styles.title}>New case</h1>
             <p className={styles.sub}>
-              Lift {PICK_MIN} to {PICK_MAX} puzzles
+              Tap stickers to pick {PICK_MIN} to {PICK_MAX} puzzles, or shake the tin to pick for you.
             </p>
           </div>
           <span aria-hidden="true" />

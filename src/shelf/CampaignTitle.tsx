@@ -6,6 +6,7 @@ import { DIFFICULTY_LABEL } from '../game/labels.ts';
 import { Shuffling } from '../game/Shuffling.tsx';
 import { loadCampaign, saveCampaign } from '../game/storage.ts';
 import {
+  ACCUSING_HINT,
   ACCUSING_LABEL,
   ACCUSING_OPTIONS,
   DIFFICULTY_OPTIONS,
@@ -138,6 +139,7 @@ export function CampaignTitle({ turning, onStarted, onBack }: Props) {
           <Line legend="Clues per puzzle" options={PER_PUZZLE_OPTIONS} value={choices.perPuzzle} label={(o) => PER_PUZZLE_LABEL[o]} onChange={(o) => set('perPuzzle', o)} />
           <p className={styles.hint}>{PER_PUZZLE_LEAD}</p>
           <Line legend="Who you can accuse" options={ACCUSING_OPTIONS} value={choices.accusing} label={(o) => ACCUSING_LABEL[o]} onChange={(o) => set('accusing', o)} />
+          <p className={styles.hint}>{ACCUSING_HINT[choices.accusing]}</p>
           <Line legend="Final puzzle" options={FINISHES} value={choices.finish} label={(o) => FINISH_LABEL[o]} onChange={(o) => set('finish', o)} />
           <p className={styles.hint}>{FINISH_HINT[choices.finish]}</p>
         </div>

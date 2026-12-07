@@ -40,7 +40,7 @@ test('the room page: open an object and come back, then walk to another room', a
   await page.getByRole('button', { name: new RegExp(`^${label}\\.`) }).click();
   const paper = page.getByTestId('puzzle-page');
   await expect(paper).toBeVisible();
-  await paper.getByRole('button', { name: 'Turn back to the room' }).first().click();
+  await paper.getByRole('button', { name: 'Back to the room' }).first().click();
   await expect(paper).toHaveCount(0);
   await expect(page.getByText(`You are in the ${roomName(at)}.`)).toBeVisible();
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), KEY);
@@ -106,7 +106,7 @@ test('the talk spread: Minigame, Play opens the puzzle page and Back returns to 
   await expect(spread).toHaveCount(0);
   const paper = page.getByTestId('puzzle-page');
   await expect(paper).toBeVisible();
-  await paper.getByRole('button', { name: 'Turn back to the room' }).first().click();
+  await paper.getByRole('button', { name: 'Back to the room' }).first().click();
   await expect(paper).toHaveCount(0);
   await expect(page.getByText(`You are in the ${roomName(withGuest)}.`)).toBeVisible();
 });
@@ -344,11 +344,11 @@ test('an earlier chapter: its verdict, a done row opens, nothing is saved, and B
   // A finished row opens its page and closes again; the save is untouched.
   await page.getByRole('button', { name: /, won$/ }).first().click();
   await expect(page.getByTestId('puzzle-page')).toBeVisible();
-  await page.getByTestId('puzzle-page').getByRole('button', { name: /^Turn back to/ }).first().click();
+  await page.getByTestId('puzzle-page').getByRole('button', { name: /^Back to/ }).first().click();
   await expect(page.getByTestId('puzzle-page')).toHaveCount(0);
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBe(before);
 
   await page.getByRole('button', { name: 'Back to tonight' }).click();
   await expect(page.getByRole('heading', { name: 'Chapter two: Midnight' })).toBeVisible();
-  await expect(page.getByText('Walk to')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Walk to' })).toBeVisible();
 });

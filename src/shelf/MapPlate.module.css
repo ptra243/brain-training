@@ -48,6 +48,17 @@
   border-radius: 2px;
   background: var(--sh-plan-room-name-bg);
   color: var(--on-baize);
+  /* Above the counters (on-map is z-index 2) and the weapons; taps pass through to them. */
+  z-index: 4;
+  pointer-events: none;
+  /* The chip hugs its text (the base rule stretches it across the room); size stays the base one, so .tight still shrinks small rooms. */
+  right: auto;
+  line-height: 1.2;
+  box-shadow: 0 0 0 1.5px var(--sh-plan-room-name-bg);
+}
+/* "✕ body" sits inside the label, so it is lifted with it. */
+:global(body.shelf) .plate :global(.room-name .body-mark) {
+  font-weight: 700;
 }
 /* The panel's own side padding would shrink the plan inside the page's padding. */
 :global(body.shelf) .plate :global(.panel) {

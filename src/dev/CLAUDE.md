@@ -79,7 +79,7 @@ What a look check judges on each:
   up to the ready count; {victim} shows the chosen name; the source line names the thread in use; no sideways scroll.
 - `shelf-ribbons`: the #shelf puzzle book open on Case, ribbons dropped (two ribbons in a row of three, a gap
   where Case lies in the crease): book runs to the left edge with a 20px left page, 6px felt right, header 16/10px
-  inset; satin ribbons readable and 44px+; no sideways scroll.
+  inset; satin ribbons readable and 44px+; no sideways scroll. Tucked, a brass tab (56 x 20, small down chevron, 50px hit area, still "Show the ribbons") sits just under the ribbon tips above the text; dropped, the page text starts below the ribbons' lowest point on every page.
 - `shelf-campaign`: the #shelf campaign book open on Room for a sample chapter-one campaign (honey oak): title "Chapter one: 9pm",
   the dropped ribbons Room, Plan, Answer (44px+) hang over a clear header band (clock "9:00 (N games left)" at the left, three lit
   candles at the right, `aria-label` "3 accusations left") and not over "You are in the ..."; then the room's look lines, "Here with
@@ -144,7 +144,7 @@ What a look check judges on each:
 - `shelf-puzzle`, `shelf-puzzle-won`, `shelf-puzzle-revealed`: a puzzle page (full-width paper, 360px) open over the
   book on the sample case (nothing is saved): header with a ribbon chevron, the game name, Solve (not once finished),
   "level · N clues", one rule line, then the game; the won and revealed pages keep the board and add the clue
-  heading, "Solved by <cat>" (revealed only), the clue cards and "Turn back to page 3" (after a real win the board stays alone for one second first; these open already finished, so show everything at once). Wrapped help is two lines at
+  heading, "Solved by <cat>" (revealed only), the clue cards and "Back to the puzzles" (after a real win the board stays alone for one second first; these open already finished, so show everything at once). Wrapped help is two lines at
   most; no sideways scroll; buttons 44px+.
 - `shelf-notebook`, `shelf-notebook-grid`, `shelf-notebook-subject`: the #shelf notebook over
   the sample case (three games won, one guest placed, one cross). Closed: a 52px kraft strip at the foot with spiral
@@ -162,7 +162,7 @@ What a look check judges on each:
   /Restart, and the sticker sheet pinned as a drawer just above the tabs (2 rows of 44px, scrolls sideways); no sideways
   page scroll at 360px.
 - `shelf-map`, `shelf-map-subject`: the #shelf book turned to Map on the sample case (three guests and a weapon placed,
-  nothing saved). Map: "Plate II" head, the floor plan with counters and weapons on it, room names in dark ink on a paper chip (readable where a long name runs past a narrow room), the tray, the legend; no
+  nothing saved). Map: "Plate II" head, the map's own hint ("…Tap anything to see its clues"), the floor plan with counters and weapons on it, room names in dark ink on a paper chip drawn above the counters (z-index 4, pointer-events none, so a covered counter stays tappable; the "✕ body" mark lifts with it), the tray, the legend; no
   Accuse bar; notebook strip at the foot. Subject: a placed guest ringed in brass on the plan, still fully visible
   above the notebook, which covers the lower half on that guest's page (back link, placement line, clues, "Move their
   counter" with a 44px button per room, the current one marked, then a red-outlined "Accuse ... with the ..." button); no talk; no sideways scroll.

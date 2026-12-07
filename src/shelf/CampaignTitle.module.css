@@ -16,7 +16,7 @@
   box-sizing: border-box;
   height: 100%;
   margin-left: 20px;
-  padding: 14px 14px 18px;
+  padding: 8px 14px 12px;
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
@@ -26,10 +26,10 @@
   box-shadow: inset 14px 0 16px -10px var(--sh-title-paper-shadow);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 :global(body.shelf) .kicker {
-  margin: 8px 0 0;
+  margin: 0;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--page-line);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -56,13 +56,13 @@
   display: flex;
   justify-content: center;
   gap: 14px;
-  height: 130px;
-  margin: 2px 0 0;
+  height: 100px;
+  margin: 0;
 }
 :global(body.shelf) .slot {
   position: relative;
   width: 64px;
-  height: 130px;
+  height: 100px;
   flex: none;
   clip-path: inset(0 -24px -40px -24px);
   filter: drop-shadow(0 2px 2px var(--sh-title-slot-filter)) drop-shadow(1px 6px 5px var(--sh-title-slot-filter-2));
@@ -70,10 +70,11 @@
 :global(body.shelf) .ribbon {
   position: absolute;
   left: 0;
-  top: -60px;
+  /* 50px shows; the box's centre stays on the visible part so a tap at its middle lands on it. */
+  top: -40px;
   box-sizing: border-box;
   width: 64px;
-  height: 140px;
+  height: 90px;
   border: 0;
   padding: 0 0 22px;
   display: flex;
@@ -102,7 +103,7 @@
 :global(body.shelf) .lines {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 :global(body.shelf) .line {
   display: flex;
@@ -122,22 +123,20 @@
   box-sizing: border-box;
   min-height: 44px;
   min-width: 44px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   font: inherit;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--ink);
   background: transparent;
-  border: 0;
-  border-bottom: 2px dotted var(--ink-soft);
-  border-radius: 0;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 22px;
   cursor: pointer;
 }
 :global(body.shelf) .choice[aria-checked='true'] {
-  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-  font-size: 23px;
   font-weight: 700;
-  color: var(--sh-ink-blue);
-  border-bottom: 2px solid var(--sh-ink-blue);
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 :global(body.shelf) .choice:focus-visible {
   outline: 3px solid var(--brass);
@@ -176,18 +175,20 @@
 :global(body.shelf) .seal {
   align-self: center;
   box-sizing: border-box;
-  min-height: 56px;
-  margin-top: 4px;
-  padding: 6px 22px 6px 8px;
+  height: 48px;
+  margin-top: 2px;
+  flex: none;
+  padding: 0 22px 0 6px;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font: inherit;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--ink);
   background: transparent;
-  border: 0;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
   cursor: pointer;
 }
 :global(body.shelf) .seal:disabled {
@@ -195,16 +196,15 @@
 }
 :global(body.shelf) .seal:focus-visible {
   outline: 3px solid var(--brass);
-  outline-offset: 2px;
-  border-radius: 30px;
+  outline-offset: 3px;
 }
 :global(body.shelf) .wax {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--sh-wax-light), var(--sh-pencil) 60%, var(--sh-wax));
-  box-shadow: inset 0 0 0 7px var(--sh-wax), 0 2px 4px var(--sh-title-wax-shadow);
+  box-shadow: inset 0 0 0 5px var(--sh-wax), 0 2px 4px var(--sh-title-wax-shadow);
 }
 :global(body.shelf) .broken .wax {
   animation: crack 400ms ease-in both;

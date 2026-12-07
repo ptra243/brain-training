@@ -20,6 +20,11 @@ export interface Choices {
 export const PER_PUZZLE_LABEL: Record<string, string> = { 3: 'Three', 2: 'Two', 1: 'One' };
 export const ACCUSING_LABEL: Record<Accusing, string> = { anyone: 'Anyone alive', possible: 'Only possible killers' };
 export const ACCUSING_OPTIONS: readonly Accusing[] = ['anyone', 'possible'];
+/** One line under "Who you can accuse" for the chosen option (`possibleOnly` lists only the guests her clues allow). */
+export const ACCUSING_HINT: Record<Accusing, string> = {
+  anyone: 'You can name any guest still alive.',
+  possible: "You can only name guests the clues haven't ruled out.",
+};
 export const PER_PUZZLE_OPTIONS: readonly PerPuzzle[] = PER_PUZZLE;
 export const DIFFICULTY_OPTIONS: readonly Difficulty[] = DIFFICULTIES;
 export const PER_PUZZLE_LEAD = 'Fewer clues per puzzle means more puzzles to play each night.';

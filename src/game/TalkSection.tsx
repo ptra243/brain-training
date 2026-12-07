@@ -18,10 +18,12 @@ interface Props {
    * only while beats are still to come (the map's sheet).
    */
   idleLine?: string;
+  /** Leave out the "So far:" recap (the #shelf spread, where the list below says the same). */
+  hideSoFar?: boolean;
 }
 
 /** What a guest says: greeting, pips, her question ("Tell me about yourself", then "Go on…"), the log of what she has heard, and "Question them". */
-export function TalkSection({ c, progress, dispatch, suspect, onQuestion, idleLine }: Props) {
+export function TalkSection({ c, progress, dispatch, suspect, onQuestion, idleLine, hideSoFar }: Props) {
   const set = useMemo(() => setsFor(c)[suspect], [c, suspect]);
   const heard = progress.talk?.[suspect] ?? 0;
   const questioning = questioningOf(c, suspect);
@@ -33,7 +35,7 @@ export function TalkSection({ c, progress, dispatch, suspect, onQuestion, idleLi
       ready={readyBeats(c, progress, suspect, set.thread.length)}
       victimName={suspectName(c.victim, c.guests)}
       onHear={() => dispatch({ type: 'talk-hear', suspect })}
-      soFar={soFarLines(c, progress, suspect)}
+      soFar={hideSoFar ? undefined : soFarLines(c, progress, suspect)}
       idleLine={idleLine}
       onQuestion={question ? () => onQuestion?.(question.kind) : undefined}
     />

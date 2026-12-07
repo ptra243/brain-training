@@ -255,6 +255,8 @@
 }
 :global(body.shelf) .wonTitle {
   margin: 0;
+  scroll-margin-top: 10px;
+  outline: none;
   padding-bottom: 4px;
   border-bottom: 1.5px solid var(--sh-ink-slate);
   font-family: var(--display);

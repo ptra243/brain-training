@@ -63,10 +63,17 @@ export function CampaignAnswer({ book, prefill }: { book: CampaignBook; prefill?
           <span>Time is up, and you must name someone now.</span>
         </p>
       ) : null}
-      <p className={styles.note}>
-        Name the murderer and the weapon. Name the wrong person and they&apos;ll be the next body. The right person with the wrong weapon costs a round too:
-        with nothing to hold them on, someone else dies.
-      </p>
+      <ul className={styles.rules}>
+        <li>
+          <strong>Name the killer and the weapon.</strong>
+        </li>
+        <li>
+          <strong>Wrong person?</strong> They&apos;ll be the next body.
+        </li>
+        <li>
+          <strong>Right person, wrong weapon?</strong> You can&apos;t hold them, so someone else dies.
+        </li>
+      </ul>
 
       {earlier.length > 0 ? (
         <ol className={styles.tries} aria-label="Earlier chapters">
@@ -80,12 +87,12 @@ export function CampaignAnswer({ book, prefill }: { book: CampaignBook; prefill?
 
       <p className={styles.form}>
         It was{' '}
-        <button type="button" className={styles.blank} aria-expanded={open === 'suspect'} aria-label={`Who: ${blanks.suspect ? suspectName(blanks.suspect, c.guests) : 'choose'}`} onClick={() => toggle('suspect')}>
-          <span className={styles.pencil}>{blanks.suspect ? suspectName(blanks.suspect, c.guests) : ''}</span>
+        <button type="button" className={styles.blank} data-empty={!blanks.suspect} aria-expanded={open === 'suspect'} aria-label={`Who: ${blanks.suspect ? suspectName(blanks.suspect, c.guests) : 'choose'}`} onClick={() => toggle('suspect')}>
+          {blanks.suspect ? <span className={styles.pencil}>{suspectName(blanks.suspect, c.guests)}</span> : <span className={styles.placeholder}>tap to choose</span>}
         </button>{' '}
         in the {room ? <strong className={styles.printed}>{room}</strong> : <span className={styles.unknown}>somewhere</span>}, with the{' '}
-        <button type="button" className={styles.blank} aria-expanded={open === 'item'} aria-label={`With what: ${blanks.item ? itemName(blanks.item) : 'choose'}`} onClick={() => toggle('item')}>
-          <span className={styles.pencil}>{blanks.item ? itemName(blanks.item) : ''}</span>
+        <button type="button" className={styles.blank} data-empty={!blanks.item} aria-expanded={open === 'item'} aria-label={`With what: ${blanks.item ? itemName(blanks.item) : 'choose'}`} onClick={() => toggle('item')}>
+          {blanks.item ? <span className={styles.pencil}>{itemName(blanks.item)}</span> : <span className={styles.placeholder}>tap to choose</span>}
         </button>
         .
       </p>

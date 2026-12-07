@@ -230,10 +230,10 @@
   box-sizing: border-box;
   background: var(--paper);
   border-radius: 0 3px 3px 0;
-  /* 30px at the top keeps every page's content below the ribbon pull strip (it ends 30px into the page).
-     While the ribbons hang down, --room-pad adds the rest of their length (they end about 131px in) so nothing
-     she reads or taps sits under one. */
-  padding: calc(30px + var(--room-pad, 0px)) 10px 14px 14px;
+  /* 36px at the top keeps every page's content below the brass pull tab (it ends 34px into the page).
+     While the ribbons hang down, --room-pad adds the rest of their length (they end about 133px in) so nothing
+     she reads or taps sits under one, on every page (Find a clue, Room, Map, Answer). */
+  padding: calc(36px + var(--room-pad, 0px)) 10px 14px 14px;
   transition: padding-top 0.2s;
   display: flex;
   flex-direction: column;
@@ -244,7 +244,7 @@
   box-shadow: inset 14px 0 16px -10px var(--sh-title-paper-shadow);
 }
 :global(body.shelf) .book:has(.ribbons.open) {
-  --room-pad: 110px;
+  --room-pad: 114px;
 }
 :global(body.shelf) .gutter {
   position: absolute;
@@ -317,17 +317,56 @@
 
 :global(body.shelf) .pull {
   position: absolute;
-  /* Starts 14px above the page (over the cover's edge and the gap under the header) so only 30px of it lies on the page. */
+  /* Starts 14px above the page (over the cover's edge and the gap under the header) so 36px of it lies on the page. */
   top: -6px;
   left: calc(var(--pad-l) + var(--verso));
   right: 8px;
-  height: 44px;
+  height: 50px;
   z-index: 15;
   border: 0;
   padding: 0;
   background: transparent;
   cursor: pointer;
   touch-action: none;
+}
+/* The brass tab the ribbons come back from: 56 x 20 drawn just under the ribbon tips, in the page's top margin
+   (no text sits there); the button around it (the full strip, 50px tall) is the hit area. */
+:global(body.shelf) .pull::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 56px;
+  height: 20px;
+  margin-left: -28px;
+  box-sizing: border-box;
+  border: 1px solid var(--sh-brass-edge);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, var(--sh-brass-light), var(--sh-brass) 60%, var(--sh-brass-dim));
+  box-shadow: 0 2px 3px var(--sh-title-slot-filter);
+}
+/* The tiny down chevron. */
+:global(body.shelf) .pull::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 33px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -4px;
+  box-sizing: border-box;
+  border: solid var(--sh-ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:global(body.shelf) .pull:focus-visible {
+  outline: none;
+}
+:global(body.shelf) .pull:focus-visible::after {
+  outline: 2px solid var(--sh-ink);
+  outline-offset: 2px;
 }
 /* Pages, the pull strip and the scrim all set `display`, which would beat the `hidden` attribute. */
 :global(body.shelf) .page[hidden],

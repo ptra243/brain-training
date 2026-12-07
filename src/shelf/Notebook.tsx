@@ -241,9 +241,27 @@ function GridTab({ book, onPick, startSheet }: { book: NotebookBook; onPick: (s:
   const [hintNote, setHintNote] = useState<string | null>(null);
   const [pawed, setPawed] = useState<string[]>([]);
   const gridRef = useRef<HTMLDivElement>(null);
+  // Whether the grid can scroll further right (the paper fade), and whether she has scrolled it (the swipe note).
+  const [more, setMore] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const measure = () => {
+    const grid = gridRef.current;
+    if (grid) setMore(grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 2);
+  };
   useLayoutEffect(() => {
     const grid = gridRef.current;
-    const page = grid?.parentElement;
+    if (!grid) return;
+    const measureNow = () => setMore(grid.scrollWidth - grid.clientWidth - grid.scrollLeft > 2);
+    measureNow();
+    const watch = new ResizeObserver(measureNow);
+    watch.observe(grid);
+    for (const el of grid.children) watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    // The grid sits in a wrapper that sits on the page.
+    const page = grid?.parentElement?.parentElement;
     if (!grid || !page) return;
     // Nudge the grid down so its cells land on the paper's squares, whatever sits above it.
     const align = () => {
@@ -281,7 +299,15 @@ function GridTab({ book, onPick, startSheet }: { book: NotebookBook; onPick: (s:
   const listed = pawed.length && !focus ? visibleClues(c, progress).filter((clue) => pawed.includes(clue.id)) : sheetClues(c, progress, focus);
   return (
     <>
-      <div ref={gridRef} className={styles.grid}>
+      <div className={styles.gridWrap} data-more={more ? 'true' : undefined}>
+      <div
+        ref={gridRef}
+        className={styles.grid}
+        onScroll={() => {
+          measure();
+          if ((gridRef.current?.scrollLeft ?? 0) > 4) setScrolled(true);
+        }}
+      >
         <GridPanel
           icons
           c={c}
@@ -312,6 +338,9 @@ function GridTab({ book, onPick, startSheet }: { book: NotebookBook; onPick: (s:
           }
         />
       </div>
+      <span className={styles.fade} aria-hidden="true" />
+      </div>
+      {more && !scrolled ? <p className={styles.swipeNote}>Swipe for more →</p> : null}
       <GridSheet
         c={c}
         progress={progress}

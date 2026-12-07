@@ -125,7 +125,7 @@ export function GridSheet({ c, progress, face, onFace, focus, pawedNote, onShowA
     <div className={`${styles.sheet} ${styles.isOpen} ${face === 'house' ? styles.house : styles.cluesFace}`} data-noswipe role="region" aria-label="Clues and house">
       <div className={styles.bar}>
         <button type="button" aria-pressed={face === 'clues'} onClick={() => onFace('clues')}>
-          Clues
+          About them
         </button>
         <button type="button" aria-pressed={face === 'house'} onClick={() => onFace('house')}>
           House

@@ -69,7 +69,7 @@
   text-underline-offset: 5px;
 }
 :global(body.shelf) .bar .close {
-  color: var(--sh-ink-grey);
+  color: var(--ink-n);
 }
 :global(body.shelf) .body {
   flex: 1;
