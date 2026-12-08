@@ -106,8 +106,8 @@ export function buildPlayCaseIn(
   // a game that can't take its share is swapped for the next one drawn.
   type Name = SceneKind | RotatingKind;
   const drawable: Name[] = picks ? [...SCENE_GAMES, ...ROTATION, 'board', 'tarot'] : [...SCENE_GAMES, ...ROTATION, 'board'];
-  // Nosing around is only ever a chosen game here (never drawn), so it joins `all` after the shuffle's list.
-  const all: Name[] = picks ? [...drawable, 'nosing'] : drawable;
+  // Nosing around is only ever a chosen game here (never drawn), so it joins `all` after the shuffle's list (Follow the scent likewise: picked only, never a stand-in).
+  const all: Name[] = picks ? [...drawable, 'nosing', 'scent'] : drawable;
   const mine = new Set<Name>(picks as Name[] | undefined);
   const fail = (what: string): never => {
     throw new Error(`Case ${code}: ${what}`);
@@ -377,6 +377,7 @@ export function assemble(o: Layout): Case {
       if (kind === 'board') return { kind, ...base };
       if (kind === 'tarot') return { kind, ...base, pairs: tarot!.pairs };
       if (kind === 'nosing') return { kind, ...base };
+      if (kind === 'scent') return { kind, ...base };
       if (kind === 'sudoku')
         return {
           kind,

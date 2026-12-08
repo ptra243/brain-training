@@ -45,6 +45,7 @@ export const CLUE_SOURCE: Record<ClueDelivery, ClueSource> = {
   board: 'testimony',
   tarot: 'testimony',
   nosing: 'testimony',
+  scent: 'testimony',
 };
 
 export const isSceneGame = (g: GameSpec): g is SceneGameSpec => g.unlocksScene;

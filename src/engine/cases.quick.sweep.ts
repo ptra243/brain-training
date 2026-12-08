@@ -1,6 +1,6 @@
 // Cases from the player-facing modes: Quick start (every difficulty, length and cast), Quick play codes, picked games
 // ("Choose games") and every combination of three or more picked games, plus two scans over Play codes until each
-// level has 5 Tarot and 5 Nosing cases. Each case is built and checked by caseChecks.ts. nosingProblems checks the
+// level has 5 Tarot and 5 Nosing cases, then picked codes until each has 5 Follow the scent games. Each case is built and checked by caseChecks.ts. nosingProblems checks the
 // board, the lock, the questions and that a run meets the dog; it does not play the fight.
 
 import { test } from 'node:test';
@@ -9,7 +9,7 @@ import { content } from '../content/index.ts';
 import { nosingChecked } from '../games/nosingSweeps.ts';
 import { FULL, sweep } from '../sweep.ts';
 import { problems, stats } from './caseChecks.ts';
-import { PICK_ORDER, caseCode, caseFor, codeFor, pickedInOrder, type Cast, type PlayRef, type QuickRef } from './caseRef.ts';
+import { PICK_ORDER, caseCode, caseFor, codeFor, pickedInOrder, type Cast, type PickedGame, type PlayRef, type QuickRef } from './caseRef.ts';
 import { Rng, hashSeed } from './rng.ts';
 import { DIFFICULTIES, LENGTHS } from './settings.ts';
 
@@ -112,6 +112,21 @@ test('nosing scan', () => {
   inCases = { ...nosingChecked };
 });
 
+// Follow the scent is only ever picked: scan picked codes (the other two games varied) until each level has WANT scent games.
+const scentChecked: Record<string, number> = { easy: 0, medium: 0, hard: 0 };
+let scentCodes = 0;
+test('scent scan', () => {
+  const others: PickedGame[][] = [['cats', 'tarot'], ['wordle', 'sudoku'], ['board', 'interrogation'], ['crossword', 'wordsearch']];
+  for (let i = 0; i < 2000 && DIFFICULTIES.some((d) => scentChecked[d] < WANT); i++) {
+    const ref: PlayRef = { mode: 'play', code: codeFor((i + 1) * 1_215_773), games: pickedInOrder(['scent', ...others[i % others.length]]) };
+    scentCodes++;
+    const c = caseFor(content, ref);
+    assert.deepEqual(problems(c), [], `scent ${caseCode(ref)}`);
+    for (const g of c.games) if (g.kind === 'scent') scentChecked[g.level!]++;
+  }
+  for (const d of DIFFICULTIES) assert.ok(scentChecked[d] >= WANT, `scent: only ${scentChecked[d]} ${d} cases in ${scentCodes} picked codes`);
+});
+
 test('summary', (t) => {
   t.diagnostic(`${QUICK_CHOICES} Quick start choices × ${PER_QUICK} codes`);
   t.diagnostic(playLine);
@@ -119,6 +134,7 @@ test('summary', (t) => {
   t.diagnostic(`${comboCases.length} picked-game cases from ${FULL ? 'all' : 'every 12th of'} ${combos} combinations of three or more games`);
   t.diagnostic(`Tarot match: easy ${tarotAtScan.easy}, medium ${tarotAtScan.medium}, hard ${tarotAtScan.hard} cases checked (${tarotCodes} extra Play codes scanned)`);
   t.diagnostic(`Nosing around: easy ${inCases.easy}, medium ${inCases.medium}, hard ${inCases.hard} Play cases checked (${nosingCodes} extra Play codes scanned)`);
+  t.diagnostic(`Follow the scent: easy ${scentChecked.easy}, medium ${scentChecked.medium}, hard ${scentChecked.hard} picked games checked (${scentCodes} picked codes scanned)`);
   t.diagnostic(`Cases counted toward the total: ${QUICK_CHOICES * PER_QUICK + PER_PLAY}`);
   t.diagnostic(`Talk: ${stats.talk.guests} guests have a thread; ${stats.talk.short} still have a beat waiting for the solved case once every game is done`);
   t.diagnostic(`Case boards:${stats.boards.puzzles} puzzles and ${stats.boards.ends} end boards built (slowest ${stats.boards.slowest.toFixed(0)} ms); ${stats.boards.padded} puzzle boards padded, ${stats.boards.thin} still below their minimum to place`);

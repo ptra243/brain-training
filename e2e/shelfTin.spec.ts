@@ -18,9 +18,9 @@ const stickers = (page: Page) => page.getByRole('region', { name: 'Tin of puzzle
 const liftedCount = async (page: Page) => (await stickers(page).evaluateAll((els) => els.filter((e) => e.getAttribute('aria-pressed') === 'true').length));
 const names = (page: Page) => stickers(page).evaluateAll((els) => els.map((e) => `${e.getAttribute('aria-label')}|${e.getAttribute('aria-pressed')}`));
 
-test('the tin shows nine stickers with a dealt hand of 3 to 5 lifted', async ({ page }) => {
+test('the tin shows ten stickers with a dealt hand of 3 to 5 lifted', async ({ page }) => {
   await openTin(page);
-  await expect(stickers(page)).toHaveCount(9);
+  await expect(stickers(page)).toHaveCount(10);
   const n = await liftedCount(page);
   expect(n).toBeGreaterThanOrEqual(3);
   expect(n).toBeLessThanOrEqual(5);
@@ -32,7 +32,7 @@ test('the tin shows nine stickers with a dealt hand of 3 to 5 lifted', async ({ 
 test('lifting up to 7, the 8th says to swap, pressing one down makes room', async ({ page }) => {
   await openTin(page);
   const all = stickers(page);
-  for (let i = 0; i < 9 && (await liftedCount(page)) < 7; i++) {
+  for (let i = 0; i < 10 && (await liftedCount(page)) < 7; i++) {
     if ((await all.nth(i).getAttribute('aria-pressed')) === 'false') await all.nth(i).click();
   }
   await expect(page.getByTestId('tin-count')).toHaveText('7 of 7 lifted');

@@ -11,7 +11,7 @@ import { boardLevel, boardPuzzle } from '../../engine/caseBoard.ts';
 import { caseFacts, interrogationEvidence } from '../../engine/caseFacts.ts';
 import { disproves } from '../../engine/interrogation.ts';
 import { Rng } from '../../engine/rng.ts';
-import type { BoardSpec, Case, CatsSpec, GameKind, GameSpec, Interrogation, InterrogationSpec, NosingSpec, SceneGameSpec, SudokuSpec, TarotSpec } from '../../engine/types.ts';
+import type { BoardSpec, Case, CatsSpec, GameKind, GameSpec, Interrogation, InterrogationSpec, NosingSpec, ScentSpec, SceneGameSpec, SudokuSpec, TarotSpec } from '../../engine/types.ts';
 import { tarotClueCards } from '../../engine/tarotCards.ts';
 import { generateCats, type CatPuzzle } from '../../games/cats.ts';
 import { nosingLadders, nosingSnakes } from '../../content/nosing.ts';
@@ -30,6 +30,7 @@ import {
   isCrosswordData,
   isInterrogationData,
   isNosingState,
+  isScentSave,
   isSudokuData,
   isTarotState,
   isWordSearchData,
@@ -39,9 +40,12 @@ import {
 import type { Action, Progress } from '../state.ts';
 import { CatsGame } from './CatsGame.tsx';
 import { CrosswordGame } from './CrosswordGame.tsx';
-import { BoardArt, CatsArt, CrosswordArt, NosingArt, PadlockArt, QuestioningArt, SudokuArt, TarotArt, WordleArt, WordSearchArt } from './labelArt.tsx';
+import { BoardArt, CatsArt, CrosswordArt, NosingArt, PadlockArt, QuestioningArt, ScentArt, SudokuArt, TarotArt, WordleArt, WordSearchArt } from './labelArt.tsx';
 import { InterrogationGame } from './InterrogationGame.tsx';
 import { SudokuGame } from './SudokuGame.tsx';
+import { ScentGame } from './ScentGame.tsx';
+import { scentHouseFor, scentRooms } from '../../games/scentMap.ts';
+import type { ScentHouse, ScentSave } from '../../games/scent.ts';
 import { NosingGame } from './NosingGame.tsx';
 import { TarotGame, type TarotPuzzle } from './TarotGame.tsx';
 import { WordleGame } from './WordleGame.tsx';
@@ -381,6 +385,22 @@ export const GAMES: Record<GameKind, GameEntry> = {
             {...common(a)}
           />
         ),
+      };
+    },
+  }),
+  // Picked Play cases only. The house is the case's own floor plan; the level is the setting.
+  scent: game<ScentSpec, ScentHouse>({
+    name: 'Follow the scent',
+    blurb: "Turn the corridor pieces so the dog's trail joins up.",
+    help: "Turn the corridor pieces so the dog's trail runs unbroken from the scene to the hiding place. On medium and hard, the lantern has to light the dark squares too.",
+    rule: 'Turn pieces so the dog reaches the hiding place.',
+    label: { kind: 'logic', Art: ScentArt },
+    build: (c, spec) => scentHouseFor(houseOf(c), spec.level!, new Rng(spec.seed)).house,
+    play(house, a) {
+      const data = savedOr<ScentSave>(a, isScentSave, () => ({ moves: [], hints: 0 }), () => ({ moves: [], hints: 0, solved: true }));
+      return {
+        solved: () => ({ ...data, solved: true }),
+        view: <ScentGame puzzle={house} data={data} rooms={scentRooms(houseOf(a.c), house.size)} {...common(a)} />,
       };
     },
   }),

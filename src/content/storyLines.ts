@@ -52,6 +52,11 @@ export const storyLines: Record<GameKind, readonly string[]> = {
     'The cat sits by a closed door at the end of the passage and will not be moved.',
     'Muddy paw prints lead in from outside and up the back stairs.',
   ],
+  scent: [
+    'The dog has its nose to the floor and is tugging at the lead.',
+    'A trail of crumbs and chewed toys winds off down the corridor.',
+    'The dog keeps circling one rug, sure something was hidden nearby.',
+  ],
   finale: [
     'A door upstairs is locked, and the key is nowhere to be seen.',
     'Every clock in the house has been stopped at the same minute.',

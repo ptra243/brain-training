@@ -12,6 +12,7 @@ import type { GameKind } from '../engine/types.ts';
 import type { CatMark } from '../games/cats.ts';
 import type { Op } from '../games/lock.ts';
 import type { LegacyNosingMove, NosingMove, SavedNosingState } from '../games/nosing.ts';
+import type { ScentMove, ScentSave } from '../games/scent.ts';
 import type { TarotState } from '../games/tarot.ts';
 import type { BoardSave, PlacedPiece } from './board/boardSave.ts';
 import type { CampaignSave, Outcome } from './campaignSave.ts';
@@ -164,6 +165,16 @@ const isNosingMove = (v: unknown): v is NosingMove | LegacyNosingMove => {
 
 export const isNosingState = (v: unknown): v is SavedNosingState =>
   isObject(v) && isArrayOf(isNosingMove)(v.moves) && isNum(v.hints) && opt(oneOf<'revealed'>('revealed'))(v.solved) && opt(isNum)(v.v);
+
+const isScentMove = (v: unknown): v is ScentMove => {
+  if (!isObject(v)) return false;
+  if (v.kind === 'pull') return isInt(v.bell) && (v.bell as number) >= 0;
+  return (v.kind === 'turn' || v.kind === 'mirror') && isInt(v.cell) && (v.cell as number) >= 0;
+};
+
+/** Follow the scent: her turns, mirrors and bell pulls, the hints asked, and whether Solve showed it. */
+export const isScentSave = (v: unknown): v is ScentSave =>
+  isObject(v) && isArrayOf(isScentMove)(v.moves) && isInt(v.hints) && (v.hints as number) >= 0 && (v.solved === undefined || v.solved === true);
 
 // ---------- Progress ----------
 

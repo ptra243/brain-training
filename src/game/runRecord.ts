@@ -16,7 +16,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object
 const count = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0);
 
 /** Games whose data keeps one Hint-button counter in `data.hints`. */
-const HINTS_IN_DATA = ['cats', 'crossword', 'sudoku', 'tarot', 'nosing'];
+const HINTS_IN_DATA = ['cats', 'crossword', 'sudoku', 'tarot', 'nosing', 'scent'];
 
 /** Hint presses recorded in one game's saved data (0 for games that count none). */
 export function gameHints(kind: string, data: unknown): number {

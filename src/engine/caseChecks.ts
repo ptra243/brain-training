@@ -8,6 +8,8 @@ import { emptyProgress } from '../game/state.ts';
 import { readyBeats, setsFor } from '../game/talk.ts';
 import { buildNosing, nosingSeed } from '../games/nosing.ts';
 import { nosingProblems } from '../games/nosingSweeps.ts';
+import { scentAnswer, scentStart, scentWon } from '../games/scent.ts';
+import { scentHouseFor } from '../games/scentMap.ts';
 import { buildTarot, JOKER } from '../games/tarot.ts';
 import { campaignCast, campaignRound, roundBudget, roundProblems, roundSuspects, walkedFreeVictim, type CampaignRef } from './campaign.ts';
 import { boardSolvable } from './board.ts';
@@ -167,6 +169,22 @@ export function puzzleProblems(c: Case): string[] {
       out.push(...nosingProblems(p, c.sceneRoom, g.clues.length));
     } catch (e) {
       out.push(`nosing does not build: ${(e as Error).message}`);
+    }
+  }
+  // Follow the scent: has a level, holds 1-7 clues, builds on the case's floor plan and its answer wins.
+  for (const g of c.games.filter((g) => g.kind === 'scent')) {
+    const level = g.level;
+    if (!level) {
+      out.push('scent has no level');
+      continue;
+    }
+    if (g.clues.length < 1 || g.clues.length > 7) out.push(`scent holds ${g.clues.length} clues`);
+    try {
+      const { house } = scentHouseFor(houseOf(c), level, new Rng(g.seed));
+      if (!scentWon(house, scentAnswer(house))) out.push('scent answer does not win');
+      if (scentWon(house, scentStart(house))) out.push('scent start already wins');
+    } catch (e) {
+      out.push(`scent does not build: ${(e as Error).message}`);
     }
   }
   // Case board puzzle: builds for its clues, and its answer packs.

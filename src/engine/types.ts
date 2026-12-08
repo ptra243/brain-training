@@ -179,7 +179,7 @@ export type ClueType = ClueFact['type'];
  * interrogation on hard cases. What each kind is for lives in `gameKinds.ts`.
  */
 export type SceneKind = 'wordle' | 'crossword' | 'wordsearch';
-export type RotatingKind = 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing';
+export type RotatingKind = 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing' | 'scent';
 export type GameKind = SceneKind | RotatingKind | 'finale';
 
 /** How a clue reaches her: free at the start, or as a minigame's reward. */
@@ -257,8 +257,14 @@ export interface NosingSpec extends GameBase {
   unlocksScene: false;
 }
 
+/** Follow the scent: a path puzzle on the floor plan. Picked Play cases only (never drawn); its `level` is always set. Built from `seed` and the case's house. */
+export interface ScentSpec extends GameBase {
+  kind: 'scent';
+  unlocksScene: false;
+}
+
 /** One minigame in a case. */
-export type GameSpec = SceneGameSpec | CatsSpec | SudokuSpec | InterrogationSpec | BoardSpec | TarotSpec | NosingSpec;
+export type GameSpec = SceneGameSpec | CatsSpec | SudokuSpec | InterrogationSpec | BoardSpec | TarotSpec | NosingSpec | ScentSpec;
 
 /** A word hidden by a scene game, and the scene sentence solving it reveals ("…by the bookcase in the Library."). */
 export interface SceneWord {

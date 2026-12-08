@@ -13,6 +13,7 @@ import {
   isCrosswordData,
   isInterrogationData,
   isNosingState,
+  isScentSave,
   isSudokuData,
   isTarotState,
   isWordSearchData,
@@ -82,6 +83,23 @@ const guards: [string, (v: unknown) => boolean, unknown[], unknown[]][] = [
     isNosingState,
     [nosingInitial(), { moves: [{ t: 'roll' }, { t: 'answer', value: 4 }, { t: 'speed', right: 2 }, { t: 'combine', a: 1, b: 2, op: '+' }, { t: 'undo' }, { t: 'place', slot: { row: 1, kind: 'num', i: 2 }, card: 3 }, { t: 'place', slot: { row: 0, kind: 'op', i: 1 }, card: '*' }, { t: 'clear', slot: { row: 2, kind: 'rowOp' } }, { t: 'clearAll' }, { t: 'play' }, { t: 'hint' }, { t: 'solve' }, { t: 'skipDog', pass: true }], hints: 1, solved: 'revealed' }],
     [{ moves: [{ t: 'jump' }], hints: 0 }, { moves: [{ t: 'combine', a: 1, b: 2, op: '^' }], hints: 0 }, { moves: [], hints: 0, solved: 'yes' }, { moves: 'roll', hints: 0 }, { moves: [{ t: 'place', slot: { row: 0, kind: 'rowOp' }, card: 1 }], hints: 0 }, { moves: [{ t: 'place', slot: { row: 3, kind: 'num', i: 0 }, card: 1 }], hints: 0 }, { moves: [{ t: 'place', slot: { row: 0, kind: 'op', i: 2 }, card: '+' }], hints: 0 }, { moves: [{ t: 'place', slot: { row: 0, kind: 'num', i: 0 }, card: '^' }], hints: 0 }, { moves: [{ t: 'clear' }], hints: 0 }, { moves: [{ t: 'skipDog' }], hints: 0 }, { moves: [{ t: 'skipDog', pass: 1 }], hints: 0 }],
+  ],
+  [
+    'scent',
+    isScentSave,
+    [{ moves: [], hints: 0 }, { moves: [{ kind: 'turn', cell: 3 }, { kind: 'mirror', cell: 0 }, { kind: 'pull', bell: 1 }], hints: 2, solved: true }],
+    [
+      { moves: [{ kind: 'turn', cell: -1 }], hints: 0 },
+      { moves: [{ kind: 'turn', cell: 1.5 }], hints: 0 },
+      { moves: [{ kind: 'pull', cell: 1 }], hints: 0 },
+      { moves: [{ kind: 'pull', bell: -2 }], hints: 0 },
+      { moves: [{ kind: 'flip', cell: 1 }], hints: 0 },
+      { moves: 'turn', hints: 0 },
+      { moves: [], hints: -1 },
+      { moves: [], hints: 1.5 },
+      { moves: [], hints: 0, solved: 'revealed' },
+      { moves: [], hints: 0, solved: false },
+    ],
   ],
 ];
 

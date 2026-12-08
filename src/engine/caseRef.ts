@@ -38,12 +38,12 @@ export interface PlayRef {
   games?: PickedGame[];
 }
 
-/** Games she can pick: the scene word games and the rotating ones, board, tarot and Nosing around included. */
-export type PickedGame = 'wordle' | 'crossword' | 'wordsearch' | 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing';
+/** Games she can pick: the scene word games and the rotating ones, board, tarot, Nosing around and Follow the scent included. */
+export type PickedGame = 'wordle' | 'crossword' | 'wordsearch' | 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing' | 'scent';
 
 /** The fixed order a picked case stores and writes its games in. */
-export const PICK_ORDER: readonly PickedGame[] = ['wordle', 'crossword', 'wordsearch', 'cats', 'sudoku', 'interrogation', 'board', 'tarot', 'nosing'];
-const PICK_LETTER: Record<PickedGame, string> = { wordle: 'W', crossword: 'C', wordsearch: 'F', cats: 'K', sudoku: 'S', interrogation: 'I', board: 'B', tarot: 'T', nosing: 'N' };
+export const PICK_ORDER: readonly PickedGame[] = ['wordle', 'crossword', 'wordsearch', 'cats', 'sudoku', 'interrogation', 'board', 'tarot', 'nosing', 'scent'];
+const PICK_LETTER: Record<PickedGame, string> = { wordle: 'W', crossword: 'C', wordsearch: 'F', cats: 'K', sudoku: 'S', interrogation: 'I', board: 'B', tarot: 'T', nosing: 'N', scent: 'D' };
 export const PICK_MIN = 3;
 /** New picks only; codes with more games still parse. */
 export const PICK_MAX = 7;
@@ -85,13 +85,13 @@ export const quickLevels = (ref: QuickRef): CaseLevels => ({
 });
 
 /** Games that roll a difficulty in a Play case, in rolling order. */
-const PLAY_ROLLED: readonly GameKind[] = ['cats', 'sudoku', 'interrogation', 'board', 'wordsearch', 'crossword', 'tarot', 'nosing'];
+const PLAY_ROLLED: readonly GameKind[] = ['cats', 'sudoku', 'interrogation', 'board', 'wordsearch', 'crossword', 'tarot', 'nosing', 'scent'];
 
 /**
  * The levels a Play code rolls, from a seed of its own, in this fixed order
  * (plain independent rolls): logic difficulty (easy 1 : medium 2 : hard 1),
  * guests (7 one time in 4, else 4 or 5 evenly), then one difficulty per game.
- * The crossword's, then tarot's and then Nosing around's rolls were appended last (appending keeps earlier rolls the
+ * The crossword's, then tarot's, then Nosing around's and then Follow the scent's roll were appended last (appending keeps earlier rolls the
  * same); the wordle has none. Games without a roll
  * fall back to `minigames`.
  */

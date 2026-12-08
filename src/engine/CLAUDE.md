@@ -108,8 +108,12 @@
   stands in for a Play game after tarot's stand-in, never on the board's or
   tarot's slot, only when that slot holds 3 or more clues and its board builds;
   a picked nosing (letter `N`) only needs 1 or more clues (`nosingFits` `minShare`
-  3 for the stand-in, 1 picked) and a board that builds, else the suffix fails. Its level roll is last in `PLAY_ROLLED`. Not in presets, campaigns or
+  3 for the stand-in, 1 picked) and a board that builds, else the suffix fails. Not in presets, campaigns or
   wide rounds.
+  **Follow the scent** (letter `D`) is picked only: it joins `all` after nosing, never a stand-in, and always
+  builds (`scentHouseFor` falls back to no walls), so any share fits. Its level roll is last in `PLAY_ROLLED`,
+  after nosing's; the roll only adds `perGame.scent`, so plain Play cases keep their games and clues (no
+  `PLAY_VERSION` bump; the golden's `play-*` hashes moved on purpose). Not in presets, campaigns or wide rounds.
 - **A case name is its code in words** ("The Black Dahlia Scandal at
   Ashcombe": the code's number as a descriptor, a cat or flower word and a
   place, then the kind word for its levels), so either replays the case

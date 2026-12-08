@@ -119,6 +119,17 @@ export const NosingArt = () => (
   </Svg>
 );
 
+/** Follow the scent: a patch of corridor pieces with the dog's trail through them. */
+export const ScentArt = () => (
+  <Svg fill="none" stroke={INK} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="30" height="30" rx="2" fill="#e9d9a8" strokeWidth="1.6" />
+    <path d="M12 2v30M22 2v30M2 12h30M2 22h30" strokeWidth="1" />
+    <rect x="12" y="12" width="10" height="10" fill="#b9c9a0" />
+    <path d="M7 2v5a2 2 0 0 0 2 2h3M17 12v10M27 12v7a2 2 0 0 1-2 2h-3M7 22v10M17 22v10" strokeWidth="1.3" />
+    <path d="M7 5v4q0 3 3 3h4q3 0 3 3v6q0 3 3 3h4q3 0 3-3v-3" stroke="#b3261e" strokeWidth="1.4" strokeDasharray="1.6 2.4" />
+  </Svg>
+);
+
 /** The finale's padlock. */
 export const PadlockArt = () => (
   <Svg fill="none" stroke={INK} strokeWidth="1.5" strokeLinejoin="round">
