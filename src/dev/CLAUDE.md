@@ -212,6 +212,12 @@ What a look check judges on each:
   item words readable, dark squares black, the amber beam and mirrors on the Lantern tab), the counter line and bell buttons
   (Medium, Hard), "Off you go", Hint / Undo / Solve (44px+), the key line; Solve asks "Show the answer?"; after a finish a
   "Won with N hints" or "Answer shown" line. No sideways scroll at 360px, board squares about 45px or more on Hard.
+- `scent-tutorial`: the Follow the scent tutorial at step 1 (baize page, nothing saved): the 4x4 house with a lantern at the
+  bottom right, a dark square, two mirrors, the cat line "This square is too dark to see. Point the lantern at it." with the
+  mirror square pulsing (a brass ring), Lantern / Dog tabs disabled with Lantern on, Undo (no Hint or Solve), a 44px+ "Skip"
+  under the board; flipping the pulsing mirror, then the second, then turning the two gold squares moves it through the cat's
+  lines to "Now your house" (replaces Skip, 44px+), which shows a real Medium house with a "How to play" link (44px+) under the
+  board. No sideways scroll at 360px.
 - `dogfight`: the dog fight board in each state, with a cat helper picker
   (light dev page).
 - `cases` (not a preview): the case inspector.

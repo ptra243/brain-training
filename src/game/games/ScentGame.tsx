@@ -2,7 +2,7 @@
 // are scentUi.ts and src/content/scent.ts; this draws the house and keeps what she is looking at.
 // The save is only her moves (`ScentSave`); every move goes through `scentMove`.
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { scentWords as defaultWords, type ScentWords } from '../../content/scent.ts';
 import {
   rotMask,
@@ -10,6 +10,7 @@ import {
   scentHint,
   scentLit,
   scentMove,
+  scentReplay,
   scentView,
   scentWalk,
   trayLeft,
@@ -18,7 +19,9 @@ import {
   type ScentSave,
   type ScentState,
 } from '../../games/scent.ts';
+import { TUTORIAL_HOUSE, tutorialMode, tutorialPulse, tutorialStep } from '../../games/scentTutorial.ts';
 import { Dialog } from '../Dialog.tsx';
+import { loadScentTutorialSeen, saveScentTutorialSeen } from '../storage.ts';
 import { HintButton, HintNote } from './Hints.tsx';
 import styles from './ScentGame.module.css';
 import {
@@ -31,6 +34,7 @@ import {
   SOLVED_LINE,
   START_LINES,
   START_RUN,
+  TUTORIAL_LINES,
   UNDO_LINE,
   bellLine,
   counterLine,
@@ -63,18 +67,71 @@ type Props = GameProps<ScentHouse, ScentSave> & {
   /** The room under each square (row-major, one per square): its colour and name for the key. Without it, made-up quarters. */
   rooms?: readonly { name: string; tint: string }[];
   words?: ScentWords;
+  /** Open the first-time tutorial even if she has seen it, and never remember that she has (the dev preview). */
+  tutorial?: boolean;
 };
 
-export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', onChange, onFinish, rooms, words = defaultWords }: Props) {
+/** What the tutorial tells the board: the cat's line, the squares to pulse and the one mode that makes sense. */
+interface Lesson {
+  say: string;
+  pulse: number[];
+  mode: ScentMode;
+}
+
+type BoardProps = Props & { lesson?: Lesson; onHowTo?: () => void };
+
+/** Follow the scent: the first time a lantern house opens (unfinished) she plays the tutorial house first. */
+export function ScentGame(props: Props) {
+  const { puzzle, data, finished, tutorial } = props;
+  const [teaching, setTeaching] = useState(() => tutorial === true || (!!puzzle.lantern && !finished && !data.solved && !loadScentTutorialSeen()));
+  if (teaching) {
+    return (
+      <ScentTutorial
+        {...props}
+        onClose={() => {
+          if (!tutorial) saveScentTutorialSeen(true);
+          setTeaching(false);
+        }}
+      />
+    );
+  }
+  return <ScentBoard {...props} onHowTo={puzzle.lantern ? () => setTeaching(true) : undefined} />;
+}
+
+/** The tutorial house on the same board, with moves kept here only (never saved, never finishing the game). */
+function ScentTutorial({ words, helper, onClose }: Props & { onClose: () => void }) {
+  const [moves, setMoves] = useState<ScentSave>({ moves: [], hints: 0 });
+  const state = scentReplay(TUTORIAL_HOUSE, moves.moves);
+  const step = tutorialStep(TUTORIAL_HOUSE, state);
+  const lesson: Lesson = { say: TUTORIAL_LINES[step], pulse: tutorialPulse(TUTORIAL_HOUSE, state), mode: tutorialMode(step) };
+  return (
+    <div className={styles.game} data-testid="scent-tutorial" data-step={step}>
+      <ScentBoard puzzle={TUTORIAL_HOUSE} data={moves} finished={null} helper={helper} words={words} onChange={setMoves} onFinish={() => {}} lesson={lesson} />
+      {step === 'done' ? (
+        <button className={`${styles.btn} ${styles.go}`} onClick={onClose}>
+          Now your house
+        </button>
+      ) : (
+        <button className={styles.btn} onClick={onClose}>
+          Skip
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ScentBoard({ puzzle: house, data, finished, helper = 'The cat', onChange, onFinish, rooms, words = defaultWords, lesson, onHowTo }: BoardProps) {
   const N = house.size;
+  const glowId = useId();
   const W = N * 100 + 48;
   const state: ScentState = scentView(house, data);
   const lit = scentLit(house, state);
   const walk = scentWalk(house, state);
   const hasLantern = !!house.lantern;
 
-  const [mode, setMode] = useState<ScentMode>('dog');
-  const [say, setSay] = useState<string | null>(finished ? null : START_LINES[house.level]);
+  const [pickedMode, setMode] = useState<ScentMode>('dog');
+  const mode = lesson ? lesson.mode : pickedMode;
+  const [say, setSay] = useState<string | null>(finished || lesson ? null : START_LINES[house.level]);
   const [note, setNote] = useState<string | null>(null);
   const [hintState, setHintState] = useState<{ key: string; step: number } | null>(null);
   const [hintCell, setHintCell] = useState<number | null>(null);
@@ -150,7 +207,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
     if (!data.moves.length) return setSay(NOTHING_TO_UNDO);
     save(data.moves.slice(0, -1));
     moved([]);
-    setSay(UNDO_LINE);
+    setSay(lesson ? null : UNDO_LINE);
   };
 
   const askHint = () => {
@@ -324,6 +381,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
     </g>,
   );
 
+  const top: ReactNode[] = [];
   if (house.lantern) {
     const lm = mode === 'lantern';
     const op = lm ? 1 : 0.3;
@@ -341,7 +399,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       pts.push([lc.x + DX[l.dout] * 50, lc.y + DY[l.dout] * 50]);
       const ps = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
       const line = { points: ps, fill: 'none', strokeLinejoin: 'round', strokeLinecap: 'round' } as const;
-      out.push(
+      top.push(
         <g key="beam">
           <polyline {...line} stroke="#ffd36a" strokeOpacity={0.35 * op} strokeWidth={22} />
           <polyline {...line} stroke="#ffb62e" strokeOpacity={op} strokeWidth={9} />
@@ -351,7 +409,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
     }
     const ln = centre(house.lantern.cell);
     const d = house.lantern.dir;
-    out.push(
+    top.push(
       <g key="lantern" transform={`translate(${ln.x - DX[d] * 61} ${ln.y - DY[d] * 61}) rotate(${(d - 1) * 90}) scale(0.85)`}>
         <rect x={-10} y={-13} width={20} height={26} rx={4} fill="var(--brass)" stroke="var(--brass-deep)" strokeWidth={2} />
         <circle cx={3} cy={0} r={6} fill="#fff2b0" />
@@ -362,14 +420,16 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       for (const c of house.cells.keys()) {
         if (house.cells[c].role !== 'filler' || state.mirrors[c]) continue;
         const p = centre(c);
-        out.push(<circle key={`t${c}`} cx={p.x} cy={p.y} r={10} fill="none" stroke="var(--brass)" strokeWidth={2.5} strokeDasharray="3 4" opacity={0.8} />);
+        // A dark halo under the dashes keeps the slot visible on dimmed and glowing squares alike.
+        top.push(<circle key={`th${c}`} cx={p.x} cy={p.y} r={10} fill="none" stroke="#1b1410" strokeWidth={5} opacity={0.45} />);
+        top.push(<circle key={`t${c}`} cx={p.x} cy={p.y} r={10} fill="none" stroke="var(--brass)" strokeWidth={2.5} strokeDasharray="3 4" />);
       }
     }
     for (const k of Object.keys(state.mirrors)) {
       const p = centre(+k);
       const a = state.mirrors[+k] === '/' ? [-30, 30, 30, -30] : [-30, -30, 30, 30];
       const stroke = (w: number, col: string) => <line x1={p.x + a[0]} y1={p.y + a[1]} x2={p.x + a[2]} y2={p.y + a[3]} stroke={col} strokeWidth={w} strokeLinecap="round" />;
-      out.push(
+      top.push(
         <g key={`m${k}`}>
           {stroke(13, '#8e6f27')}
           {stroke(8, '#e3c36a')}
@@ -440,6 +500,42 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       }
     }
   }
+  if (hasLantern) {
+    // Lantern mode dims the house: everything drawn so far, except the beam's squares, goes down to about 58%,
+    // dark unlit squares go near-black, and the beam's squares get a warm glow. Beam, lantern, mirrors and
+    // tray slots (`top`) draw after this layer at full brightness. The layer fades with opacity.
+    const dim: ReactNode[] = [];
+    for (const c of house.cells.keys()) {
+      const x = (c % N) * 100;
+      const y = Math.floor(c / N) * 100;
+      if (lit.has(c)) {
+        dim.push(<rect key={`lg${c}`} x={x} y={y} width={100} height={100} fill={`url(#${glowId})`} />);
+      } else {
+        dim.push(<rect key={`dm${c}`} x={x} y={y} width={100} height={100} fill="#1b1410" opacity={0.42} />);
+        if (darkUnlit(c)) {
+          dim.push(<rect key={`dk${c}`} x={x} y={y} width={100} height={100} fill="#000" opacity={0.6} />);
+          dim.push(
+            <text key={`dt${c}`} x={x + 50} y={y + 62} textAnchor="middle" className={styles.word} fontSize={30} fill="#9a8a76" opacity={0.85}>
+              dark
+            </text>,
+          );
+        }
+      }
+    }
+    out.push(
+      <g key="dimmer" data-testid="scent-dim" className={styles.dim} pointerEvents="none" opacity={mode === 'lantern' ? 1 : 0}>
+        <defs>
+          <radialGradient id={glowId}>
+            <stop offset="0" stopColor="#ffd36a" stopOpacity={0.3} />
+            <stop offset="1" stopColor="#ffb62e" stopOpacity={0.08} />
+          </radialGradient>
+        </defs>
+        {dim}
+      </g>,
+    );
+  }
+  out.push(...top);
+  if (lesson && !finished) for (const i of lesson.pulse) out.push(<circle key={`lp${i}`} className={styles.lesson} data-testid="scent-lesson-pulse" cx={centre(i).x} cy={centre(i).y} r={40} fill="none" stroke="var(--brass-deep)" strokeWidth={5} />);
   if (pulse) for (const i of pulse) out.push(<circle key={`u${i}`} className={styles.pulse} cx={centre(i).x} cy={centre(i).y} r={38} fill="none" stroke="var(--brass)" strokeWidth={3} />);
 
   const dogAt = run ?? { x: s.x, y: s.y, face: 1 };
@@ -501,10 +597,10 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
     );
   }
 
-  const line = say ?? summaryFor(mode, house, state, words);
+  const line = say ?? lesson?.say ?? summaryFor(mode, house, state, words);
   const tray = trayLeft(house, state);
   const switchMode = (m: ScentMode) => {
-    if (busy) return;
+    if (busy || lesson) return;
     setMode(m);
     setSay(MODE_LINES[m]);
   };
@@ -517,7 +613,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       {hasLantern && (
         <div className={styles.row} role="group" aria-label="What to move">
           {(['lantern', 'dog'] as const).map((m) => (
-            <button key={m} className={`${styles.btn} ${mode === m ? styles.on : ''}`} aria-pressed={mode === m} onClick={() => switchMode(m)}>
+            <button key={m} className={`${styles.btn} ${mode === m ? styles.on : ''}`} aria-pressed={mode === m} disabled={!!lesson} onClick={() => switchMode(m)}>
               {m === 'lantern' ? 'Lantern' : 'Dog'}
             </button>
           ))}
@@ -526,6 +622,11 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       <svg className={styles.board} viewBox={`-24 -24 ${W} ${W}`} role="group" aria-label="The house">
         {out}
       </svg>
+      {onHowTo && !lesson && (
+        <button className={styles.howTo} onClick={onHowTo}>
+          How to play
+        </button>
+      )}
       {key.length > 0 && (
         <ul className={styles.rooms} aria-label="Rooms">
           {key.map((r) => (
@@ -570,7 +671,16 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
       <button className={`${styles.btn} ${styles.go}`} disabled={busy && !run?.running} onClick={runDog}>
         {run ? 'Call him back' : 'Off you go'}
       </button>
-      {!finished && (
+      {lesson && (
+        <div className="hint-bar">
+          <div className="hint-row">
+            <button className={styles.btn} disabled={locked || data.moves.length === 0} onClick={undo}>
+              Undo
+            </button>
+          </div>
+        </div>
+      )}
+      {!finished && !lesson && (
         <div className="hint-bar">
           <div className="hint-row">
             <HintButton helper={helper} onAsk={askHint} />
@@ -584,7 +694,7 @@ export function ScentGame({ puzzle: house, data, finished, helper = 'The cat', o
           {note && <HintNote helper={helper} text={note} onClose={() => setNote(null)} />}
         </div>
       )}
-      <p className={styles.key}>{KEY_LINES[house.level]}</p>
+      {!lesson && <p className={styles.key}>{KEY_LINES[house.level]}</p>}
       {(data.hints ?? 0) > 0 && <p className={styles.key}>Hints: {data.hints}</p>}
       {confirming && (
         <Dialog placement="center" labelId="scent-solve-title" onClose={() => setConfirming(false)}>

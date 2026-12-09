@@ -106,3 +106,4 @@ Pure puzzle logic, no React. Components live in `src/game/games/`.
   must build exactly the old houses without walls (every Rng draw kept in order; pinned in `scentMap.test.ts`).
   `scentWallsFor(plan, n, perPair)` makes the walls, `scentHouseFor` builds with 1 doorway per room pair, then 2, then one in every
   wall two rooms share, then none (never needed in the sweep), so a case never fails to build. Generation, `scentWalk` and the paw trail respect walls; the lantern beam ignores them.
+  **Tutorial**: the first-time tutorial's 4x4 house is hand-built in `scentTutorial.ts` (no Rng), and its step (1, 2, 3, done) is read off the board by `tutorialStep`, never stored; `scentTutorial.test.ts` checks its beams and that hints win.

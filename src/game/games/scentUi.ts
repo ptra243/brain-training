@@ -29,6 +29,14 @@ export const START_LINES: Record<ScentLevel, string> = {
   hard: 'Mirrors from the tray this time. Dark squares, two toys, two bells. Good luck, dear.',
 };
 
+/** The tutorial cat's line for each step (the step comes from the board: scentTutorial.ts). */
+export const TUTORIAL_LINES = {
+  1: 'This square is too dark to see. Point the lantern at it.',
+  2: "The beam lights whatever it crosses, toys included, and he'll chase a toy he can see.",
+  3: 'Now turn the pieces for the dog.',
+  done: 'That is all there is to it. Ready for your own house?',
+} as const;
+
 export const MODE_LINES: Record<ScentMode, string> = {
   lantern: 'Lantern. Tap a mirror and watch the light.',
   dog: 'Dog. Tap a gold square to turn it.',

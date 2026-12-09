@@ -83,6 +83,11 @@ export const loadAutoRoll = (): boolean => read('autoRoll') === true;
 
 export const saveAutoRoll = (on: boolean) => write('autoRoll', on);
 
+/** Whether she has been through Follow the scent's first-time tutorial (or skipped it), per device. */
+export const loadScentTutorialSeen = (): boolean => read('scentTutorialSeen') === true;
+
+export const saveScentTutorialSeen = (on: boolean) => write('scentTutorialSeen', on);
+
 /** The case board's "Rooms" overlay, remembered per device (off until she turns it on). */
 export const loadRoomsOverlay = (): boolean => read('roomsOverlay') === true;
 

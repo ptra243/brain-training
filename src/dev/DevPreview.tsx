@@ -39,6 +39,7 @@ import { HousekeeperHourPreview } from './HousekeeperHourPreview.tsx';
 import { MotivesPreview } from './MotivesPreview.tsx';
 import { PortraitGallery } from './PortraitGallery.tsx';
 import { ScentPreview } from './ScentPreview.tsx';
+import { ScentTutorialPreview } from './ScentTutorialPreview.tsx';
 import { StickerTin } from '../shelf/StickerTin.tsx';
 import { campaignOpening, campaignAnswer, campaignCaught, campaignChapterTwo, campaignEarlier, campaignEscaped, campaignLater, campaignPlan, campaignQuestion, campaignStart, campaignTalk, finishedRuns } from './scenarios.ts';
 import { GuestBook } from '../shelf/GuestBook.tsx';
@@ -690,6 +691,7 @@ const SCREENS: Record<string, () => ReactNode> = {
   dogfight: () => <DogFightStates />,
   housekeeper: () => <HousekeeperHourPreview />,
   scent: () => <ScentPreview />,
+  'scent-tutorial': () => <ScentTutorialPreview />,
 };
 
 export function DevPreview({ id }: { id: string }) {

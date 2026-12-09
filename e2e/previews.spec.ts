@@ -109,7 +109,33 @@ test('housekeeper preview', async ({ page }) => {
   await checkScreen(page, 'preview housekeeper');
 });
 
+test('scent tutorial preview', async ({ page }) => {
+  await page.goto('/#dev/scent-tutorial');
+  const tut = page.getByTestId('scent-tutorial');
+  await expect(tut).toHaveAttribute('data-step', '1');
+  await expect(page.getByRole('status').first()).toContainText('too dark to see');
+  await expect(page.getByTestId('scent-lesson-pulse')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /for a hint/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Solve' })).toHaveCount(0);
+  await checkScreen(page, 'preview scent tutorial');
+  const sq = (r: number, c: number) => page.getByRole('button', { name: `Row ${r}, column ${c}` });
+  await sq(4, 2).click();
+  await expect(tut).toHaveAttribute('data-step', '2');
+  await sq(1, 2).click();
+  await expect(tut).toHaveAttribute('data-step', '3');
+  await sq(2, 2).click();
+  await sq(2, 3).click();
+  await expect(tut).toHaveAttribute('data-step', 'done');
+  await page.getByRole('button', { name: 'Now your house' }).click();
+  await expect(page.getByRole('button', { name: 'How to play' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Off you go' })).toBeVisible();
+  await page.getByRole('button', { name: 'How to play' }).click();
+  await expect(tut).toHaveAttribute('data-step', '1');
+});
+
 test('scent preview', async ({ page }) => {
+  // Seen already, so Medium and Hard open straight on the board.
+  await page.addInitScript(() => localStorage.setItem('brain-training:v12:scentTutorialSeen', 'true'));
   await page.goto('/#dev/scent');
   await expect(page.getByRole('heading', { name: 'Follow the scent' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Off you go' })).toBeVisible();
