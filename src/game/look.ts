@@ -1,13 +1,14 @@
-/** Her look: the classic casebook or the #shelf library. Its own key, so it is not part of any case save. */
+/** Her look: the #shelf library (the default) or the classic casebook. Its own key, so it is not part of any case save. */
 export type Look = 'classic' | 'shelf';
 
 export const LOOK_KEY = 'brain-training-look';
 
+/** Shelf unless she saved Classic exactly; missing, junk or blocked storage all give Shelf. */
 export function loadLook(): Look {
   try {
-    return localStorage.getItem(LOOK_KEY) === 'shelf' ? 'shelf' : 'classic';
+    return localStorage.getItem(LOOK_KEY) === 'classic' ? 'classic' : 'shelf';
   } catch {
-    return 'classic';
+    return 'shelf';
   }
 }
 
@@ -19,7 +20,7 @@ export function saveLook(look: Look): void {
   }
 }
 
-/** Does this address open the shelf? `#shelf...` always; the address with no hash when she chose Shelf. Everything else is not the shelf. */
+/** Does this address open the shelf? `#shelf...` always; the address with no hash unless she chose Classic. Everything else is not the shelf. */
 export function opensShelf(hash: string, look: Look): boolean {
   if (hash === '#shelf' || hash.startsWith('#shelf/')) return true;
   return (hash === '' || hash === '#') && look === 'shelf';

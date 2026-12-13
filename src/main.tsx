@@ -12,8 +12,8 @@ import './styles.css';
 const isDev = window.location.hash === '#dev' || window.location.hash.startsWith('#dev/');
 if (isDev) document.body.classList.add('dev');
 
-// The second shell lives at #shelf and #shelf/..., in its own chunk; the address with no hash is still the game.
-// With no hash it is whichever look she chose in Options.
+// The second shell lives at #shelf and #shelf/..., in its own chunk.
+// The plain address (no hash) opens whichever look she chose in Options: Shelf unless she picked Classic.
 const isShelf = !isDev && opensShelf(window.location.hash, loadLook());
 if (isShelf) document.body.classList.add('shelf');
 createRoot(document.getElementById('root')!).render(

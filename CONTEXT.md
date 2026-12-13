@@ -10,8 +10,8 @@ folder `CLAUDE.md` files.
   as the current shell, so a case started in one continues in the other.
 - **Library**: the Shelf's home screen, one bookcase with Quick play, Campaign and Your record.
 - **Casebook**: the current shell's case screen only. Not the Library, not the puzzle book.
-- **Look**: her choice of which shell the address with no hash opens, Classic (the current shell) or
-  Shelf. Picked from the options menu in either shell; not part of a case's save.
+- **Look**: her choice of which shell the address with no hash opens, Shelf (the default since
+  2026-12-13) or Classic (the first shell). Picked from the options menu in either shell; not part of a case's save.
 
 ## A case on the Shelf
 

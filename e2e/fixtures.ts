@@ -5,14 +5,17 @@ import { test as base, expect } from '@playwright/test';
  * Replace that with a fixed LCG sequence so every run builds the same case,
  * and start every test with empty localStorage.
  */
-export const test = base.extend<{ seed: number }>({
+export const test = base.extend<{ seed: number; look: 'classic' | 'shelf' | null }>({
   /** Starting state of the fake random numbers; the same seed always builds the same case. */
   seed: [12345, { option: true }],
-  page: async ({ page, seed }, use) => {
-    await page.addInitScript((seed0: number) => {
+  /** The look saved at the first load; null saves nothing (a fresh visitor gets the default, Shelf). */
+  look: ['classic', { option: true }],
+  page: async ({ page, seed, look }, use) => {
+    await page.addInitScript(([seed0, look0]: [number, string | null]) => {
       if (sessionStorage.getItem('e2e-started') === null) {
         sessionStorage.setItem('e2e-started', '1');
         localStorage.clear(); // first load of this tab only: a reload keeps her save
+        if (look0 !== null) localStorage.setItem('brain-training-look', look0);
       }
       let state = seed0;
       const real = crypto.getRandomValues.bind(crypto);
@@ -26,7 +29,7 @@ export const test = base.extend<{ seed: number }>({
         }
         return real(arr as never);
       }) as typeof crypto.getRandomValues;
-    }, seed);
+    }, [seed, look] as [number, string | null]);
     await use(page);
   },
 });

@@ -274,7 +274,7 @@ Decisions:
   sheet with the look, Classic or Shelf (CONTEXT.md "Look"). Stored in its own localStorage key, not
   the case save; the address with no hash opens the chosen look; `#shelf` and `#dev` keep working.
   This is the one exception to "Settled: a second shell": `Home.tsx` gains the gear and `main.tsx`
-  reads the choice. Finishing the shelf means flipping the default to Shelf, later removing Classic.
+  reads the choice. Shelf became the default on 2026-12-13 (a saved Classic choice is kept); removing Classic comes later.
 - **Known gaps**: grid cells and labels to 44px in the notebook (the `test.fail` in
   `e2e/shelfNotebook.spec.ts`), and the notebook checked on her phone. The page turn's popping book
   edges wait until after the milestone.
@@ -364,7 +364,7 @@ Jigsaw tab runs `EndBoardPanel` unchanged inside the notebook. The look is `src/
     `-title`, `-opening`, `-opening-talk`, `#dev/shelf-guest-book`, `-empty`.
   - **Left**: her test of a whole campaign on her phone; the owner's midnight palette tuning list
     (the ribbon labels were fixed 2026-11-20: darker Map/Answer ribbons, fainter sheen, about 4.9:1); the motion (seal break, candle, page turn
-    onto chapter one) has only been seen as stills; then making Shelf the default look.
+    onto chapter one) has only been seen as stills. Shelf became the default look on 2026-12-13.
 - **Not in this plan**: the secret lever book, spine colours from the case code, solved cases
   arriving as books, sticker rewards (beyond the tick and paw stickers on page 3's labels). They
   stay under Unexplored ideas.

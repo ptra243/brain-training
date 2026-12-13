@@ -17,10 +17,10 @@ function fakeStorage(data: Record<string, string>) {
   };
 }
 
-test('defaults to classic, and when storage is missing or throws', () => {
-  assert.equal(loadLook(), 'classic');
+test('defaults to shelf, and when storage is missing or throws', () => {
+  assert.equal(loadLook(), 'shelf');
   fakeStorage({});
-  assert.equal(loadLook(), 'classic');
+  assert.equal(loadLook(), 'shelf');
   g.localStorage = {
     getItem: () => {
       throw new Error('blocked');
@@ -29,20 +29,21 @@ test('defaults to classic, and when storage is missing or throws', () => {
       throw new Error('blocked');
     },
   };
-  assert.equal(loadLook(), 'classic');
+  assert.equal(loadLook(), 'shelf');
   assert.doesNotThrow(() => saveLook('shelf'));
 });
 
-test('saves and reads the choice; junk falls back to classic', () => {
+test('saves and reads the choice; junk falls back to shelf', () => {
   const data: Record<string, string> = {};
   fakeStorage(data);
+  saveLook('classic');
+  assert.equal(data[LOOK_KEY], 'classic');
+  assert.equal(loadLook(), 'classic');
   saveLook('shelf');
   assert.equal(data[LOOK_KEY], 'shelf');
   assert.equal(loadLook(), 'shelf');
-  saveLook('classic');
-  assert.equal(loadLook(), 'classic');
   data[LOOK_KEY] = 'wat';
-  assert.equal(loadLook(), 'classic');
+  assert.equal(loadLook(), 'shelf');
 });
 
 test('which addresses open the shelf', () => {

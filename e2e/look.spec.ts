@@ -1,30 +1,36 @@
 import { expect, test } from './fixtures.ts';
 import { checkScreen } from './rules.ts';
 
-test('Shelf from Home opens the bookcase at the plain address; Classic from the bookcase goes back', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Casebook' })).toBeVisible();
-  await page.getByRole('button', { name: 'Options' }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.getByRole('heading', { name: 'Options' })).toBeVisible();
-  await expect(dialog.getByRole('button', { name: 'Classic' })).toHaveAttribute('aria-pressed', 'true');
-  await dialog.getByRole('button', { name: 'Shelf' }).click();
+test.describe('a fresh visitor with no saved look', () => {
+  test.use({ look: null });
 
-  await expect(page.getByText('Take a book off the shelf.')).toBeVisible();
+  test('the plain address opens the bookcase; Classic goes to Home and stays; Shelf comes back', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText('Take a book off the shelf.')).toBeVisible();
+    const gear = await page.getByRole('button', { name: 'Options' }).boundingBox();
+    expect(gear!.width).toBeGreaterThanOrEqual(44);
+    expect(gear!.height).toBeGreaterThanOrEqual(44);
 
-  // The plain address now opens the bookcase, also after a fresh load.
-  await page.goto('/');
-  await expect(page.getByText('Take a book off the shelf.')).toBeVisible();
-  const gear = await page.getByRole('button', { name: 'Options' }).boundingBox();
-  expect(gear!.width).toBeGreaterThanOrEqual(44);
-  expect(gear!.height).toBeGreaterThanOrEqual(44);
+    await page.getByRole('button', { name: 'Options' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', { name: 'Options' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Shelf' })).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByRole('button', { name: 'Classic' }).click();
+    await expect(page.getByRole('button', { name: 'New case' })).toBeVisible();
+    await expect(page.getByText('Take a book off the shelf.')).toHaveCount(0);
+    await expect(page).not.toHaveURL(/#shelf/);
 
-  await page.getByRole('button', { name: 'Options' }).click();
-  await expect(page.getByRole('dialog').getByRole('button', { name: 'Shelf' })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('dialog').getByRole('button', { name: 'Classic' }).click();
-  await expect(page.getByRole('button', { name: 'New case' })).toBeVisible();
-  await expect(page.getByText('Take a book off the shelf.')).toHaveCount(0);
-  await expect(page).not.toHaveURL(/#shelf/);
+    // Classic is kept across a fresh load of the plain address.
+    await page.goto('/');
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Casebook' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'New case' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Options' }).click();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'Classic' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('dialog').getByRole('button', { name: 'Shelf' }).click();
+    await expect(page.getByText('Take a book off the shelf.')).toBeVisible();
+  });
 });
 
 test('#dev still opens the dev index when Shelf is chosen', async ({ page }) => {

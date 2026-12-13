@@ -53,9 +53,10 @@ Folder rules live next to the code: `src/engine/CLAUDE.md` (case generation),
 - **Art** (portraits, standees, room plates, props) is SVG drawn in code, in
   one faceted, faceless style; follow `docs/art-guide.md` and its pipeline.
   A replaced look is kept in `earlierPortraits`, never deleted.
-- **The new look stays on `#shelf`.** Cosy library and puzzle-book screens are
-  a second shell and must not change `src/styles.css`, `Home`, `Casebook`, or
-  the address with no hash. See `docs/visual-theme.md`.
+- **Shelf is the default look.** The address with no hash opens the shelf
+  unless she chose Classic in Options (`src/game/look.ts`). New screens go in
+  the shelf; Classic (`src/styles.css`, `Home`, `Casebook`) is kept working
+  but gets no new features, until it is removed. See `docs/visual-theme.md`.
 - Write UI copy in plain sentence case, from her point of view.
 
 ## Working on it
