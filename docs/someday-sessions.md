@@ -30,6 +30,15 @@ Starting prompt:
 Read docs/card-capture.md and the Card Capture terms in CONTEXT.md. Settle the guest suits and the cat joker's coat with me, then plan the build from the mockup canvas and brief the implementer.
 ```
 
+## Session: Creaky floorboards (design)
+Last touched: 2026-12-09 (shaped with the owner: two walkers meet up, then reach the desk with 3 scout steps; nothing built)
+Reads first: `docs/creaky-floorboards.md` (rules, generator, levels, open questions), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (the nearest existing walked board and its hint data).
+Goal: a walked Minesweeper-style deduction game on one room's floor. She and the cat sneak in from opposite sides and meet, then cross to the desk with the cat scouting 3 boards. Every kept layout is solvable without guessing. Settle the open questions, then prototype the generator and report keep rates per level before any UI.
+Starting prompt:
+```
+Read docs/creaky-floorboards.md. Go through its open questions with me one at a time, then prototype the no-guess generator for both stages and report how many seeded floors it keeps per level, and how many need the scout steps, before briefing the implementer.
+```
+
 ## Session: Target or another word game
 Last touched: 2026-10-23
 Reads first: `docs/target-game.md` (proposed approach, what to settle), `src/games/CLAUDE.md`.

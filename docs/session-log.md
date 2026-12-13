@@ -127,3 +127,11 @@ duration), each full check, and how many ran in order versus alongside. Older li
   from combining two fixes (the ribbon pull strip over page content) was found only by e2e. Minutes:
   five implementers alongside, about 2 to 2.5 each; look check 3.5 alongside the first e2e run; one
   full check (about 50 s) and two full e2e runs (3.6 and 4.9).
+- 2026-12-09, Follow the scent, floor plan to walls to Lantern dim: context 203k (main 101 replies,
+  13.9M read, 1.0M written, 47k output; six subagents 105 replies, 6.5M read, 430k written, 55k
+  output). One session carried four features after the starting one (room colours, walls and
+  doorways, the T Lodge fallback, the Lantern dim) plus two spawned sessions' coordination, never
+  splitting after a commit; the colours-only change was rework once the owner saw it did nothing for
+  play. Two sessions shared one checkout and both edited ScentGame.tsx, so a commit swept in the
+  other's half-done work and had to be undone. Minutes: implementers 2.2, 4.5 and 2.4; look checks
+  1.4 to 1.8; deploy waits 4.7, 7.0 and 7.3; full checks about 30 s, three in order.
