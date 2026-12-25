@@ -30,13 +30,13 @@ Starting prompt:
 Read docs/card-capture.md and the Card Capture terms in CONTEXT.md. Settle the guest suits and the cat joker's coat with me, then plan the build from the mockup canvas and brief the implementer.
 ```
 
-## Session: Creaky floorboards (design)
-Last touched: 2026-12-09 (shaped with the owner: two walkers meet up, then reach the desk with 3 scout steps; nothing built)
-Reads first: `docs/creaky-floorboards.md` (rules, generator, levels, open questions), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (the nearest existing walked board and its hint data).
-Goal: a walked Minesweeper-style deduction game on one room's floor. She and the cat sneak in from opposite sides and meet, then cross to the desk with the cat scouting 3 boards. Every kept layout is solvable without guessing. Settle the open questions, then prototype the generator and report keep rates per level before any UI.
+## Session: Creaky floorboards (build)
+Last touched: 2026-12-25 (rules settled with the owner; a playable proof of concept with the magnifying glass; nothing in the app)
+Reads first: `docs/creaky-floorboards.md` (rules, generator, measurements, open questions), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (the nearest existing walked board and its hint data).
+Goal: a Minesweeper-style route puzzle. She crosses to a red door from two starting places, hers and the cat's; meeting the cat is optional and earns a free hint; she can't lose. Port the proof of concept's generator to `src/games/` with seeded tests and a sweep, then the board with its magnifying glass.
 Starting prompt:
 ```
-Read docs/creaky-floorboards.md. Go through its open questions with me one at a time, then prototype the no-guess generator for both stages and report how many seeded floors it keeps per level, and how many need the scout steps, before briefing the implementer.
+Read docs/creaky-floorboards.md. I have played the proof of concept; ask me what worked and go through the unconfirmed choices and open questions, then brief the implementer on porting the generator (the page's core script) to src/games/ with tests and a sweep.
 ```
 
 ## Session: Target or another word game

@@ -25,6 +25,11 @@ hook asks for it). Not a menu entry; the "Session hygiene review" entry in `docs
 Each line should also say where the minutes went: per agent run (the task notification gives its
 duration), each full check, and how many ran in order versus alongside. Older lines have tokens only.
 
+- 2026-12-25, Creaky floorboards ideas, design and page: 56 replies, 7.5M read from cache, 653k written
+  to cache, 77k output, context 285k. The game page was built, reworked and tested in the design session
+  instead of a fresh one, two whole artifacts (one of them unrelated) and a 50-session list were read
+  into context, and the session was picked up again over 16 days. No agents and no full checks; minutes
+  weren't measured.
 - 2026-10-22, Nosing around grid and dog: one session did design plus four builds. Briefs bundled
   engine and UI, the dog tuning took three rounds instead of one sweep, and follow-ups were piled onto
   a 200k-token agent. Rules added: small briefs, measure first, split after the first piece lands,

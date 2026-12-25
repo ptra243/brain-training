@@ -1,96 +1,104 @@
 # Creaky floorboards
 
-Status: idea, shaped with the owner on 2026-12-09. Nothing built.
+Status: rules settled with the owner on 2026-12-25, with a playable proof of concept. Nothing in the
+app yet. These rules replace the 2026-12-09 draft (two stages, a desk, 3 scout steps, three creaks and
+she is caught), which is in git history.
 
-A deduction game on one room's parquet floor, in the family of Minesweeper but walked, not tapped
-anywhere. She and the house cat sneak in from opposite sides, meet in the middle, then cross to the
-desk together, with the cat scouting a few boards ahead.
+A route puzzle on one dark floor, in the family of Minesweeper. She crosses to a red door one
+connected board at a time, using the numbers to avoid the creaks.
 
 ## Decided with the owner
 
-- **Walked, not tapped.** She can only step onto a board next to one she (or the cat) has stood on.
-  A board shows its number (creaky boards around it) only once someone stands on it. Numbers printed
-  up front would make it trivial.
-- **Two walkers, then two stages.**
-  1. **Meet up.** She starts at the door, the cat at the window. She moves either one, in any
-     order; each shows numbers where it stands. Stage 1 ends when the two trails touch.
-  2. **Reach the desk.** The desk is a goal board elsewhere on the floor. Now the cat walks with
-     her as a scout: **3 scout steps**, each onto any board next to their trail. A cat is light, so
-     a scouted board never creaks; it shows its number, or a creak mark if it is creaky. Scouted
-     boards count as stood on.
-- **Hints stay separate from scout steps.** A hint is "the cat sniffed out a board": it marks one
-  board that is certainly safe from what she can already see. Hints are data from the solver, like
-  Follow the scent's `fix` moves.
+- **Reach the door, don't clear the floor.**
+- **Two starting places, both open from the start.** She starts at the bottom edge; the cat starts
+  somewhere else on the floor. She can step on any board joined to either one. If she is stuck on her
+  side, she works in from the cat's, and its numbers may unlock hers.
+- **Connected steps only:** up, down, left or right, never diagonally. Each number counts all eight
+  boards around it. One board opens per step.
+- **Meeting the cat is optional.** Joining the two patches earns a coin that makes her next hint free.
+  There is no scouting.
+- **She can't lose.** A creak adds one to her hints, stays marked and has to be walked around. Asking
+  for a hint adds one too. The coin pays for a hint, never for a creak.
+- **Three sizes:** 8×8, 12×12 and 17×17. 24×24 was tried and is about the limit for reading the floor
+  on a phone.
+- **A magnifying glass on the two larger sizes.** The whole floor stays in view at the top, and a fixed
+  5×5 panel below shows the boards under the brass frame at 44px, where she taps. Drag on the floor for
+  big moves or inside the panel for small ones; the panel follows her steps.
 - **A plain room, not the case's floor plan**, so it does not feel like a second Follow the scent.
 
-## Rules to carry over from the project
+## Choices made while building, not yet confirmed
 
-- A complete puzzle on its own; the answer is a route, never a room, suspect or weapon name.
-- Red-pencil marks for boards she thinks creak (her marks are moves, saved like any other).
-- Three creaks (hers or the cat's in stage 1) wake the household: she is caught.
-- Solve button with the in-app "Are you sure? This can't be undone" `Dialog`; it shows a safe route
-  and the creaky boards, records `revealed`, and still unlocks the clue.
-- Seeded from the case ref through `Rng`; only her moves are saved.
+- The door only opens from floor joined to where **she** started, so she can't just walk the cat there.
+- "Go to cat" / "Go to you" moves the glass between the two starting places.
+- Hints pick a board on her side when one can be proved there.
 
-## Generator
+## Other rules
 
-A layout is kept only if a solver can finish it **without guessing**:
-- Stage 1: from both start boards, the solver may only step onto boards it can prove safe from the
-  numbers on its trail, and must make the trails touch.
-- Stage 2: the same, from the joined trail to the desk, now allowed up to 3 scout steps on boards it
-  cannot prove safe. A layout that needs no scout steps at all is weaker; prefer layouts that need
-  1 or 2 so the scout matters (to measure).
-- Reject and re-roll otherwise; record re-roll counts per level in a sweep, like the other games.
+- Marking without changing mode: press and hold on a phone, right-click on a PC (the owner reached for
+  right-click first). The Mark button makes every tap a cross. Tapping a blank board, or a number with all its crosses,
+  steps on everything around it that she can reach.
+- A hint shows a safe board in gold and outlines the numbers that prove it.
+- Solve, with the in-app "Are you sure? This can't be undone" `Dialog`, shows the creaks and a safe way
+  to the door, records `revealed` and still unlocks the clue.
+- The answer is a route, never a room, suspect or weapon name. Seeded from the case ref through `Rng`;
+  only her moves are saved.
 
-## Levels (first guess, to tune by sweep)
+## In-app mockup (2026-12-25, waiting for the owner's verdict)
 
-At 360px wide a row fits at most 7 boards of 44px, so bigger levels grow taller, not wider.
+https://claude.ai/artifact/XNDGkwkExeUEWv7cBQLZWz (private to the owner). Playable, on the shelf's
+puzzle page (`src/shelf/PuzzlePage.tsx`), with the real portraits. Where it differs from the proof of
+concept, this is the proposal:
 
-| | Easy | Medium | Hard |
+- **Buttons:** the page's own back ribbon and Solve, the cat's Hint, and the tick and cross switch. No
+  "Go to cat" (tap the cat on the floor instead), no New floor or Swap sides. Level comes from the case.
+- **A tick and cross switch at the glass's top right corner** (the owner asked for this). Tick: a tap
+  steps. Cross: a tap marks, and the glass and its outline on the floor turn red. It sits just above the
+  corner, not on the corner square, where it would always hide a board. On 8×8 it is under the floor.
+- **Press and hold still marks with the tick on,** and the rule line says so: "Reach the red door. Hold a
+  board to mark it."
+- **The glass is 7×5**, using the width the side buttons took. Boards stay 44px. 8×8 has no glass and
+  runs edge to edge (352px).
+- **One message line** beside Hint teaches as she goes: step on a pale board, what a number means, press
+  and hold to mark, try the cat's side. Notes and hints use the same line.
+- **The coin is the Hint button itself:** it turns brass and says "Free hint".
+- Red-pencil crosses; the hint count appears only once there is one; at the end the glass goes away and
+  the clues follow the floor.
+
+At 360×780 nothing scrolls while playing and the glass ends at 765px (the floor is 308px wide to make room).
+
+## Proof of concept
+
+- The current rules: https://claude.ai/artifact/LpxmYUyP7LJ8LZJkX4Hfnd (private to the owner). The
+  generator is its `<script id="core">`, plain JavaScript with no page code, so it can be ported.
+- The page it was built from, with a still cat and a coin: https://claude.ai/artifact/59iJW8XVhXpjMYTfxwcRyu
+
+About 20% of boards creak. The boards around both starting places never do. The generator moves one
+troublesome creak at a time until a floor works. It keeps a floor only if:
+
+1. she can reach the door from her own side, without the cat and without guessing;
+2. the two patches can be joined without guessing;
+3. reading one number at a time gets her stuck from her side alone, but not when she also works from
+   the cat's side (comparing two numbers always gets her through alone).
+
+Measured on 340 seeded floors. Every one met all three, and the same seed always gave the same floor.
+
+| | 8×8 | 12×12 | 17×17 |
 |---|---|---|---|
-| Board (wide × tall) | 6×6 | 7×8 | 7×10 |
-| Board size at 360px | 52px | 45px | 45px |
-| Creaky share | ~15% | ~18% | ~22% |
-| Steps | 8 directions | 8 directions | 4 directions (no diagonals) |
+| Floors tested | 200 | 100 | 40 |
+| Creaks | 13 | 29 | 58 |
+| Usual steps to the door, alone | 17 | 32 | 54 |
+| Usual time to make a floor (desktop) | 14ms | 43ms | 268ms |
+| Longest | 124ms | 440ms | about 1s |
 
-Where things sit (chosen from the sweep below): she starts bottom-left by the door, the cat
-top-left by the window, so they meet along the left wall; the desk is half way up the right wall,
-so stage 2 crosses the room. The starts and the boards around them never creak; the desk never
-creaks, but the boards around it can.
+The third rule falls back to an ordinary floor after 150 tries; that never happened here. A phone will
+be slower than these times, so the largest size may need a worker or a cheaper check.
 
-## Proof of concept (2026-12-09)
-
-A playable page: https://claude.ai/artifact/LpxmYUyP7LJ8LZJkX4Hfnd (private to the owner), with
-the levels and positions above. On hard the buttons end at 777px of a 780px screen. Its checker
-only makes safe deductions (single numbers, and one number's boards inside another's), steps every
-safe board it can before scouting, and scouts the unknown board nearest the desk. The generator
-keeps the first floor that needs 1 or 2 scout steps.
-
-Four layouts compared, 500 random floors per level (before the generator throws any away). Cells
-are: solvable without guessing, then how many of the 500 needed 1, 2 or 3 scout steps.
-
-| Layout | Easy | Medium | Hard |
-|---|---|---|---|
-| Starts at opposite corners, desk by the cat (first version, 6×6/7×7/8×8) | 96%; 5/0/0 | 82%; 36/0/0 | 37%; 21/5/2 |
-| Opposite corners, desk mid-right, safe ring round the desk | 100%; 0/0/0 | 83%; 2/0/0 | 45%; 2/0/0 |
-| Both on the left wall, desk mid-right, no safe ring (chosen) | 97%; 18/0/0 | 85%; 29/8/3 | 45%; 21/16/5 |
-| Both mid-wall top and bottom, desk mid-right, no safe ring | 99%; 0/0/0 | 94%; 5/0/0 | 53%; 10/2/0 |
-
-What it shows: the scout only matters when the floor would otherwise need a guess, and most
-random floors don't. The chosen layout makes that happen most often, so the generator finds a
-floor that needs scouting in about 10 to 20 tries. Easy almost never needs 2 scout steps, so the
-3 are generous there. Careless scouting can still leave her without a safe step (she then risks a
-creak, or uses Solve).
+At 360×780 nothing scrolls sideways, tapped boards are 44px and the buttons end at 744px.
 
 ## Open questions
 
-1. When she is caught: start the same floor again with her marks kept, or count a loss and offer
-   a fresh floor? ("She can never get stuck" is covered by Solve either way.)
-2. Do the cat's steps in stage 1 creak like hers (they do in this draft), or is the cat always
-   light and only limited by scout steps in stage 2?
-3. Does stage 2 start from the whole joined trail, or from where they met?
-4. Is the desk shown from the start, or revealed when they meet?
-5. Touch control: tap a board to step, long-press to mark, or the Step / Pencil switch the
-   proof of concept uses?
-6. Clue game in a Play case (its letter and roll), a Shelf game on its own, or both.
-7. Art: parquet boards, the cat standee, the desk prop, a creak mark; follow `docs/art-guide.md`.
+1. Is about 20% creaks right, and is 17×17 too long? Needs her playing it.
+2. Do coins carry over between games in a campaign? Suggested in the owner's chat, not decided.
+3. Should the cat stroll and leave paw prints on safe boards? Raised by the owner; left out for now.
+4. Clue game in a Play case (its letter and roll), a Shelf game on its own, or both.
+5. Art: floorboards, the cat, the door, a creak mark; follow `docs/art-guide.md`.
