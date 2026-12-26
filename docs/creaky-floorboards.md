@@ -64,7 +64,8 @@ concept:
 - Red-pencil crosses; the hint count appears only once there is one; at the end the glass goes away and
   the clues follow the floor.
 
-At 360×780 nothing scrolls while playing and the glass ends at 765px (the floor is 308px wide to make room).
+At 360×780 nothing scrolls while playing. The floor takes whatever height the lines, tools and glass leave
+(about 309px, from 230px up to 328px), so a wrapped line shrinks the floor and never pushes the glass off.
 
 ## As built (measured 2026-12-25)
 

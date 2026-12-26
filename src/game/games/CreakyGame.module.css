@@ -48,6 +48,37 @@
   --floor: min(calc(100cqw - 8px), 440px);
   margin-left: 3px;
 }
+/* On the shelf's page the floor takes the height the lines, tools and glass leave, so a wrapped line or a
+   larger font shrinks the floor and never pushes the glass off the screen. Below 230px the page scrolls. */
+:global(body.shelf) main:has(.playing) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+}
+:global(body.shelf) main:has(.playing) > * {
+  flex: none;
+}
+:global(body.shelf) main:has(.playing) > :global(.game-body),
+:global(body.shelf) .playing {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+}
+:global(body.shelf) .playing {
+  margin-bottom: 0;
+}
+:global(body.shelf) .playing > * {
+  flex: none;
+}
+:global(body.shelf) .playing > .stage {
+  flex: 1 1 230px;
+  align-self: center;
+  width: auto;
+  height: auto;
+  min-height: 230px;
+  max-height: min(328px, calc(100cqw - 32px));
+  aspect-ratio: 1;
+}
 .floor {
   width: 100%;
   height: 100%;

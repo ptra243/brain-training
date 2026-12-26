@@ -76,7 +76,7 @@ function Page({ level, seed, controls }: { level: CreakyLevel; seed: string; con
         </header>
         <main className={page.main}>
           <p className={page.rule}>Reach the red door. Hold to mark.</p>
-          <div className="game-body">
+          <div className="game-body" style={{ position: 'relative' }}>
             <CreakyGame
               puzzle={floor}
               data={data}
@@ -93,7 +93,8 @@ function Page({ level, seed, controls }: { level: CreakyLevel; seed: string; con
                 {finished === 'won' ? `Won with ${data.hints} ${data.hints === 1 ? 'hint' : 'hints'}` : 'Answer shown'}
               </p>
             )}
-            {controls}
+            {/* Below the page and out of its layout, so the floor gets the room it has in the real game. */}
+            <div style={{ position: 'absolute', top: '100%', left: 0, right: 0, padding: '1rem' }}>{controls}</div>
           </div>
         </main>
         {confirming && (
