@@ -54,8 +54,8 @@ concept:
 - **A tick and cross switch at the glass's top right corner** (the owner asked for this). Tick: a tap
   steps. Cross: a tap marks, and the glass and its outline on the floor turn red. It sits just above the
   corner, not on the corner square, where it would always hide a board. On 8×8 it is under the floor.
-- **Press and hold still marks with the tick on,** and the rule line says so: "Reach the red door. Hold a
-  board to mark it."
+- **Press and hold still marks with the tick on,** and the rule line says so: "Reach the red door. Hold
+  to mark." (Kept short: a wider phone font wrapped the longer line and pushed the glass off the screen.)
 - **The glass is 7×5**, using the width the side buttons took. Boards stay 44px. 8×8 has no glass and
   runs edge to edge (352px).
 - **One message line** beside Hint teaches as she goes: step on a pale board, what a number means, press

@@ -412,7 +412,7 @@ export const GAMES: Record<GameKind, GameEntry> = {
     name: 'Creaky floorboards',
     blurb: 'Cross the dark floor without treading on a creak.',
     help: 'Step board by board to the red door. A number counts the creaky boards around it, corners included. Press and hold a board to cross it out. You can also work in from where the cat sits. A creak only adds to your hints.',
-    rule: 'Reach the red door. Hold a board to mark it.',
+    rule: 'Reach the red door. Hold to mark.',
     label: { kind: 'logic', Art: CreakyArt },
     build: (_c, spec) => generateCreaky(spec.level!, new Rng(spec.seed)),
     play(floor, a) {

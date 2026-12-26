@@ -75,7 +75,7 @@ function Page({ level, seed, controls }: { level: CreakyLevel; seed: string; con
           )}
         </header>
         <main className={page.main}>
-          <p className={page.rule}>Reach the red door. Hold a board to mark it.</p>
+          <p className={page.rule}>Reach the red door. Hold to mark.</p>
           <div className="game-body">
             <CreakyGame
               puzzle={floor}
