@@ -448,6 +448,24 @@ test('creaky preview', async ({ page }) => {
   await checkScreen(page, 'preview creaky hard');
 });
 
+test('creaky preview: the floor shrinks to keep the glass on screen', async ({ page }) => {
+  await page.goto('/#dev/creaky');
+  await page.getByRole('button', { name: 'Hard' }).click();
+  const glass = page.getByRole('group', { name: 'Magnified floorboards' });
+  const floor = page.getByTestId('creaky-floor');
+  await expect(glass).toBeInViewport({ ratio: 1 });
+  const before = (await floor.boundingBox())!;
+  // A rule line that wraps, as a wider phone font would make it.
+  await page.getByText('Reach the red door. Hold to mark.').evaluate((line) => {
+    line.textContent = 'Reach the red door. Hold a board to mark it, and go round the ones that creak.';
+  });
+  await expect.poll(async () => (await floor.boundingBox())!.height).toBeLessThan(before.height);
+  const after = (await floor.boundingBox())!;
+  expect(after.width).toBeCloseTo(after.height, 0);
+  await expect(glass).toBeInViewport({ ratio: 1 });
+  await checkScreen(page, 'preview creaky hard, wrapped rule');
+});
+
 test('creaky preview: the cross switch and a hold mark boards, a drag only pans', async ({ page }) => {
   await page.goto('/#dev/creaky');
   await page.getByRole('button', { name: 'Medium' }).click();
