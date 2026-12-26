@@ -32,6 +32,7 @@ export const PREVIEWS: readonly PreviewInfo[] = [
   { id: 'housekeeper', group: 'tools', about: 'The Housekeeper’s hour as a playable text prototype: deal a case code, send three staff to three jobs for three rounds, tick a report, fill the statement', look: 'game' },
   { id: 'scent', group: 'tools', about: 'Follow the scent on a house built here: Easy, Medium or Hard, New house, the lantern, bells, hints and Solve (nothing saved)', look: 'game' },
   { id: 'scent-tutorial', group: 'tools', about: 'Follow the scent first-time tutorial, always at step 1: the 4x4 house, the cat line, the pulsing squares, Skip (nothing saved)', look: 'game' },
+  { id: 'creaky', group: 'tools', about: 'Creaky floorboards on its own paper page: Easy, Medium or Hard, New floor, the glass, the tick and cross switch, hints and Solve (nothing saved)', look: 'plain' },
   { id: 'dogfight', group: 'tools', about: 'The dog fight board in each state, with any cat helper', look: 'plain' },
   { id: 'opening', group: 'classic-opening', about: 'The campaign opening at the start: the culprit line, 0 of N spoken to, the guests in a grid, Skip', look: 'game' },
   { id: 'opening-midway', group: 'classic-opening', about: 'The opening part-way: some guests spoken to, one guest sheet open with the victim line and a clue', look: 'game' },

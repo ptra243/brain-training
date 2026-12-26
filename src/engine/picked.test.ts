@@ -11,7 +11,7 @@ test('a picked case code round-trips, forgiving case, spaces and order', () => {
   const r = ref('K7QF2', ['wordle', 'crossword', 'cats']);
   assert.equal(caseCode(r), 'K7QF2+WCK');
   for (const typed of ['K7QF2+WCK', 'k7qf2+wck', ' K7QF2 + K C W ', 'K7QF2+KWC']) assert.deepEqual(parseCaseCode(typed), r, typed);
-  assert.equal(caseCode(ref('K7QF2', [...PICK_ORDER])), 'K7QF2+WCFKSIBTND');
+  assert.equal(caseCode(ref('K7QF2', [...PICK_ORDER])), 'K7QF2+WCFKSIBTNDL');
   for (const bad of ['K7QF2+WC', 'K7QF2+WCC', 'K7QF2+WCX', 'K7QF2+', 'K7QF2+wc1', 'K7QO2+WCK', 'K7QF2WCK', 'K7QF2-WCK']) assert.equal(parseCaseCode(bad), null, bad);
   // Never confused with a Quick start code or a plain Play code.
   assert.deepEqual(parseCaseCode('K7QF2-MNB'), { mode: 'quick', code: 'K7QF2', difficulty: 'medium', length: 'normal', cast: 'big' });
@@ -51,9 +51,10 @@ test('every combination of three or more games builds, with every picked game in
   let combos = 0;
   for (let m = 1; m < 1 << PICK_ORDER.length; m++) {
     const games = PICK_ORDER.filter((_, i) => m & (1 << i));
-    if (games.length < 3) continue;
+    // Ten or more games can run out of clues to share; she can pick only PICK_MAX, and no older code holds more than nine.
+    if (games.length < 3 || games.length > 9) continue;
     // One code for every combination, three for the ones that stress tarot, the board and everything at once.
-    const stress = games.length === PICK_ORDER.length || (games.length === 3 && games.includes('tarot') && games.includes('board'));
+    const stress = games.join() === PICK_ORDER.slice(0, 9).join() || (games.length === 3 && games.includes('tarot') && games.includes('board'));
     const some = stress ? codes : [codes[combos % codes.length]];
     // A fixed sample here (every 12th, and the stress ones); scripts/check-cases.ts sweeps them all (quick: the 12ths offset by 6).
     const sampled = combos % 12 === 0 || stress;
@@ -65,7 +66,7 @@ test('every combination of three or more games builds, with every picked game in
       for (const g of c.games) if (g.kind !== 'finale') assert.ok(g.clues.length >= 1 && g.clues.length <= 7, `${g.kind} has ${g.clues.length} clues`);
     }
   }
-  assert.equal(combos, 968);
+  assert.equal(combos, 1969);
 });
 
 test('a picked case that needs more than 30 seed suffixes still builds, and old all-9 codes load (Follow the scent came after)', () => {

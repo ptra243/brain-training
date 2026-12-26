@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures.ts';
 import { checkScreen } from './rules.ts';
+import { centre, touchDrag } from './touch.ts';
 
 // The #dev/<id> previews (src/dev/CLAUDE.md): each opens straight onto its screen and obeys the layout rules.
 
@@ -433,4 +434,77 @@ test('shelf-campaign-later preview', async ({ page }) => {
   await expect(later.getByRole('img', { name: '2 accusations left' })).toBeVisible();
   await expect(later.getByText(/^Later that night, /)).toBeVisible();
   await checkScreen(page, 'preview shelf-campaign-later');
+});
+
+test('creaky preview', async ({ page }) => {
+  await page.goto('/#dev/creaky');
+  await expect(page.getByRole('heading', { name: 'Creaky floorboards' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Ask .* for a hint/ })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Floor' })).toBeVisible();
+  await checkScreen(page, 'preview creaky easy');
+  await page.getByRole('button', { name: 'Hard' }).click();
+  await expect(page.getByRole('application', { name: /Whole floor/ })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Magnified floorboards' })).toBeInViewport({ ratio: 1 });
+  await checkScreen(page, 'preview creaky hard');
+});
+
+test('creaky preview: the cross switch and a hold mark boards, a drag only pans', async ({ page }) => {
+  await page.goto('/#dev/creaky');
+  await page.getByRole('button', { name: 'Medium' }).click();
+  const glass = page.getByRole('group', { name: 'Magnified floorboards' });
+  const covered = glass.getByRole('button', { name: /: covered/ });
+  const board = async (at: number) => {
+    const label = (await covered.nth(at).getAttribute('aria-label'))!;
+    return glass.getByRole('button', { name: new RegExp(`^${label.split(':')[0]}:`) });
+  };
+  const first = await board(0);
+  const second = await board(1);
+
+  await page.getByRole('button', { name: 'Cross boards out' }).click();
+  await first.click();
+  await expect(first).toHaveAccessibleName(/crossed out/);
+
+  // A finger held on a board with the tick on crosses it, and letting go does not tap as well.
+  await page.getByRole('button', { name: 'Step on boards' }).click();
+  const at = await centre(second);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+  await expect(second).toHaveAccessibleName(/crossed out/);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(second).toHaveAccessibleName(/crossed out/);
+  await expect(page.getByRole('status').first()).not.toContainText('crossed that one out');
+
+  // Right-click rubs it out again.
+  await second.click({ button: 'right' });
+  await expect(second).toHaveAccessibleName(/: covered/);
+
+  const outline = page.getByTestId('creaky-outline');
+  const before = (await outline.boundingBox())!;
+  const lens = (await glass.boundingBox())!;
+  const open = await glass.getByRole('button', { name: /column \d+: (clear|\d)/ }).count();
+  const from = { x: lens.x + lens.width / 2, y: lens.y + lens.height / 2 };
+  await touchDrag(page, from, { x: from.x, y: from.y + 100 });
+  await expect.poll(async () => (await outline.boundingBox())!.y).toBeLessThan(before.y);
+  await touchDrag(page, from, { x: from.x, y: from.y - 100 });
+  await expect.poll(async () => (await outline.boundingBox())!.y).toBeCloseTo(before.y, 0);
+  await expect(glass.getByRole('button', { name: /column \d+: (clear|\d)/ })).toHaveCount(open);
+  await expect(page.getByText(/^Hints:/)).toHaveCount(0);
+  await checkScreen(page, 'preview creaky medium');
+});
+
+test('creaky preview: following the hints reaches the door', async ({ page }) => {
+  test.slow(); // one hint and one tap per board across a medium floor
+  await page.goto('/#dev/creaky');
+  await page.getByRole('button', { name: 'Medium' }).click();
+  const hint = page.getByRole('button', { name: /Ask .* for a hint/ });
+  const gold = page.getByRole('group', { name: 'Magnified floorboards' }).getByRole('button', { name: /the gold board$/ });
+  const result = page.getByTestId('creaky-result');
+  for (let steps = 0; steps < 140 && !(await result.isVisible()); steps++) {
+    await hint.click();
+    await gold.click();
+  }
+  await expect(result).toHaveText(/^Won with \d+ hints$/);
+  await expect(page.getByRole('status').first()).toContainText('You made it across.');
+  await expect(hint).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Magnified floorboards' })).toHaveCount(0);
 });

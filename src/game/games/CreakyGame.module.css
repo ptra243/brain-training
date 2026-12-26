@@ -1,0 +1,282 @@
+/* Creaky floorboards. From the approved mockup: a plank floor, a red door, and on the bigger floors a
+   brass magnifying glass with the tick and cross switch on its corner. Woods and number colours are
+   part of the drawing, so they stay literal; the rest reads the page's variables. */
+
+/* The game takes the page's whole width: the easy floor runs edge to edge. */
+.game {
+  --line: #6d4a28;
+  margin: 0 -1rem;
+  container-type: inline-size;
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* With the glass up, the screen is full: take back the page's bottom padding under it, so there is no blank scroll. */
+.playing {
+  margin-bottom: -16px;
+}
+
+/* A fixed height, so nothing below jumps when the line changes. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  margin: 0 16px 8px;
+  padding: 0 6px 0 12px;
+  background: var(--card);
+  color: var(--ink);
+  border-left: 5px solid var(--brass);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.say {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.stage {
+  --floor: clamp(230px, calc(100dvh - 472px - env(safe-area-inset-top, 0px)), min(328px, calc(100cqw - 32px)));
+  position: relative;
+  width: var(--floor);
+  height: var(--floor);
+  margin: 0 auto;
+}
+.plain .stage {
+  --floor: min(calc(100cqw - 8px), 440px);
+  margin-left: 3px;
+}
+.floor {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.big .floor[role='application'] {
+  touch-action: none;
+  cursor: grab;
+}
+.grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--line);
+}
+
+/* The part of the floor in the glass. */
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.outline {
+  position: absolute;
+  border: 3px solid var(--brass);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px #4d3508, 0 0 0 9999px rgba(60, 40, 20, 0.2);
+}
+
+/* ---------- a board ---------- */
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: solid #7d5832;
+  border-width: 0 1px 1px 0;
+  border-radius: 0;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1;
+  background: repeating-linear-gradient(178deg, transparent 0 5px, rgba(90, 53, 16, 0.11) 5px 6px), #b98a58;
+}
+button.cell {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button.cell:disabled {
+  cursor: default;
+}
+.alt {
+  background: repeating-linear-gradient(181deg, transparent 0 7px, rgba(90, 53, 16, 0.11) 7px 8px), #ae7f4e;
+}
+.cell.reach {
+  background: repeating-linear-gradient(178deg, transparent 0 5px, rgba(90, 53, 16, 0.08) 5px 6px), #e8c791;
+}
+.cell.open {
+  background: var(--card);
+  border-color: #d3c6a6;
+}
+.cell.open.catSide {
+  background: #dbe7dc;
+  border-color: #b9c9b9;
+}
+.cell.marked::after {
+  content: '';
+  width: 62%;
+  height: 62%;
+  background:
+    linear-gradient(45deg, transparent 43%, var(--pencil) 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--pencil) 43% 57%, transparent 57%);
+}
+.cell.creak {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M2 20l8-5 4 6 7-9 4 8 9-5' fill='none' stroke='%23fff6e0' stroke-width='3.4' stroke-linejoin='bevel'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    var(--pencil);
+}
+.cell.path {
+  background: var(--brass);
+}
+.cell.door {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M6 36V9q12-10 24 0v27z' fill='%238a2620'/%3E%3Cpath d='M10 33V11q8-6 16 0v22z' fill='%23c0392f'/%3E%3Cpath d='M18 8v25M10 21h16' stroke='%238a2620' stroke-width='1.6'/%3E%3Ccircle cx='22.5' cy='23' r='1.9' fill='%23f3d27a'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    #e8c791;
+}
+/* Her and the cat: a round counter with a brass ring. */
+.face {
+  display: block;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 max(1px, 0.09em) var(--brass);
+}
+
+.cell.source {
+  box-shadow: inset 0 0 0 3px #1f5fa8;
+}
+.cell.gold {
+  background: #f2c94f;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.big .cell.source,
+.big .cell.gold {
+  box-shadow: inset 0 0 0 1.5px #1f5fa8;
+}
+.cell.warn {
+  box-shadow: inset 0 0 0 3px var(--pencil);
+}
+
+.cell.n1 { color: #1f5fa8; }
+.cell.n2 { color: #2b7038; }
+.cell.n3 { color: #a8261e; }
+.cell.n4 { color: #5b2d8a; }
+.cell.n5 { color: #8a4b00; }
+.cell.n6 { color: #0b6e74; }
+.cell.n7, .cell.n8 { color: #111; }
+
+/* ---------- the count and the switch ---------- */
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 316px;
+  min-height: 44px;
+  margin: 4px auto 0;
+}
+.plain .tools {
+  margin-top: 8px;
+}
+.tally {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--on-baize-soft);
+}
+/* On the glass's top right corner, joined to its frame. */
+.mode {
+  display: flex;
+  margin-left: auto;
+  padding: 4px 4px 0;
+  background: var(--brass);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 0 0 1px #6b5018;
+}
+.plain .mode {
+  padding: 3px;
+  border-radius: 10px;
+}
+.mode button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #5a4313;
+  cursor: pointer;
+}
+.plain .mode button {
+  height: 46px;
+}
+.mode svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mode button[aria-pressed='true'] {
+  background: var(--card);
+  color: #2b6a3a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.mode .cross[aria-pressed='true'] {
+  color: var(--pencil);
+}
+
+/* ---------- the glass ---------- */
+.lens {
+  position: relative;
+  box-sizing: content-box;
+  width: 308px; /* 7 boards of 44px */
+  height: 220px; /* 5 */
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--line);
+  border: 4px solid var(--brass);
+  border-radius: 10px 0 10px 10px;
+  box-shadow: 0 0 0 1px #6b5018, 0 3px 8px rgba(0, 0, 0, 0.35);
+  touch-action: none;
+}
+.tray {
+  position: absolute;
+  left: -44px;
+  top: -44px;
+  display: grid;
+  grid-template: repeat(7, 44px) / repeat(9, 44px);
+}
+.lens button.cell {
+  font-size: 25px;
+  touch-action: none;
+}
+
+.marking .lens {
+  border-color: var(--pencil);
+}
+.marking .mode {
+  background: var(--pencil);
+}
+.marking .mode .tick {
+  color: #fff3e6;
+}
+.marking .outline {
+  border-color: #e2574c;
+}

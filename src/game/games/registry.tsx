@@ -11,7 +11,7 @@ import { boardLevel, boardPuzzle } from '../../engine/caseBoard.ts';
 import { caseFacts, interrogationEvidence } from '../../engine/caseFacts.ts';
 import { disproves } from '../../engine/interrogation.ts';
 import { Rng } from '../../engine/rng.ts';
-import type { BoardSpec, Case, CatsSpec, GameKind, GameSpec, Interrogation, InterrogationSpec, NosingSpec, ScentSpec, SceneGameSpec, SudokuSpec, TarotSpec } from '../../engine/types.ts';
+import type { BoardSpec, Case, CatsSpec, CreakySpec, GameKind, GameSpec, Interrogation, InterrogationSpec, NosingSpec, ScentSpec, SceneGameSpec, SudokuSpec, TarotSpec } from '../../engine/types.ts';
 import { tarotClueCards } from '../../engine/tarotCards.ts';
 import { generateCats, type CatPuzzle } from '../../games/cats.ts';
 import { nosingLadders, nosingSnakes } from '../../content/nosing.ts';
@@ -27,6 +27,7 @@ import { sceneCrossword, sceneWordSearch } from '../sceneGames.ts';
 import {
   isBoardSave,
   isCatsData,
+  isCreakySave,
   isCrosswordData,
   isInterrogationData,
   isNosingState,
@@ -39,8 +40,10 @@ import {
 } from '../saveGuards.ts';
 import type { Action, Progress } from '../state.ts';
 import { CatsGame } from './CatsGame.tsx';
+import { CreakyGame } from './CreakyGame.tsx';
+import { generateCreaky, type CreakyFloor, type CreakySave } from '../../games/creaky.ts';
 import { CrosswordGame } from './CrosswordGame.tsx';
-import { BoardArt, CatsArt, CrosswordArt, NosingArt, PadlockArt, QuestioningArt, ScentArt, SudokuArt, TarotArt, WordleArt, WordSearchArt } from './labelArt.tsx';
+import { BoardArt, CatsArt, CreakyArt, CrosswordArt, NosingArt, PadlockArt, QuestioningArt, ScentArt, SudokuArt, TarotArt, WordleArt, WordSearchArt } from './labelArt.tsx';
 import { InterrogationGame } from './InterrogationGame.tsx';
 import { SudokuGame } from './SudokuGame.tsx';
 import { ScentGame } from './ScentGame.tsx';
@@ -401,6 +404,22 @@ export const GAMES: Record<GameKind, GameEntry> = {
       return {
         solved: () => ({ ...data, solved: true }),
         view: <ScentGame puzzle={house} data={data} rooms={scentRooms(houseOf(a.c), house.size)} {...common(a)} />,
+      };
+    },
+  }),
+  // Picked Play cases only. The floor comes from the spec's seed; the level is the setting.
+  creaky: game<CreakySpec, CreakyFloor>({
+    name: 'Creaky floorboards',
+    blurb: 'Cross the dark floor without treading on a creak.',
+    help: 'Step board by board to the red door. A number counts the creaky boards around it, corners included. Press and hold a board to cross it out. You can also work in from where the cat sits. A creak only adds to your hints.',
+    rule: 'Reach the red door. Hold a board to mark it.',
+    label: { kind: 'logic', Art: CreakyArt },
+    build: (_c, spec) => generateCreaky(spec.level!, new Rng(spec.seed)),
+    play(floor, a) {
+      const data = savedOr<CreakySave>(a, isCreakySave, () => ({ moves: [], hints: 0 }), () => ({ moves: [], hints: 0, solved: true }));
+      return {
+        solved: () => ({ ...data, solved: true }),
+        view: <CreakyGame puzzle={floor} data={data} {...common(a)} />,
       };
     },
   }),

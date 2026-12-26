@@ -1,8 +1,8 @@
 # Creaky floorboards
 
-Status: rules settled with the owner on 2026-12-25, with a playable proof of concept. Nothing in the
-app yet. These rules replace the 2026-12-09 draft (two stages, a desk, 3 scout steps, three creaks and
-she is caught), which is in git history.
+Status: built (2026-12-25). Playable at `#dev/creaky` and as a game she can pick in a Play case (letter
+`L`, never drawn at random). Rules settled with the owner the same day. These rules replace the 2026-12-09
+draft (two stages, a desk, 3 scout steps, three creaks and she is caught), which is in git history.
 
 A route puzzle on one dark floor, in the family of Minesweeper. She crosses to a red door one
 connected board at a time, using the numbers to avoid the creaks.
@@ -43,11 +43,11 @@ connected board at a time, using the numbers to avoid the creaks.
 - The answer is a route, never a room, suspect or weapon name. Seeded from the case ref through `Rng`;
   only her moves are saved.
 
-## In-app mockup (2026-12-25, waiting for the owner's verdict)
+## The screen (built from this mockup, 2026-12-25)
 
 https://claude.ai/artifact/XNDGkwkExeUEWv7cBQLZWz (private to the owner). Playable, on the shelf's
 puzzle page (`src/shelf/PuzzlePage.tsx`), with the real portraits. Where it differs from the proof of
-concept, this is the proposal:
+concept:
 
 - **Buttons:** the page's own back ribbon and Solve, the cat's Hint, and the tick and cross switch. No
   "Go to cat" (tap the cat on the floor instead), no New floor or Swap sides. Level comes from the case.
@@ -66,7 +66,21 @@ concept, this is the proposal:
 
 At 360×780 nothing scrolls while playing and the glass ends at 765px (the floor is 308px wide to make room).
 
-## Proof of concept
+## As built (measured 2026-12-25)
+
+`src/games/creaky.ts` (rules, generator, hints), `src/game/games/CreakyGame.tsx` (the board). Desktop times over
+500 / 300 / 200 seeds; the generator is now fast enough to need no worker.
+
+| | Easy | Medium | Hard |
+|---|---|---|---|
+| Time to make a floor, median / worst | 1 / 13ms | 2 / 23ms | 6 / 54ms |
+| Floors that fell back past rule 3 | 1 | 1 | 3 |
+| Steps to the door alone, median | 16 | 33 | 52 |
+| Hints from start to door, median (100 floors) | 15 | 32 | 54 |
+
+A hint's outlined numbers and crosses are its whole proof, and the cat goes for the door as soon as she can reach it.
+
+## Proof of concept (replaced by the build above)
 
 - The current rules: https://claude.ai/artifact/LpxmYUyP7LJ8LZJkX4Hfnd (private to the owner). The
   generator is its `<script id="core">`, plain JavaScript with no page code, so it can be ported.
@@ -100,5 +114,5 @@ At 360×780 nothing scrolls sideways, tapped boards are 44px and the buttons end
 1. Is about 20% creaks right, and is 17×17 too long? Needs her playing it.
 2. Do coins carry over between games in a campaign? Suggested in the owner's chat, not decided.
 3. Should the cat stroll and leave paw prints on safe boards? Raised by the owner; left out for now.
-4. Clue game in a Play case (its letter and roll), a Shelf game on its own, or both.
+4. A Shelf game on its own as well as the picked Play-case game? (Picked Play-case game: done.)
 5. Art: floorboards, the cat, the door, a creak mark; follow `docs/art-guide.md`.

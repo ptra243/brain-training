@@ -359,6 +359,7 @@ body.dev.dev-game { background: var(--baize); color: var(--on-baize); }
   border: 1px solid var(--brass-deep); border-radius: 999px; background: #fffcf3; color: var(--brass-deep);
   font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer;
 }
+.hint-button.free { background: var(--brass); border-color: #6b5018; color: #2a1c00; }
 .hint-note {
   display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.45rem 0.3rem 0.45rem 0.7rem;
   background: #fffcf3; color: var(--ink); border: 1px solid var(--card-edge); border-left: 4px solid var(--brass);

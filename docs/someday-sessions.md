@@ -30,13 +30,13 @@ Starting prompt:
 Read docs/card-capture.md and the Card Capture terms in CONTEXT.md. Settle the guest suits and the cat joker's coat with me, then plan the build from the mockup canvas and brief the implementer.
 ```
 
-## Session: Creaky floorboards (build)
-Last touched: 2026-12-25 (rules settled with the owner; a playable proof of concept with the magnifying glass; nothing in the app)
-Reads first: `docs/creaky-floorboards.md` (rules, generator, measurements, open questions), `src/games/CLAUDE.md`, the head of `src/games/scent.ts` (the nearest existing walked board and its hint data).
-Goal: a Minesweeper-style route puzzle. She crosses to a red door from two starting places, hers and the cat's; meeting the cat is optional and earns a free hint; she can't lose. Port the proof of concept's generator to `src/games/` with seeded tests and a sweep, then the board with its magnifying glass.
+## Session: Creaky floorboards (tuning, after she has played)
+Last touched: 2026-12-25 (built: `#dev/creaky`, and a game she can pick in a Play case, letter L, at all three levels)
+Reads first: `docs/creaky-floorboards.md` ("As built" and "Open questions"), `CREAKY_SIZES` in `src/games/creaky.ts`.
+Goal: use what she says after a few real floors. Is 17x17 too long, is about 20% creaks right, does she use the cat's side, does press and hold work on her phone? Then decide on coins between games and a strolling cat.
 Starting prompt:
 ```
-Read docs/creaky-floorboards.md. I have played the proof of concept; ask me what worked and go through the unconfirmed choices and open questions, then brief the implementer on porting the generator (the page's core script) to src/games/ with tests and a sweep.
+Read docs/creaky-floorboards.md, "As built" and "Open questions". She has played Creaky floorboards; ask me what she said, then propose changes with numbers before touching the generator.
 ```
 
 ## Session: Target or another word game

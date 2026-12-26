@@ -218,6 +218,12 @@ What a look check judges on each:
   under the board; flipping the pulsing mirror, then the second, then turning the two gold squares moves it through the cat's
   lines to "Now your house" (replaces Skip, 44px+), which shows a real Medium house with a "How to play" link (44px+) under the
   board. No sideways scroll at 360px.
+- `creaky`: Creaky floorboards on a paper page like the puzzle page (playable, nothing saved): 80px header with Solve and
+  the rule line, then the game: message bar with the cat's Hint ("Free hint" in filled brass once she has met the cat),
+  the plank floor (her counter at the bottom, the cat's, the red door, pale boards in reach), on Medium and Hard the brass
+  outline on the floor and the 7 by 5 magnifying glass below with the tick and cross switch joined to its top right
+  corner (both red with the cross on); Easy is edge to edge with the switch under it and no glass. Below the game:
+  Easy / Medium / Hard and "New floor". At 360x780 the whole glass shows without scrolling, no sideways scroll.
 - `dogfight`: the dog fight board in each state, with a cat helper picker
   (light dev page).
 - `cases` (not a preview): the case inspector.

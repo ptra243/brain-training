@@ -26,17 +26,18 @@ export function CatCounter({ helper }: { helper: string }) {
   );
 }
 
-export function HintButton({ helper, onAsk }: { helper: string; onAsk: () => void }) {
+/** `free`: this one costs nothing, so the button says so, in filled brass. */
+export function HintButton({ helper, onAsk, free = false }: { helper: string; onAsk: () => void; free?: boolean }) {
   return (
     <button
-      className="hint-button"
+      className={free ? 'hint-button free' : 'hint-button'}
       aria-label={`Ask ${helper} for a hint`}
       // Sits beside a focused board: keep the keyboard up.
       onPointerDown={(e) => e.preventDefault()}
       onClick={onAsk}
     >
       <CatCounter helper={helper} />
-      Hint
+      {free ? 'Free hint' : 'Hint'}
     </button>
   );
 }

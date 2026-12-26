@@ -7,7 +7,7 @@ import type { GameKind } from '../engine/types.ts';
 import { emptyProgress } from '../game/state.ts';
 import { addedGames, clueRows, hideLabel, openingText, pageNumbers, rowAriaLabel, rowStateText, storyFor, visibleRows } from './findAClue.ts';
 
-const KINDS: GameKind[] = ['wordle', 'crossword', 'wordsearch', 'cats', 'sudoku', 'interrogation', 'board', 'tarot', 'nosing', 'finale'];
+const KINDS: GameKind[] = ['wordle', 'crossword', 'wordsearch', 'cats', 'sudoku', 'interrogation', 'board', 'tarot', 'nosing', 'scent', 'creaky', 'finale'];
 
 test('page numbers are 10 to 99 and distinct, and stable', () => {
   for (const ref of ['K7QF2', 'ABCDE-MN', 'ZZZZZ+WCK', 'x', '']) {

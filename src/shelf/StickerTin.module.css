@@ -122,7 +122,8 @@
   padding: 12px 10px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  /* Tight rows, so six of them (11 stickers) fit a 780px screen without scrolling. */
+  gap: 7px 12px;
   justify-items: center;
   box-shadow: inset 0 2px 5px rgb(var(--sh-shadow) / .25);
 }

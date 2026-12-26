@@ -107,3 +107,13 @@ Pure puzzle logic, no React. Components live in `src/game/games/`.
   `scentWallsFor(plan, n, perPair)` makes the walls, `scentHouseFor` builds with 1 doorway per room pair, then 2, then one in every
   wall two rooms share, then none (never needed in the sweep), so a case never fails to build. Generation, `scentWalk` and the paw trail respect walls; the lantern beam ignores them.
   **Tutorial**: the first-time tutorial's 4x4 house is hand-built in `scentTutorial.ts` (no Rng), and its step (1, 2, 3, done) is read off the board by `tutorialStep`, never stored; `scentTutorial.test.ts` checks its beams and that hints win.
+- **Creaky floorboards** (`creaky.ts`; design in `docs/creaky-floorboards.md`): a
+  Minesweeper-style route to a door from two open starts. A kept floor lets her
+  reach the door alone and meet the cat without guessing, and (`floor.rescue`)
+  reading one number at a time needs the cat's side; after 150 tries the last
+  rule is dropped (rare, counted in the sweep). The save is only her moves
+  (`CreakySave`: step, mark, hint); `creakyView` replays them, and a `hint` move
+  recomputes the same hint and crosses. `data.hints` is `view.hints` (creaks +
+  hints asked, less the coin). The generator's work-list `Solver` and the hint's
+  scanning `think` apply the same two rules: change them together. The player in
+  `creakySweeps.ts` is deliberately a third, separate one; don't share code with it.

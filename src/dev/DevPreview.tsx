@@ -34,6 +34,7 @@ import { OpeningScene } from '../game/OpeningScene.tsx';
 import { campaignRound } from '../engine/campaign.ts';
 import { openingScript } from '../game/opening.ts';
 import { emptyProgress, gameDone, mentions, reduce, sceneUnlocked, unlockedClueIds, visibleClues, type Progress } from '../game/state.ts';
+import { CreakyPreview } from './CreakyPreview.tsx';
 import { DogFightStates } from './DogFightStates.tsx';
 import { HousekeeperHourPreview } from './HousekeeperHourPreview.tsx';
 import { MotivesPreview } from './MotivesPreview.tsx';
@@ -688,6 +689,7 @@ const SCREENS: Record<string, () => ReactNode> = {
   'shelf-puzzle-won': () => <ShelfPuzzlePreview page="won" />,
   'shelf-puzzle-revealed': () => <ShelfPuzzlePreview page="revealed" />,
   portraits: () => <PortraitGallery />,
+  creaky: () => <CreakyPreview />,
   dogfight: () => <DogFightStates />,
   housekeeper: () => <HousekeeperHourPreview />,
   scent: () => <ScentPreview />,

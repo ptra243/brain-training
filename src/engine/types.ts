@@ -179,7 +179,7 @@ export type ClueType = ClueFact['type'];
  * interrogation on hard cases. What each kind is for lives in `gameKinds.ts`.
  */
 export type SceneKind = 'wordle' | 'crossword' | 'wordsearch';
-export type RotatingKind = 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing' | 'scent';
+export type RotatingKind = 'cats' | 'sudoku' | 'interrogation' | 'board' | 'tarot' | 'nosing' | 'scent' | 'creaky';
 export type GameKind = SceneKind | RotatingKind | 'finale';
 
 /** How a clue reaches her: free at the start, or as a minigame's reward. */
@@ -263,8 +263,14 @@ export interface ScentSpec extends GameBase {
   unlocksScene: false;
 }
 
+/** Creaky floorboards: a dark floor to cross. Picked Play cases only (never drawn); its `level` is always set. Built from `seed`. */
+export interface CreakySpec extends GameBase {
+  kind: 'creaky';
+  unlocksScene: false;
+}
+
 /** One minigame in a case. */
-export type GameSpec = SceneGameSpec | CatsSpec | SudokuSpec | InterrogationSpec | BoardSpec | TarotSpec | NosingSpec | ScentSpec;
+export type GameSpec = SceneGameSpec | CatsSpec | SudokuSpec | InterrogationSpec | BoardSpec | TarotSpec | NosingSpec | ScentSpec | CreakySpec;
 
 /** A word hidden by a scene game, and the scene sentence solving it reveals ("…by the bookcase in the Library."). */
 export interface SceneWord {

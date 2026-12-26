@@ -130,6 +130,19 @@ export const ScentArt = () => (
   </Svg>
 );
 
+/** Creaky floorboards: a patch of boards with one number, one red-pencil cross and the red door. */
+export const CreakyArt = () => (
+  <Svg fill="none" stroke={INK} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="30" height="30" rx="2" fill="#e9d9a8" strokeWidth="1.6" />
+    <path d="M12 2v30M22 2v30M2 12h30M2 22h30" />
+    <path d="M24.5 12V7a2.5 2.5 0 0 1 5 0v5z" fill="#b3261e" stroke="#b3261e" />
+    <text x="7" y="30.5" textAnchor="middle" fontFamily="Georgia, serif" fontSize="9.5" fontWeight="700" fill={INK} stroke="none">
+      2
+    </text>
+    <path d="M14.5 14.5l5 5M19.5 14.5l-5 5" stroke="#b3261e" strokeWidth="1.8" />
+  </Svg>
+);
+
 /** The finale's padlock. */
 export const PadlockArt = () => (
   <Svg fill="none" stroke={INK} strokeWidth="1.5" strokeLinejoin="round">

@@ -6,6 +6,7 @@ import { content } from '../content/index.ts';
 import { nosingLadders, nosingSnakes } from '../content/nosing.ts';
 import { emptyProgress } from '../game/state.ts';
 import { readyBeats, setsFor } from '../game/talk.ts';
+import { creakyHint, creakyMove, creakyView, generateCreaky } from '../games/creaky.ts';
 import { buildNosing, nosingSeed } from '../games/nosing.ts';
 import { nosingProblems } from '../games/nosingSweeps.ts';
 import { scentAnswer, scentStart, scentWon } from '../games/scent.ts';
@@ -185,6 +186,29 @@ export function puzzleProblems(c: Case): string[] {
       if (scentWon(house, scentStart(house))) out.push('scent start already wins');
     } catch (e) {
       out.push(`scent does not build: ${(e as Error).message}`);
+    }
+  }
+  // Creaky floorboards: has a level, holds 1-7 clues, builds, is not already won, and following hints wins with no creaks.
+  for (const g of c.games.filter((g) => g.kind === 'creaky')) {
+    const level = g.level;
+    if (!level) {
+      out.push('creaky has no level');
+      continue;
+    }
+    if (g.clues.length < 1 || g.clues.length > 7) out.push(`creaky holds ${g.clues.length} clues`);
+    try {
+      const floor = generateCreaky(level, new Rng(g.seed));
+      let view = creakyView(floor, []);
+      if (view.won) out.push('creaky start already wins');
+      for (let i = 0; i < floor.n * floor.n && !view.won; i++) {
+        view = creakyMove(floor, view, { kind: 'hint' });
+        const hint = creakyHint(floor, view);
+        if (!hint) break;
+        view = creakyMove(floor, view, { kind: 'step', cell: hint.cell });
+      }
+      if (!view.won || view.creaks) out.push(`creaky following hints: won ${view.won}, ${view.creaks} creaks`);
+    } catch (e) {
+      out.push(`creaky does not build: ${(e as Error).message}`);
     }
   }
   // Case board puzzle: builds for its clues, and its answer packs.

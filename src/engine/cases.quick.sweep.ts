@@ -1,6 +1,6 @@
 // Cases from the player-facing modes: Quick start (every difficulty, length and cast), Quick play codes, picked games
 // ("Choose games") and every combination of three or more picked games, plus two scans over Play codes until each
-// level has 5 Tarot and 5 Nosing cases, then picked codes until each has 5 Follow the scent games. Each case is built and checked by caseChecks.ts. nosingProblems checks the
+// level has 5 Tarot and 5 Nosing cases, then picked codes until each has 5 Follow the scent and 5 Creaky floorboards games. Each case is built and checked by caseChecks.ts. nosingProblems checks the
 // board, the lock, the questions and that a run meets the dog; it does not play the fight.
 
 import { test } from 'node:test';
@@ -59,15 +59,16 @@ sweep('picked cases', range(PER_PICK), (i) => {
   for (const g of ref.games!) assert.ok(c.games.some((x) => x.kind === g), `picked ${caseCode(ref)}: missing ${g}`);
 });
 
-// Every combination of three or more picked games builds with every picked game in it (picked.test.ts checks every 12th).
+// Every combination of three to nine picked games builds with every picked game in it (picked.test.ts checks every 12th).
 // Full: all of them; quick: every 12th, offset by 6 so the test's sample is not repeated.
 const codes = ['K7QF2', 'B3M9X', 'Z4HRT'];
 let combos = 0;
 const comboCases: { code: string; games: (typeof PICK_ORDER)[number][] }[] = [];
 for (let m = 1; m < 1 << PICK_ORDER.length; m++) {
   const games = PICK_ORDER.filter((_, i) => m & (1 << i));
-  if (games.length < 3) continue;
-  const stress = games.length === PICK_ORDER.length || (games.length === 3 && games.includes('tarot') && games.includes('board'));
+  // Ten or more games can run out of clues to share; she can pick only PICK_MAX, and no older code holds more than nine.
+  if (games.length < 3 || games.length > 9) continue;
+  const stress = games.join() === PICK_ORDER.slice(0, 9).join() || (games.length === 3 && games.includes('tarot') && games.includes('board'));
   const some = stress ? codes : [codes[combos % codes.length]];
   const mine = FULL || combos % 12 === 6;
   combos++;
@@ -127,14 +128,30 @@ test('scent scan', () => {
   for (const d of DIFFICULTIES) assert.ok(scentChecked[d] >= WANT, `scent: only ${scentChecked[d]} ${d} cases in ${scentCodes} picked codes`);
 });
 
+// Creaky floorboards, picked only too: the same scan.
+const creakyChecked: Record<string, number> = { easy: 0, medium: 0, hard: 0 };
+let creakyCodes = 0;
+test('creaky scan', () => {
+  const others: PickedGame[][] = [['cats', 'tarot'], ['wordle', 'sudoku'], ['board', 'interrogation'], ['crossword', 'wordsearch']];
+  for (let i = 0; i < 2000 && DIFFICULTIES.some((d) => creakyChecked[d] < WANT); i++) {
+    const ref: PlayRef = { mode: 'play', code: codeFor((i + 1) * 1_215_773), games: pickedInOrder(['creaky', ...others[i % others.length]]) };
+    creakyCodes++;
+    const c = caseFor(content, ref);
+    assert.deepEqual(problems(c), [], `creaky ${caseCode(ref)}`);
+    for (const g of c.games) if (g.kind === 'creaky') creakyChecked[g.level!]++;
+  }
+  for (const d of DIFFICULTIES) assert.ok(creakyChecked[d] >= WANT, `creaky: only ${creakyChecked[d]} ${d} cases in ${creakyCodes} picked codes`);
+});
+
 test('summary', (t) => {
   t.diagnostic(`${QUICK_CHOICES} Quick start choices × ${PER_QUICK} codes`);
   t.diagnostic(playLine);
   t.diagnostic(`${PER_PICK} picked cases`);
-  t.diagnostic(`${comboCases.length} picked-game cases from ${FULL ? 'all' : 'every 12th of'} ${combos} combinations of three or more games`);
+  t.diagnostic(`${comboCases.length} picked-game cases from ${FULL ? 'all' : 'every 12th of'} ${combos} combinations of three to nine games`);
   t.diagnostic(`Tarot match: easy ${tarotAtScan.easy}, medium ${tarotAtScan.medium}, hard ${tarotAtScan.hard} cases checked (${tarotCodes} extra Play codes scanned)`);
   t.diagnostic(`Nosing around: easy ${inCases.easy}, medium ${inCases.medium}, hard ${inCases.hard} Play cases checked (${nosingCodes} extra Play codes scanned)`);
   t.diagnostic(`Follow the scent: easy ${scentChecked.easy}, medium ${scentChecked.medium}, hard ${scentChecked.hard} picked games checked (${scentCodes} picked codes scanned)`);
+  t.diagnostic(`Creaky floorboards: easy ${creakyChecked.easy}, medium ${creakyChecked.medium}, hard ${creakyChecked.hard} picked games checked (${creakyCodes} picked codes scanned)`);
   t.diagnostic(`Cases counted toward the total: ${QUICK_CHOICES * PER_QUICK + PER_PLAY}`);
   t.diagnostic(`Talk: ${stats.talk.guests} guests have a thread; ${stats.talk.short} still have a beat waiting for the solved case once every game is done`);
   t.diagnostic(`Case boards:${stats.boards.puzzles} puzzles and ${stats.boards.ends} end boards built (slowest ${stats.boards.slowest.toFixed(0)} ms); ${stats.boards.padded} puzzle boards padded, ${stats.boards.thin} still below their minimum to place`);

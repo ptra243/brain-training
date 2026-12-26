@@ -10,6 +10,7 @@ import type { CampaignRef } from '../engine/campaign.ts';
 import { DIFFICULTIES, LENGTHS } from '../engine/settings.ts';
 import type { GameKind } from '../engine/types.ts';
 import type { CatMark } from '../games/cats.ts';
+import type { CreakyMove, CreakySave } from '../games/creaky.ts';
 import type { Op } from '../games/lock.ts';
 import type { LegacyNosingMove, NosingMove, SavedNosingState } from '../games/nosing.ts';
 import type { ScentMove, ScentSave } from '../games/scent.ts';
@@ -175,6 +176,16 @@ const isScentMove = (v: unknown): v is ScentMove => {
 /** Follow the scent: her turns, mirrors and bell pulls, the hints asked, and whether Solve showed it. */
 export const isScentSave = (v: unknown): v is ScentSave =>
   isObject(v) && isArrayOf(isScentMove)(v.moves) && isInt(v.hints) && (v.hints as number) >= 0 && (v.solved === undefined || v.solved === true);
+
+const isCreakyMove = (v: unknown): v is CreakyMove => {
+  if (!isObject(v)) return false;
+  if (v.kind === 'hint') return true;
+  return (v.kind === 'step' || v.kind === 'mark') && isInt(v.cell) && (v.cell as number) >= 0;
+};
+
+/** Creaky floorboards: her steps, crosses and hints asked, the hint total, and whether Solve showed it. */
+export const isCreakySave = (v: unknown): v is CreakySave =>
+  isObject(v) && isArrayOf(isCreakyMove)(v.moves) && isInt(v.hints) && (v.hints as number) >= 0 && (v.solved === undefined || v.solved === true);
 
 // ---------- Progress ----------
 

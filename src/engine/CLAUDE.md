@@ -114,6 +114,8 @@
   builds (`scentHouseFor` falls back to no walls), so any share fits. Its level roll is last in `PLAY_ROLLED`,
   after nosing's; the roll only adds `perGame.scent`, so plain Play cases keep their games and clues (no
   `PLAY_VERSION` bump; the golden's `play-*` hashes moved on purpose). Not in presets, campaigns or wide rounds.
+  **Creaky floorboards** (letter `L`) is the same: picked only, `generateCreaky` always builds from the game's
+  seed alone, its level roll is last in `PLAY_ROLLED` and only adds `perGame.creaky`.
 - **A case name is its code in words** ("The Black Dahlia Scandal at
   Ashcombe": the code's number as a descriptor, a cat or flower word and a
   place, then the kind word for its levels), so either replays the case
