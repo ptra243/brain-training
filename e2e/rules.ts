@@ -28,20 +28,21 @@ export const EXCEPTIONS: Exception[] = [
   },
 ];
 
-interface Offender {
+export interface Offender {
   tag: string;
   name: string;
   w: number;
   h: number;
 }
 
-/** Call on every screen visited: no sideways scroll, and every visible control is at least 44x44. */
-export async function checkScreen(page: Page, label: string): Promise<void> {
-  const result = await page.evaluate(
+/** The measuring half of checkScreen (also used by scripts/check-screens.ts): page widths and the controls under size. */
+export async function measureScreen(page: Page): Promise<{ scrollW: number; innerW: number; small: Offender[] }> {
+  return page.evaluate(
     ({ min, exceptions }) => {
       const doc = document.documentElement;
       const scrollW = doc.scrollWidth;
-      const innerW = window.innerWidth;
+      // Not window.innerWidth: on an emulated phone that grows to fit content that is too wide.
+      const innerW = doc.clientWidth;
       const dialog = document.querySelector('[role="dialog"]');
       const root: ParentNode = dialog ?? document;
       const els = root.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea');
@@ -75,6 +76,11 @@ export async function checkScreen(page: Page, label: string): Promise<void> {
     },
     { min: MIN, exceptions: EXCEPTIONS.map(({ selector, minWidth, minHeight }) => ({ selector, minWidth, minHeight })) },
   );
+}
+
+/** Call on every screen visited: no sideways scroll, and every visible control is at least 44x44. */
+export async function checkScreen(page: Page, label: string): Promise<void> {
+  const result = await measureScreen(page);
   expect.soft(result.scrollW, `${label}: sideways scroll (scrollWidth ${result.scrollW} > ${result.innerW})`).toBeLessThanOrEqual(result.innerW);
   const list = result.small.slice(0, 12).map((o) => `${o.tag} "${o.name}" ${o.w}x${o.h}`);
   const more = result.small.length > 12 ? ` (+${result.small.length - 12} more)` : '';

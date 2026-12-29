@@ -82,10 +82,16 @@ Folder rules live next to the code: `src/engine/CLAUDE.md` (case generation),
   proposal (the numbers, a table of what each setting does, what stays
   unchanged) and the alternatives beside it.
 - Needs Node 22.18 or newer (the owner has 24): run scripts directly, e.g.
-  `node scripts/sweeps.ts`. Python isn't installed. Edit with the Edit
-  tool; for bulk edits, or any script longer than a line, write a Node script
-  to the scratchpad and run it (never `node -e` or a heredoc: `$`, backticks
-  and apostrophes break the quoting).
+  `node scripts/sweeps.ts`. Python 3 is installed on the owner's machine, but
+  use Node here: a script can then import the game's own code. Edit with the
+  Edit tool; for bulk edits, or any script longer than a line, write a Node
+  script to the scratchpad and run it (never `node -e` or a heredoc: `$`,
+  backticks and apostrophes break the quoting). In an edit script, replace with
+  a function, `s.replace(a, () => b)`: a plain string garbles `$&` and `$$`.
+- Before writing a throwaway script, check `scripts/`. To compare cases before
+  and after a change: `node scripts/dump-cases.ts` (then `--diff`). To check
+  `#dev` pages for sideways scroll and touch targets, with screenshots:
+  `node scripts/check-screens.ts <id...>`.
 - `git add -p` and other interactive commands don't work here. To commit only
   some of a file's changes, ask the owner or commit the whole file.
 - Pushing to `main` runs tests, the case check and the build, then deploys to
