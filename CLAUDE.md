@@ -119,6 +119,9 @@ an agent or proposing a split.
   go straight in the prompt instead.
 - **Keep output small:** run checks quietly (`2>&1 | tail -20`), and read part
   of a file with Grep or Read offset and limit, never the whole thing.
+- **Finding usages:** use the LSP tool only for very common names (`name`,
+  `seed`), otherwise grep. Always check LSP results with grep: the first
+  lookups can be incomplete, and it can't see `e2e`.
 - **Looking at a screen:** open `#dev/<id>` when `src/dev/CLAUDE.md` lists a
   preview and give `browser-check` that URL only; to play from a state open
   `#dev/load/<id>`. Never solve puzzles or play earlier rounds to get there.
